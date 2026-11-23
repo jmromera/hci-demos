@@ -48,3 +48,7 @@ Foto de cabecera: [Unsplash](https://unsplash.com/photos/CXxH2EiX760) (Unsplash 
 ## Oferta Black Friday
 
 Franja superior con cuenta atrás hasta el 30/11/2026, etiqueta −40% en cada taller y precio tachado (49 € → 29 €) en tarjetas y resumen de reserva.
+
+## Modo noche
+
+Botón en la cabecera (🌙/☀️). Respeta la preferencia del sistema la primera vez y recuerda la elección del usuario.

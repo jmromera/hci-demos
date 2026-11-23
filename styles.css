@@ -420,3 +420,67 @@ html { scroll-behavior: smooth; }
 .summary-price s { color: var(--c-muted); font-weight: 500; margin-right: 4px; }
 
 @media (prefers-reduced-motion: reduce) { .bf-banner::before { animation: none; } }
+
+/* ===== Modo noche ===== */
+.theme-toggle {
+  margin-left: auto; margin-right: 8px; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--c-border); border-radius: 999px; background: var(--c-surface); color: var(--c-text);
+  font: 600 .85rem inherit; font-family: inherit; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--c-primary); }
+.theme-icon { font-size: 1.05rem; transition: transform .4s; }
+.theme-toggle:hover .theme-icon { transform: rotate(-20deg) scale(1.15); }
+.theme-label { display: none; }
+@media (min-width: 640px) { .theme-label { display: inline; } }
+@media (min-width: 960px) {
+  .main-nav { order: 2; margin-left: auto; }
+  .theme-toggle { order: 3; margin: 0 0 0 16px; }
+}
+body, .site-header, .booking, .card, .quiz-card, .faq details, .site-footer, .progress li { transition: background-color .3s, color .3s, border-color .3s; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-primary: #9d8bff;
+  --c-primary-dark: #b9adff;
+  --c-text: #ece9fb;
+  --c-muted: #a9a4c7;
+  --c-bg: #0f0d1f;
+  --c-surface: #1a1733;
+  --c-border: #332e5c;
+  --c-error: #ff8a80;
+  --c-ok: #6ee7a0;
+  --c-ok-bg: #12301f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --c-primary: #9d8bff; --c-primary-dark: #b9adff; --c-text: #ece9fb; --c-muted: #a9a4c7;
+    --c-bg: #0f0d1f; --c-surface: #1a1733; --c-border: #332e5c; --c-error: #ff8a80; --c-ok: #6ee7a0; --c-ok-bg: #12301f;
+  }
+}
+[data-theme="dark"] .field input[type="text"],
+[data-theme="dark"] .field input[type="email"],
+[data-theme="dark"] .field select { background: #121029; border-color: #5d5790; color: var(--c-text); }
+[data-theme="dark"] .field input::placeholder { color: #7f79a6; }
+[data-theme="dark"] .btn-primary { background: linear-gradient(135deg, #6d4cf0, #9b4cf0); color: #fff; }
+[data-theme="dark"] .btn-secondary { background: transparent; }
+[data-theme="dark"] .error-summary { background: #3a1518; }
+[data-theme="dark"] .summary { background: #231e47; }
+[data-theme="dark"] .tags li { background: rgba(255,255,255,.12); }
+[data-theme="dark"] .card:has(input:checked) { box-shadow: 0 0 0 3px #4a3d99; }
+[data-theme="dark"] .card:has(input:checked) .card-btn { background: #6d4cf0; color: #fff; border-color: #6d4cf0; }
+[data-theme="dark"] .card-cat, [data-theme="dark"] .seats.low { color: #ffb37a; }
+[data-theme="dark"] .price-badge { background: #ffd60a; color: #0b0b0f; }
+[data-theme="dark"] .card::after { background: #ffd60a; color: #0b0b0f; }
+[data-theme="dark"] .quiz-kicker { background: #3a2216; color: #ffb37a; }
+[data-theme="dark"] .quiz-op { background: #151230; }
+[data-theme="dark"] .quiz-op.incorrecta { background: #3a1518; }
+[data-theme="dark"] .quiz-progreso { background: #2a2550; }
+[data-theme="dark"] .quiz-feedback.ko { background: #3a2216; color: #ffc89e; }
+[data-theme="dark"] .progress li span { background: #332e5c; color: var(--c-text); }
+[data-theme="dark"] .progress li[aria-current="step"] span { background: #6d4cf0; }
+[data-theme="dark"] .progress li.done span { background: #1f8a4c; }
+[data-theme="dark"] .confirm { border-color: #2c6b45; }
+[data-theme="dark"] .booking, [data-theme="dark"] .quiz-card { box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+[data-theme="dark"] .demo-note { background: #08061a; }
+[data-theme="dark"] .skip-link { background: #6d4cf0; }

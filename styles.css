@@ -66,14 +66,41 @@ body {
 .main-nav a[aria-current="page"] { color: var(--c-primary); }
 
 /* Hero */
-.hero { padding: 24px 0 8px; }
-.hero h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; }
-.hero p { color: var(--c-muted); margin: 0 0 16px; }
+.hero {
+  margin-top: 16px; padding: 28px 20px; border-radius: 20px; color: #fff; position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,107,74,.55), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(45,212,191,.45), transparent 45%),
+    linear-gradient(135deg, #1a1446 0%, #3b1f8f 60%, #5b3fd6 100%);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero > * { position: relative; z-index: 1; }
+.eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; color: #ffd2c7; margin: 0 0 8px; }
+.hero h1 { font-size: 2.1rem; line-height: 1.1; margin: 0 0 10px; letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: #ff8a6e; }
+.hero p { color: #e6e1ff; margin: 0 0 18px; max-width: 46ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .tags li {
-  background: #ebe6ff; color: var(--c-primary-dark); padding: 4px 12px;
+  background: rgba(255,255,255,.14); color: #fff; padding: 5px 12px; border: 1px solid rgba(255,255,255,.25);
   border-radius: 999px; font-size: .85rem; font-weight: 600;
 }
+.stats { display: flex; gap: 24px; margin: 22px 0 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.stats li { display: flex; flex-direction: column; }
+h1, h2, .logo strong, .card-title { font-family: "Space Grotesk", system-ui, sans-serif; }
+.card { transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(59,31,143,.15); }
+.img-html, .img-ux, .img-ia { text-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.img-ux { background: linear-gradient(135deg, #ff8a6e, #e0457b); }
+.img-ia { background: linear-gradient(135deg, #2dd4bf, #2563eb); }
+.booking { box-shadow: 0 12px 32px rgba(59,31,143,.12); border-top: 5px solid #ff6b4a; }
+.btn-primary { background: linear-gradient(135deg, #5b3fd6, #8b3fd6); box-shadow: 0 6px 16px rgba(91,63,214,.35); }
+.stats strong { font-size: 1.5rem; }
+.stats span { font-size: .8rem; color: #d9d3ff; }
 
 h2 { font-size: 1.25rem; margin: 24px 0 12px; }
 

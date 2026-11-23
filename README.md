@@ -52,3 +52,5 @@ Franja superior con cuenta atrás hasta el 30/11/2026, etiqueta −40% en cada t
 ## Modo noche
 
 Botón en la cabecera (🌙/☀️). Respeta la preferencia del sistema la primera vez y recuerda la elección del usuario.
+
+![Modo noche](capturas/escritorio-noche.png)

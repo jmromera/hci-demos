@@ -13,8 +13,9 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
+  <p class="demo-note" role="note"><strong>Demo académica:</strong> las reservas son simuladas; no se envían ni guardan datos personales.</p>
 
-  <header class="site-header">
+  <header class="site-header" id="inicio">
     <div class="container header-inner">
       <a class="logo" href="#" aria-label="TechLab Workshops, inicio">
         <span class="logo-mark" aria-hidden="true">T</span>
@@ -30,6 +31,7 @@
           <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
           <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#reserva" class="nav-cta">Reservar plaza</a></li>
         </ul>
       </nav>
     </div>
@@ -37,7 +39,7 @@
 
   <main id="main" class="container">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Academia TechLab · Talleres 2025</p>
+      <p class="eyebrow">Academia TechLab · Talleres invierno 2027</p>
       <h1 id="hero-title">Aprende. Crea. <em>Conecta.</em></h1>
       <p>Talleres prácticos de tecnología para desarrollar habilidades reales, crear proyectos y conocer a otras personas con tus mismos intereses.</p>
       <ul class="tags" aria-label="Características">
@@ -68,9 +70,10 @@
             <input type="radio" name="taller-card" value="html5">
             <span class="card-img img-html" aria-hidden="true">HTML5</span>
             <span class="card-body">
+              <span class="card-cat">Desarrollo web</span>
               <span class="card-title">HTML5</span>
               <span class="card-desc">Crea sitios web modernos desde cero con HTML5.</span>
-              <span class="card-date"><time datetime="2025-03-15">15 de marzo de 2025</time> · 10:00–14:00</span>
+              <span class="card-date"><time datetime="2027-01-15">15 de enero de 2027</time> · 10:00–14:00</span>
               <span class="seats">Quedan 8 de 12 plazas</span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
@@ -80,9 +83,10 @@
             <input type="radio" name="taller-card" value="ux">
             <span class="card-img img-ux" aria-hidden="true">UX</span>
             <span class="card-body">
+              <span class="card-cat">Experiencia de usuario</span>
               <span class="card-title">Diseño UX</span>
               <span class="card-desc">Diseña experiencias digitales útiles, accesibles y atractivas.</span>
-              <span class="card-date"><time datetime="2025-03-22">22 de marzo de 2025</time> · 10:00–14:00</span>
+              <span class="card-date"><time datetime="2027-01-22">22 de enero de 2027</time> · 10:00–14:00</span>
               <span class="seats">Quedan 5 de 12 plazas</span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
@@ -92,9 +96,10 @@
             <input type="radio" name="taller-card" value="ia">
             <span class="card-img img-ia" aria-hidden="true">IA</span>
             <span class="card-body">
+              <span class="card-cat">Inteligencia artificial</span>
               <span class="card-title">IA aplicada</span>
               <span class="card-desc">Explora herramientas de IA y aprende a aplicarlas en proyectos reales.</span>
-              <span class="card-date"><time datetime="2025-03-29">29 de marzo de 2025</time> · 10:00–14:00</span>
+              <span class="card-date"><time datetime="2027-01-29">29 de enero de 2027</time> · 10:00–14:00</span>
               <span class="seats low">¡Últimas 2 plazas!</span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
@@ -102,7 +107,7 @@
         </fieldset>
       </section>
 
-      <aside class="booking" aria-labelledby="reserva-title">
+      <aside class="booking" id="reserva" aria-labelledby="reserva-title">
         <h2 id="reserva-title">Reserva tu plaza</h2>
         <p class="hint">Completa tus datos para inscribirte en el taller seleccionado. Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
 
@@ -110,26 +115,35 @@
 
         <form id="form-reserva" novalidate>
           <div class="field">
-            <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
-            <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" aria-describedby="nombre-error">
+            <label for="nombre">Nombre completo <span aria-hidden="true">*</span></label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" placeholder="Ej. Laura Gómez" aria-describedby="nombre-ayuda nombre-error">
+            <p class="field-help" id="nombre-ayuda">Al menos 2 caracteres.</p>
             <p class="error" id="nombre-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
             <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@ejemplo.es" aria-describedby="email-error">
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@ejemplo.es" aria-describedby="email-ayuda email-error">
+            <p class="field-help" id="email-ayuda">Aquí recibirías los detalles del taller.</p>
             <p class="error" id="email-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
             <label for="taller">Taller seleccionado <span aria-hidden="true">*</span></label>
-            <select id="taller" name="taller" required aria-describedby="taller-error">
+            <select id="taller" name="taller" required aria-describedby="taller-ayuda taller-error">
               <option value="">— Elige un taller —</option>
-              <option value="html5">HTML5 · 15 de marzo de 2025</option>
-              <option value="ux">Diseño UX · 22 de marzo de 2025</option>
-              <option value="ia">IA aplicada · 29 de marzo de 2025</option>
+              <option value="html5">HTML5 · 15 de enero de 2027</option>
+              <option value="ux">Diseño UX · 22 de enero de 2027</option>
+              <option value="ia">IA aplicada · 29 de enero de 2027</option>
             </select>
+            <p class="field-help" id="taller-ayuda">Puedes cambiarlo aquí o en las tarjetas.</p>
             <p class="error" id="taller-error" aria-live="polite"></p>
+          </div>
+
+          <div class="summary" id="resumen-taller" aria-live="polite" hidden>
+            <span class="summary-icon" aria-hidden="true">✦</span>
+            <span><strong id="resumen-nombre"></strong><br><span id="resumen-fecha"></span></span>
+            <span class="summary-price">Gratis</span>
           </div>
 
           <div class="field check">
@@ -139,7 +153,7 @@
           </div>
 
           <button type="submit" class="btn-primary" id="btn-enviar">Confirmar reserva</button>
-          <p class="help-inline">Podrás cancelar la reserva justo después de confirmarla.</p>
+          <p class="help-inline">Podrás deshacer la reserva justo después de confirmarla. Simulación local: no se envía nada a ningún servidor.</p>
         </form>
 
         <div id="confirmacion" class="confirm" role="status" tabindex="-1" hidden>
@@ -165,6 +179,10 @@
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Preguntas frecuentes</h2>
       <details>
+        <summary>¿La reserva es real?</summary>
+        <p>No. Es un proyecto académico: el formulario funciona, pero no envía ni guarda datos.</p>
+      </details>
+      <details>
         <summary>¿Tiene coste la inscripción?</summary>
         <p>No. Los talleres son gratuitos para la comunidad universitaria.</p>
       </details>
@@ -182,7 +200,7 @@
   <footer id="contacto" class="site-footer">
     <div class="container footer-inner">
       <p><strong>TechLab Workshops</strong> · Talleres de tecnología para la comunidad universitaria</p>
-      <p><a href="mailto:hola@techlab.example">hola@techlab.example</a></p>
+      <p>HTML5 · CSS3 · JavaScript · <a href="mailto:hola@techlab.example">hola@techlab.example</a> · <a href="#inicio">Volver arriba ↑</a></p>
     </div>
   </footer>
 

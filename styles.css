@@ -314,3 +314,17 @@ h2 { font-size: 1.25rem; margin: 24px 0 12px; }
   background: linear-gradient(135deg, #5b3fd6, #ff6b4a); color: #fff; font-size: 1.1rem; font-weight: 800;
   font-family: "Space Grotesk", system-ui, sans-serif;
 }
+
+/* Aviso demo, CTA, categorías, ayudas y resumen */
+.demo-note { margin: 0; padding: 8px 16px; text-align: center; font-size: .8rem; background: #1a1446; color: #e6e1ff; }
+.nav-cta { background: linear-gradient(135deg, #5b3fd6, #c2410c); color: #fff !important; border-radius: 999px; padding: 10px 18px !important; text-align: center; }
+.card-cat { font-size: .7rem; font-weight: 700; color: #b54708; letter-spacing: .02em; }
+.field-help { font-size: .8rem; color: var(--c-muted); margin: 4px 0 0; }
+.summary {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center;
+  background: #f1edff; border: 1px dashed var(--c-primary); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: .88rem;
+}
+.summary[hidden] { display: none; }
+.summary-icon { color: var(--c-primary); font-size: 1.2rem; }
+.summary-price { font-weight: 700; color: var(--c-ok); background: var(--c-ok-bg); border-radius: 999px; padding: 2px 10px; }
+html { scroll-behavior: smooth; }

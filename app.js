@@ -28,11 +28,23 @@ radios.forEach(r => r.addEventListener('change', () => {
   select.value = r.value;
   validar(select);
   setPaso(2);
+  actualizarResumen();
 }));
 select.addEventListener('change', () => {
   radios.forEach(r => { r.checked = r.value === select.value; });
   setPaso(select.value ? 2 : 1);
+  actualizarResumen();
 });
+
+// Resumen del taller elegido dentro del formulario
+const resumenTaller = document.getElementById('resumen-taller');
+function actualizarResumen() {
+  if (!select.value) { resumenTaller.hidden = true; return; }
+  const [nombre, fecha] = select.options[select.selectedIndex].text.split(' · ');
+  document.getElementById('resumen-nombre').textContent = nombre;
+  document.getElementById('resumen-fecha').textContent = `${fecha} · 10:00–14:00`;
+  resumenTaller.hidden = false;
+}
 
 // Validación (Nielsen #5 prevención y #9 recuperación de errores)
 const form = document.getElementById('form-reserva');
@@ -102,7 +114,7 @@ form.addEventListener('submit', e => {
     };
     const textoTaller = select.options[select.selectedIndex].text;
     document.getElementById('confirmacion-texto').textContent =
-      `Gracias, ${ultimaReserva.nombre}. Tienes plaza en ${textoTaller}. Te hemos enviado los detalles a ${ultimaReserva.email}.`;
+      `Gracias, ${ultimaReserva.nombre}. Tienes plaza en ${textoTaller}. En una web real recibirías los detalles en ${ultimaReserva.email}.`;
     form.hidden = true;
     confirmacion.hidden = false;
     confirmacion.focus();
@@ -127,6 +139,7 @@ document.getElementById('btn-deshacer').addEventListener('click', () => {
   form.email.value = ultimaReserva.email;
   select.value = ultimaReserva.taller;
   radios.forEach(r => { r.checked = r.value === select.value; });
+  actualizarResumen();
   setPaso(2);
   form.nombre.focus();
 });
@@ -136,6 +149,7 @@ document.getElementById('btn-otra').addEventListener('click', () => {
   form.reset();
   radios.forEach(r => { r.checked = false; });
   campos.forEach(c => c.removeAttribute('aria-invalid'));
+  actualizarResumen();
   setPaso(1);
   document.getElementById('talleres-title').scrollIntoView({ behavior: 'smooth' });
   radios[0].focus();

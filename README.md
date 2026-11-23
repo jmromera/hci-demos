@@ -32,3 +32,7 @@ Demo: https://jmromera.github.io/academia/
 | Escritorio | Móvil |
 |---|---|
 | ![Escritorio](capturas/escritorio.png) | ![Móvil](capturas/movil.png) |
+
+| Validación de errores (móvil) | Confirmación (móvil) |
+|---|---|
+| ![Errores](capturas/movil-errores.png) | ![Confirmación](capturas/movil-confirmacion.png) |

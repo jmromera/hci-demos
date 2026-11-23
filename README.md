@@ -36,3 +36,11 @@ Demo: https://jmromera.github.io/academia/
 | Validación de errores (móvil) | Confirmación (móvil) |
 |---|---|
 | ![Errores](capturas/movil-errores.png) | ![Confirmación](capturas/movil-confirmacion.png) |
+
+## Minijuego "¿Cuánto sabes de HTML?"
+
+8 preguntas con feedback inmediato y explicación, barra de progreso, contador de aciertos y racha. Al final muestra el nivel (explorador, constructor o experto) y un botón que selecciona automáticamente el taller recomendado en el formulario.
+
+![Juego](capturas/juego.png)
+
+Foto de cabecera: [Unsplash](https://unsplash.com/photos/CXxH2EiX760) (Unsplash License).

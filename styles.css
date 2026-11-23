@@ -304,3 +304,13 @@ h2 { font-size: 1.25rem; margin: 24px 0 12px; }
   *, *::before, *::after { animation: none !important; }
   .hero > *, .progress, .card, .booking, .steps, .faq { opacity: 1 !important; }
 }
+
+/* Ajustes finales */
+.card .img-ux { background: linear-gradient(135deg, #ff8a6e, #e0457b); }
+.card .img-ia { background: linear-gradient(135deg, #2dd4bf, #2563eb); }
+.layout { margin-top: 8px; }
+.logo-mark {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, #5b3fd6, #ff6b4a); color: #fff; font-size: 1.1rem; font-weight: 800;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}

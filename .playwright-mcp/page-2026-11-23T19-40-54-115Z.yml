@@ -1,0 +1,147 @@
+- generic [active] [ref=e1]:
+  - link "Saltar al contenido" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "TechLab Workshops, inicio" [ref=e5] [cursor=pointer]:
+        - /url: "#"
+        - generic [aria-hidden] [ref=e6]: ⚗
+        - generic [ref=e7]:
+          - strong [ref=e8]: TechLab
+          - text: Workshops
+      - navigation "Principal" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "Talleres" [ref=e12] [cursor=pointer]:
+              - /url: "#talleres"
+          - listitem [ref=e13]:
+            - link "Cómo funciona" [ref=e14] [cursor=pointer]:
+              - /url: "#como-funciona"
+          - listitem [ref=e15]:
+            - link "Preguntas frecuentes" [ref=e16] [cursor=pointer]:
+              - /url: "#faq"
+          - listitem [ref=e17]:
+            - link "Contacto" [ref=e18] [cursor=pointer]:
+              - /url: "#contacto"
+  - main [ref=e19]:
+    - region "Aprende. Crea. Conecta." [ref=e20]:
+      - paragraph [ref=e21]: Academia TechLab · Talleres 2025
+      - heading [level=1] [ref=e22]:
+        - text: Aprende. Crea.
+        - emphasis [ref=e23]: Conecta.
+      - paragraph [ref=e24]: Talleres prácticos de tecnología para desarrollar habilidades reales, crear proyectos y conocer a otras personas con tus mismos intereses.
+      - list "Características" [ref=e25]:
+        - listitem [ref=e26]: Formación práctica
+        - listitem [ref=e27]: Plazas limitadas
+        - listitem [ref=e28]: Proyectos reales
+      - list "La academia en cifras" [ref=e29]:
+        - listitem [ref=e30]:
+          - strong [ref=e31]: "+1.200"
+          - generic [ref=e32]: alumnos formados
+        - listitem [ref=e33]:
+          - strong [ref=e34]: 4,9/5
+          - generic [ref=e35]: valoración media
+        - listitem [ref=e36]:
+          - strong [ref=e37]: "12"
+          - generic [ref=e38]: plazas por taller
+    - list "Progreso de la reserva" [ref=e39]:
+      - listitem [ref=e40]:
+        - generic [ref=e41]: "1"
+        - text: Elige taller
+      - listitem [ref=e42]:
+        - generic [ref=e43]: "2"
+        - text: Tus datos
+      - listitem [ref=e44]:
+        - generic [ref=e45]: "3"
+        - text: Confirmación
+    - generic [ref=e46]:
+      - region "Elige tu taller" [ref=e47]:
+        - heading "Elige tu taller" [level=2] [ref=e48]
+        - group "Talleres disponibles" [ref=e49]:
+          - generic [ref=e51] [cursor=pointer]:
+            - radio "HTML5 Crea sitios web modernos desde cero con HTML5. 15 de marzo de 2025 · 10:00–14:00 Quedan 8 de 12 plazas" [ref=e52]
+            - generic [aria-hidden] [ref=e53]: HTML5
+            - generic [ref=e54]:
+              - generic [ref=e55]: HTML5
+              - generic [ref=e56]: Crea sitios web modernos desde cero con HTML5.
+              - generic [ref=e57]:
+                - time [ref=e58]: 15 de marzo de 2025
+                - text: · 10:00–14:00
+              - generic [ref=e59]: Quedan 8 de 12 plazas
+              - generic [aria-hidden] [ref=e60]: Elegir
+          - generic [ref=e61] [cursor=pointer]:
+            - radio "Diseño UX Diseña experiencias digitales útiles, accesibles y atractivas. 22 de marzo de 2025 · 10:00–14:00 Quedan 5 de 12 plazas" [ref=e62]
+            - generic [aria-hidden] [ref=e63]: UX
+            - generic [ref=e64]:
+              - generic [ref=e65]: Diseño UX
+              - generic [ref=e66]: Diseña experiencias digitales útiles, accesibles y atractivas.
+              - generic [ref=e67]:
+                - time [ref=e68]: 22 de marzo de 2025
+                - text: · 10:00–14:00
+              - generic [ref=e69]: Quedan 5 de 12 plazas
+              - generic [aria-hidden] [ref=e70]: Elegir
+          - generic [ref=e71] [cursor=pointer]:
+            - radio "IA aplicada Explora herramientas de IA y aprende a aplicarlas en proyectos reales. 29 de marzo de 2025 · 10:00–14:00 ¡Últimas 2 plazas!" [ref=e72]
+            - generic [aria-hidden] [ref=e73]: IA
+            - generic [ref=e74]:
+              - generic [ref=e75]: IA aplicada
+              - generic [ref=e76]: Explora herramientas de IA y aprende a aplicarlas en proyectos reales.
+              - generic [ref=e77]:
+                - time [ref=e78]: 29 de marzo de 2025
+                - text: · 10:00–14:00
+              - generic [ref=e79]: ¡Últimas 2 plazas!
+              - generic [aria-hidden] [ref=e80]: Elegir
+      - complementary "Reserva tu plaza" [ref=e81]:
+        - heading "Reserva tu plaza" [level=2] [ref=e82]
+        - paragraph [ref=e83]:
+          - text: Completa tus datos para inscribirte en el taller seleccionado. Los campos con *
+          - generic [ref=e84]: asterisco
+          - text: son obligatorios.
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - generic [ref=e87]: Nombre *
+            - textbox "Nombre" [ref=e88]
+          - generic [ref=e89]:
+            - generic [ref=e90]: Correo electrónico *
+            - textbox "Correo electrónico" [ref=e91]:
+              - /placeholder: nombre@ejemplo.es
+          - generic [ref=e92]:
+            - generic [ref=e93]: Taller seleccionado *
+            - combobox "Taller seleccionado" [ref=e94]:
+              - option "— Elige un taller —" [selected]
+              - option "HTML5 · 15 de marzo de 2025"
+              - option "Diseño UX · 22 de marzo de 2025"
+              - option "IA aplicada · 29 de marzo de 2025"
+          - generic [ref=e95]:
+            - checkbox "Acepto la política de privacidad" [ref=e96]
+            - generic [ref=e97]: Acepto la política de privacidad
+          - button "Confirmar reserva" [ref=e98] [cursor=pointer]
+          - paragraph [ref=e99]: Podrás cancelar la reserva justo después de confirmarla.
+    - region "Cómo funciona" [ref=e100]:
+      - heading "Cómo funciona" [level=2] [ref=e101]
+      - list [ref=e102]:
+        - listitem [ref=e103]:
+          - strong [ref=e104]: Elige
+          - text: el taller que te interesa.
+        - listitem [ref=e105]:
+          - strong [ref=e106]: Completa
+          - text: el formulario con tus datos.
+        - listitem [ref=e107]:
+          - strong [ref=e108]: Recibe
+          - text: la confirmación al instante.
+    - region "Preguntas frecuentes" [ref=e109]:
+      - heading "Preguntas frecuentes" [level=2] [ref=e110]
+      - group [ref=e111]:
+        - generic "¿Tiene coste la inscripción?" [ref=e112] [cursor=pointer]
+      - group [ref=e113]:
+        - generic "¿Necesito conocimientos previos?" [ref=e114] [cursor=pointer]
+      - group [ref=e115]:
+        - generic "¿Puedo cancelar mi plaza?" [ref=e116] [cursor=pointer]
+  - contentinfo [ref=e117]:
+    - generic [ref=e118]:
+      - paragraph [ref=e119]:
+        - strong [ref=e120]: TechLab Workshops
+        - text: · Talleres de tecnología para la comunidad universitaria
+      - paragraph [ref=e121]:
+        - link "hola@techlab.example" [ref=e122] [cursor=pointer]:
+          - /url: mailto:hola@techlab.example

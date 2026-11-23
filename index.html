@@ -27,6 +27,7 @@
         <ul>
           <li><a href="#talleres" aria-current="page">Talleres</a></li>
           <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -50,6 +51,12 @@
       </ul>
     </section>
 
+    <ol class="progress" aria-label="Progreso de la reserva">
+      <li data-step="1" aria-current="step"><span>1</span> Elige taller</li>
+      <li data-step="2"><span>2</span> Tus datos</li>
+      <li data-step="3"><span>3</span> Confirmación</li>
+    </ol>
+
     <div class="layout">
       <section id="talleres" aria-labelledby="talleres-title">
         <h2 id="talleres-title">Elige tu taller</h2>
@@ -62,7 +69,8 @@
             <span class="card-body">
               <span class="card-title">HTML5</span>
               <span class="card-desc">Crea sitios web modernos desde cero con HTML5.</span>
-              <span class="card-date"><time datetime="2025-03-15">15 de marzo de 2025</time></span>
+              <span class="card-date"><time datetime="2025-03-15">15 de marzo de 2025</time> · 10:00–14:00</span>
+              <span class="seats">Quedan 8 de 12 plazas</span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
           </label>
@@ -73,7 +81,8 @@
             <span class="card-body">
               <span class="card-title">Diseño UX</span>
               <span class="card-desc">Diseña experiencias digitales útiles, accesibles y atractivas.</span>
-              <span class="card-date"><time datetime="2025-03-22">22 de marzo de 2025</time></span>
+              <span class="card-date"><time datetime="2025-03-22">22 de marzo de 2025</time> · 10:00–14:00</span>
+              <span class="seats">Quedan 5 de 12 plazas</span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
           </label>
@@ -84,7 +93,8 @@
             <span class="card-body">
               <span class="card-title">IA aplicada</span>
               <span class="card-desc">Explora herramientas de IA y aprende a aplicarlas en proyectos reales.</span>
-              <span class="card-date"><time datetime="2025-03-29">29 de marzo de 2025</time></span>
+              <span class="card-date"><time datetime="2025-03-29">29 de marzo de 2025</time> · 10:00–14:00</span>
+              <span class="seats low">¡Últimas 2 plazas!</span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
           </label>
@@ -94,6 +104,8 @@
       <aside class="booking" aria-labelledby="reserva-title">
         <h2 id="reserva-title">Reserva tu plaza</h2>
         <p class="hint">Completa tus datos para inscribirte en el taller seleccionado. Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+
+        <div id="resumen-errores" class="error-summary" role="alert" tabindex="-1" hidden></div>
 
         <form id="form-reserva" novalidate>
           <div class="field">
@@ -125,10 +137,18 @@
             <p class="error" id="privacidad-error" aria-live="polite"></p>
           </div>
 
-          <button type="submit" class="btn-primary">Confirmar reserva</button>
+          <button type="submit" class="btn-primary" id="btn-enviar">Confirmar reserva</button>
+          <p class="help-inline">Podrás cancelar la reserva justo después de confirmarla.</p>
         </form>
 
-        <div id="confirmacion" class="confirm" role="status" tabindex="-1" hidden></div>
+        <div id="confirmacion" class="confirm" role="status" tabindex="-1" hidden>
+          <h3>✓ ¡Reserva confirmada!</h3>
+          <p id="confirmacion-texto"></p>
+          <div class="confirm-actions">
+            <button type="button" class="btn-secondary" id="btn-deshacer">Deshacer reserva</button>
+            <button type="button" class="btn-link" id="btn-otra">Hacer otra reserva</button>
+          </div>
+        </div>
       </aside>
     </div>
 
@@ -139,6 +159,22 @@
         <li><strong>Completa</strong> el formulario con tus datos.</li>
         <li><strong>Recibe</strong> la confirmación al instante.</li>
       </ol>
+    </section>
+
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Tiene coste la inscripción?</summary>
+        <p>No. Los talleres son gratuitos para la comunidad universitaria.</p>
+      </details>
+      <details>
+        <summary>¿Necesito conocimientos previos?</summary>
+        <p>No. Todos los talleres empiezan desde cero y solo necesitas traer tu portátil.</p>
+      </details>
+      <details>
+        <summary>¿Puedo cancelar mi plaza?</summary>
+        <p>Sí. Puedes deshacerla justo después de confirmar o escribirnos hasta 48 h antes del taller.</p>
+      </details>
     </section>
   </main>
 

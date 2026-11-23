@@ -201,3 +201,106 @@ h2 { font-size: 1.25rem; margin: 24px 0 12px; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Indicador de progreso */
+.progress { display: flex; gap: 6px; list-style: none; padding: 0; margin: 20px 0 0; counter-reset: none; }
+.progress li {
+  flex: 1; display: flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600;
+  color: var(--c-muted); background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: 999px; padding: 6px 10px;
+}
+.progress li span {
+  display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%;
+  background: var(--c-border); color: var(--c-text); font-size: .75rem;
+}
+.progress li[aria-current="step"] { border-color: var(--c-primary); color: var(--c-primary-dark); }
+.progress li[aria-current="step"] span { background: var(--c-primary); color: #fff; }
+.progress li.done span { background: var(--c-ok); color: #fff; }
+.progress li.done span { font-size: 0; }
+.progress li.done span::before { content: "✓"; font-size: .75rem; }
+
+/* Plazas disponibles */
+.seats { font-size: .8rem; font-weight: 600; color: var(--c-ok); }
+.seats.low { color: #b54708; }
+
+/* Resumen de errores */
+.error-summary {
+  border: 2px solid var(--c-error); background: #fdecea; color: var(--c-error);
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .9rem;
+}
+.error-summary p { margin: 0 0 4px; }
+.error-summary ul { margin: 0; padding-left: 18px; }
+.error-summary a { color: var(--c-error); }
+
+.help-inline { font-size: .8rem; color: var(--c-muted); text-align: center; margin: 8px 0 0; }
+.btn-primary:disabled { opacity: .7; cursor: progress; }
+
+.confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn-secondary, .btn-link { min-height: 44px; padding: 0 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: #fff; color: var(--c-ok); border: 2px solid var(--c-ok); }
+.btn-link { background: none; border: 0; color: var(--c-primary-dark); text-decoration: underline; }
+
+/* FAQ */
+.faq details {
+  background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 8px;
+}
+.faq summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.faq details p { margin: 8px 0 0; color: var(--c-muted); }
+
+@media (max-width: 420px) {
+  .progress li { font-size: 0; justify-content: center; }
+  .progress li span { font-size: .75rem; }
+  .progress li[aria-current="step"] { font-size: .75rem; }
+}
+
+/* ===== Efecto de entrada ===== */
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes zoomHero { from { opacity: 0; transform: scale(.94); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes flotar {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 20px) scale(1.15); }
+}
+@keyframes brillo { to { background-position: 200% center; } }
+@keyframes cuadricula { to { background-position: 28px 28px; } }
+
+.hero { animation: zoomHero .9s cubic-bezier(.2,.8,.2,1) both; }
+.hero::before {
+  content: ""; position: absolute; width: 320px; height: 320px; right: -80px; top: -80px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,138,110,.55), transparent 65%);
+  animation: flotar 9s ease-in-out infinite; pointer-events: none;
+}
+.hero::after { animation: cuadricula 6s linear infinite; }
+.hero > * { opacity: 0; animation: subir .7s cubic-bezier(.2,.8,.2,1) forwards; }
+.hero > :nth-child(1) { animation-delay: .35s; }
+.hero > :nth-child(2) { animation-delay: .5s; }
+.hero > :nth-child(3) { animation-delay: .65s; }
+.hero > :nth-child(4) { animation-delay: .8s; }
+.hero > :nth-child(5) { animation-delay: .95s; }
+
+.hero h1 em {
+  background: linear-gradient(90deg, #ff8a6e, #ffd36e, #2dd4bf, #ff8a6e);
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+  color: transparent; animation: brillo 4s linear infinite;
+}
+
+.progress, .card, .booking, .steps, .faq { opacity: 0; animation: subir .7s cubic-bezier(.2,.8,.2,1) forwards; }
+.progress { animation-delay: 1s; }
+.card:nth-of-type(1) { animation-delay: 1.1s; }
+.card:nth-of-type(2) { animation-delay: 1.25s; }
+.card:nth-of-type(3) { animation-delay: 1.4s; }
+.booking { animation-delay: 1.3s; }
+.steps, .faq { animation-delay: 1.5s; }
+
+.card-img { position: relative; overflow: hidden; }
+.card-img::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .6s;
+}
+.card:hover .card-img::after { transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .hero > *, .progress, .card, .booking, .steps, .faq { opacity: 1 !important; }
+}

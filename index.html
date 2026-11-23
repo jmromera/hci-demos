@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechLab Workshops · Reserva tu plaza</title>
+  <meta name="description" content="Reserva plaza en los talleres tecnológicos de TechLab: HTML5, Diseño UX e IA aplicada.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#" aria-label="TechLab Workshops, inicio">
+        <span class="logo-mark" aria-hidden="true">⚗</span>
+        <span><strong>TechLab</strong><small>Workshops</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-principal">
+        <span class="sr-only">Abrir menú</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav id="nav-principal" class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#talleres" aria-current="page">Talleres</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Aprende. Crea. Conecta.</h1>
+      <p>Talleres prácticos de tecnología para desarrollar habilidades reales, crear proyectos y conocer a otras personas con tus mismos intereses.</p>
+      <ul class="tags" aria-label="Características">
+        <li>Formación práctica</li>
+        <li>Plazas limitadas</li>
+        <li>Proyectos reales</li>
+      </ul>
+    </section>
+
+    <div class="layout">
+      <section id="talleres" aria-labelledby="talleres-title">
+        <h2 id="talleres-title">Elige tu taller</h2>
+        <fieldset class="workshops">
+          <legend class="sr-only">Talleres disponibles</legend>
+
+          <label class="card">
+            <input type="radio" name="taller-card" value="html5">
+            <span class="card-img img-html" aria-hidden="true">HTML5</span>
+            <span class="card-body">
+              <span class="card-title">HTML5</span>
+              <span class="card-desc">Crea sitios web modernos desde cero con HTML5.</span>
+              <span class="card-date"><time datetime="2025-03-15">15 de marzo de 2025</time></span>
+              <span class="card-btn" aria-hidden="true">Elegir</span>
+            </span>
+          </label>
+
+          <label class="card">
+            <input type="radio" name="taller-card" value="ux">
+            <span class="card-img img-ux" aria-hidden="true">UX</span>
+            <span class="card-body">
+              <span class="card-title">Diseño UX</span>
+              <span class="card-desc">Diseña experiencias digitales útiles, accesibles y atractivas.</span>
+              <span class="card-date"><time datetime="2025-03-22">22 de marzo de 2025</time></span>
+              <span class="card-btn" aria-hidden="true">Elegir</span>
+            </span>
+          </label>
+
+          <label class="card">
+            <input type="radio" name="taller-card" value="ia">
+            <span class="card-img img-ia" aria-hidden="true">IA</span>
+            <span class="card-body">
+              <span class="card-title">IA aplicada</span>
+              <span class="card-desc">Explora herramientas de IA y aprende a aplicarlas en proyectos reales.</span>
+              <span class="card-date"><time datetime="2025-03-29">29 de marzo de 2025</time></span>
+              <span class="card-btn" aria-hidden="true">Elegir</span>
+            </span>
+          </label>
+        </fieldset>
+      </section>
+
+      <aside class="booking" aria-labelledby="reserva-title">
+        <h2 id="reserva-title">Reserva tu plaza</h2>
+        <p class="hint">Completa tus datos para inscribirte en el taller seleccionado. Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+
+        <form id="form-reserva" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" aria-describedby="nombre-error">
+            <p class="error" id="nombre-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@ejemplo.es" aria-describedby="email-error">
+            <p class="error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="taller">Taller seleccionado <span aria-hidden="true">*</span></label>
+            <select id="taller" name="taller" required aria-describedby="taller-error">
+              <option value="">— Elige un taller —</option>
+              <option value="html5">HTML5 · 15 de marzo de 2025</option>
+              <option value="ux">Diseño UX · 22 de marzo de 2025</option>
+              <option value="ia">IA aplicada · 29 de marzo de 2025</option>
+            </select>
+            <p class="error" id="taller-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field check">
+            <input id="privacidad" name="privacidad" type="checkbox" required aria-describedby="privacidad-error">
+            <label for="privacidad">Acepto la política de privacidad</label>
+            <p class="error" id="privacidad-error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirmar reserva</button>
+        </form>
+
+        <div id="confirmacion" class="confirm" role="status" tabindex="-1" hidden></div>
+      </aside>
+    </div>
+
+    <section id="como-funciona" class="steps" aria-labelledby="como-title">
+      <h2 id="como-title">Cómo funciona</h2>
+      <ol>
+        <li><strong>Elige</strong> el taller que te interesa.</li>
+        <li><strong>Completa</strong> el formulario con tus datos.</li>
+        <li><strong>Recibe</strong> la confirmación al instante.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer id="contacto" class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>TechLab Workshops</strong> · Talleres de tecnología para la comunidad universitaria</p>
+      <p><a href="mailto:hola@techlab.example">hola@techlab.example</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

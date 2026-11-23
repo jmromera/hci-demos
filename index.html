@@ -9,12 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <p class="demo-note" role="note"><strong>Demo académica:</strong> las reservas son simuladas; no se envían ni guardan datos personales.</p>
 
+  <aside id="bf-banner" class="bf-banner" aria-label="Oferta Black Friday">
+    <p><span class="bf-tag">BLACK FRIDAY</span> <strong>−40% en todos los talleres</strong> <span class="bf-sep" aria-hidden="true">·</span> 49 € → 29 € <span class="bf-sep" aria-hidden="true">·</span> Termina en <span id="bf-cuenta" class="bf-cuenta">…</span></p>
+    <a href="#talleres" class="bf-cta">Ver talleres</a>
+  </aside>
   <header class="site-header" id="inicio">
     <div class="container header-inner">
       <a class="logo" href="#" aria-label="TechLab Workshops, inicio">
@@ -77,6 +81,7 @@
               <span class="card-desc">Crea sitios web modernos desde cero con HTML5.</span>
               <span class="card-date"><time datetime="2027-01-15">15 de enero de 2027</time> · 10:00–14:00</span>
               <span class="seats">Quedan 8 de 12 plazas</span>
+              <span class="price"><span class="sr-only">Precio: </span><s aria-label="antes 49 euros">49 €</s> <strong>29 €</strong> <span class="price-badge">−40%</span></span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
           </label>
@@ -90,6 +95,7 @@
               <span class="card-desc">Diseña experiencias digitales útiles, accesibles y atractivas.</span>
               <span class="card-date"><time datetime="2027-01-22">22 de enero de 2027</time> · 10:00–14:00</span>
               <span class="seats">Quedan 5 de 12 plazas</span>
+              <span class="price"><span class="sr-only">Precio: </span><s aria-label="antes 49 euros">49 €</s> <strong>29 €</strong> <span class="price-badge">−40%</span></span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
           </label>
@@ -103,6 +109,7 @@
               <span class="card-desc">Explora herramientas de IA y aprende a aplicarlas en proyectos reales.</span>
               <span class="card-date"><time datetime="2027-01-29">29 de enero de 2027</time> · 10:00–14:00</span>
               <span class="seats low">¡Últimas 2 plazas!</span>
+              <span class="price"><span class="sr-only">Precio: </span><s aria-label="antes 49 euros">49 €</s> <strong>29 €</strong> <span class="price-badge">−40%</span></span>
               <span class="card-btn" aria-hidden="true">Elegir</span>
             </span>
           </label>
@@ -145,7 +152,7 @@
           <div class="summary" id="resumen-taller" aria-live="polite" hidden>
             <span class="summary-icon" aria-hidden="true">✦</span>
             <span><strong id="resumen-nombre"></strong><br><span id="resumen-fecha"></span></span>
-            <span class="summary-price">Gratis</span>
+            <span class="summary-price"><s aria-label="antes 49 euros">49 €</s> 29 €</span>
           </div>
 
           <div class="field check">
@@ -227,7 +234,7 @@
       </details>
       <details>
         <summary>¿Tiene coste la inscripción?</summary>
-        <p>No. Los talleres son gratuitos para la comunidad universitaria.</p>
+        <p>Cada taller cuesta 49 €. Por Black Friday, hasta el 30 de noviembre, cuesta 29 € (−40%). Como es una demo, no se cobra nada.</p>
       </details>
       <details>
         <summary>¿Necesito conocimientos previos?</summary>
@@ -247,7 +254,8 @@
     </div>
   </footer>
 
-  <script src="app.js?v=7"></script>
-  <script src="quiz.js?v=7"></script>
+  <script src="app.js?v=8"></script>
+  <script src="quiz.js?v=8"></script>
+  <script src="bf.js?v=8"></script>
 </body>
 </html>

@@ -386,3 +386,37 @@ html { scroll-behavior: smooth; }
 .quiz-fin:not([hidden]) { animation: subir .5s cubic-bezier(.2,.8,.2,1); }
 .quiz { opacity: 0; animation: subir .7s cubic-bezier(.2,.8,.2,1) 1.5s forwards; }
 @media (prefers-reduced-motion: reduce) { .quiz { opacity: 1 !important; } }
+
+/* ===== Black Friday ===== */
+.bf-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px;
+  padding: 10px 16px; background: #0b0b0f; color: #fff; text-align: center; font-size: .9rem;
+  position: relative; overflow: hidden;
+}
+.bf-banner::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,214,10,.18) 50%, transparent 65%);
+  background-size: 250% 100%; animation: bfBrillo 3.5s linear infinite;
+}
+@keyframes bfBrillo { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+.bf-banner p { margin: 0; position: relative; }
+.bf-tag { background: #ffd60a; color: #0b0b0f; font-weight: 800; padding: 2px 8px; border-radius: 4px; letter-spacing: .04em; }
+.bf-sep { opacity: .5; }
+.bf-cuenta { font-family: ui-monospace, Consolas, monospace; font-weight: 700; color: #ffd60a; font-variant-numeric: tabular-nums; }
+.bf-cta { position: relative; color: #0b0b0f; background: #ffd60a; font-weight: 700; text-decoration: none; padding: 6px 14px; border-radius: 999px; }
+.bf-cta:hover { background: #fff; }
+.bf-fin .bf-cuenta { color: #bbb; }
+
+.card { position: relative; }
+.card::after {
+  content: "−40%"; position: absolute; top: -10px; right: -8px; z-index: 2;
+  background: #0b0b0f; color: #ffd60a; font-weight: 800; font-size: .8rem;
+  padding: 4px 10px; border-radius: 999px; transform: rotate(6deg); box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+.price { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+.price s { color: var(--c-muted); font-size: .85rem; }
+.price strong { font-size: 1.15rem; color: var(--c-text); }
+.price-badge { font-size: .7rem; font-weight: 800; background: #ffd60a; color: #0b0b0f; border-radius: 4px; padding: 1px 6px; }
+.summary-price s { color: var(--c-muted); font-weight: 500; margin-right: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .bf-banner::before { animation: none; } }

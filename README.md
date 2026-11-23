@@ -44,3 +44,7 @@ Demo: https://jmromera.github.io/academia/
 ![Juego](capturas/juego.png)
 
 Foto de cabecera: [Unsplash](https://unsplash.com/photos/CXxH2EiX760) (Unsplash License).
+
+## Oferta Black Friday
+
+Franja superior con cuenta atrás hasta el 30/11/2026, etiqueta −40% en cada taller y precio tachado (49 € → 29 €) en tarjetas y resumen de reserva.

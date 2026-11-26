@@ -1,0 +1,433 @@
+/* Mi TV: televisor de los 70 con mueble de nogal sobre una pared de salón. */
+:root {
+  --wall: #3d5a50;
+  --wall-dark: #304a41;
+  --skirting: #2a221c;
+  --wood: #7a4526;
+  --wood-light: #9a5c33;
+  --wood-dark: #4e2a15;
+  --chrome: #d8d0bf;
+  --chrome-dark: #8f8778;
+  --glass: #050706;
+  --amber: #f2b544;
+  --led-off: #4a1d12;
+  --led-on: #ff5a2e;
+  --cream: #f3e9d4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Rubik", system-ui, sans-serif;
+  color: var(--cream);
+  background:
+    /* zócalo */
+    linear-gradient(to top, var(--skirting) 0 56px, transparent 56px),
+    /* papel pintado de rayas suaves */
+    repeating-linear-gradient(90deg, var(--wall) 0 38px, var(--wall-dark) 38px 40px),
+    var(--wall);
+}
+
+.room {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 16px 40px;
+}
+
+.tv {
+  width: 100%;
+  max-width: 860px;
+  position: relative;
+}
+
+/* --- Antena de cuernos --- */
+.antenna {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0;
+  height: 70px;
+}
+
+.rod {
+  position: absolute;
+  bottom: 10px;
+  left: -2px;
+  width: 4px;
+  height: 90px;
+  background: linear-gradient(90deg, var(--chrome-dark), var(--chrome), var(--chrome-dark));
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+
+.rod::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--chrome);
+}
+
+.rod-left {
+  transform: rotate(-32deg);
+}
+
+.rod-right {
+  transform: rotate(24deg);
+}
+
+.antenna-base {
+  position: absolute;
+  bottom: -2px;
+  left: -34px;
+  width: 68px;
+  height: 22px;
+  border-radius: 34px 34px 4px 4px;
+  background: linear-gradient(var(--wood-light), var(--wood-dark));
+}
+
+/* --- Mueble --- */
+.cabinet {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 22px;
+  padding: 26px;
+  border-radius: 26px;
+  background:
+    /* veta de la madera */
+    repeating-linear-gradient(
+      100deg,
+      rgba(0, 0, 0, 0.06) 0 2px,
+      transparent 2px 9px,
+      rgba(255, 255, 255, 0.04) 9px 11px,
+      transparent 11px 23px
+    ),
+    linear-gradient(160deg, var(--wood-light), var(--wood) 45%, var(--wood-dark));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -6px 0 rgba(0, 0, 0, 0.25),
+    0 30px 50px -10px rgba(0, 0, 0, 0.55);
+}
+
+.screen-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Marco cromado alrededor del tubo */
+.bezel {
+  padding: 14px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, var(--chrome), var(--chrome-dark));
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Pantalla de tubo: esquinas muy redondeadas y algo abombadas */
+.tv-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--glass);
+  border-radius: 28px / 34px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 6px #1a1612;
+}
+
+/* El div #player se reemplaza por el iframe de YouTube */
+.tv-screen iframe,
+#player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Cristal: reflejo, viñeta y líneas de barrido. No captura clics. */
+.glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 60% 40% at 28% 18%, rgba(255, 255, 255, 0.13), transparent 70%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+}
+
+.screen-msg {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--amber);
+  background: var(--glass);
+}
+
+.screen-msg[hidden] {
+  display: none;
+}
+
+/* Placa con el nombre */
+.nameplate {
+  align-self: center;
+  margin: 0;
+  padding: 4px 22px 6px;
+  font-family: "Righteous", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 3.4vw, 1.6rem);
+  letter-spacing: 0.04em;
+  color: var(--wood-dark);
+  background: linear-gradient(180deg, #f1ebde, var(--chrome) 50%, var(--chrome-dark));
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 #fff;
+}
+
+/* --- Panel lateral: altavoz, teclas y piloto --- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.grille {
+  flex: 1;
+  min-height: 90px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle, #1b120b 1.6px, transparent 2px) 0 0 / 8px 8px,
+    linear-gradient(var(--wood-dark), #3a1f10);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+}
+
+/* Teclas físicas: se hunden al pulsarlas */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #2b1d12;
+  background: linear-gradient(180deg, #fbf5e8, #d9cfbb);
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #8f8170, 0 6px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #8f8170, 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.btn-play {
+  background: linear-gradient(180deg, #ffd27a, var(--amber));
+  box-shadow: 0 4px 0 #a8731a, 0 6px 8px rgba(0, 0, 0, 0.35);
+}
+
+.btn-play:active:not(:disabled) {
+  box-shadow: 0 1px 0 #a8731a, 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Piloto de encendido: se ilumina mientras suena el vídeo */
+.led {
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--led-off);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.tv.is-playing .led {
+  background: var(--led-on);
+  box-shadow: 0 0 10px 2px rgba(255, 90, 46, 0.7);
+}
+
+/* --- Patas --- */
+.tv-legs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14%;
+}
+
+.leg {
+  width: 16px;
+  height: 46px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, var(--wood-dark), var(--wood), var(--wood-dark));
+}
+
+.leg:first-child {
+  transform: skewX(14deg);
+  transform-origin: top;
+}
+
+.leg:last-child {
+  transform: skewX(-14deg);
+  transform-origin: top;
+}
+
+/* --- Pantallas estrechas: la tele se convierte en un móvil --- */
+@media (max-width: 640px) {
+  .room {
+    padding: 24px 16px 40px;
+  }
+
+  .tv {
+    max-width: 340px;
+  }
+
+  .antenna,
+  .tv-legs,
+  .grille,
+  .led,
+  .glass {
+    display: none;
+  }
+
+  /* Cuerpo del móvil con su pantalla de app */
+  .cabinet {
+    position: relative;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 18px;
+    min-height: 600px;
+    padding: 58px 16px 40px;
+    border: 10px solid #1d1e22;
+    border-radius: 46px;
+    background: #121316;
+    box-shadow:
+      0 0 0 2px #3a3c42,
+      0 30px 50px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Isla de la cámara */
+  .cabinet::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 96px;
+    height: 26px;
+    transform: translateX(-50%);
+    border-radius: 13px;
+    background: #000;
+  }
+
+  /* Barra de inicio */
+  .cabinet::after {
+    content: "";
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 110px;
+    height: 5px;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .screen-area {
+    gap: 14px;
+  }
+
+  /* El nombre pasa a ser la cabecera de la app */
+  .nameplate {
+    order: -1;
+    align-self: flex-start;
+    padding: 0;
+    font-size: 1.5rem;
+    color: var(--cream);
+    background: none;
+    box-shadow: none;
+  }
+
+  .bezel {
+    padding: 0;
+    border-radius: 12px;
+    background: none;
+    box-shadow: none;
+  }
+
+  .tv-screen {
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  .panel {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Botones de app en lugar de teclas físicas */
+  .btn {
+    padding: 12px 8px;
+    font-size: 0.95rem;
+    color: var(--cream);
+    background: #24262b;
+    border-radius: 999px;
+    box-shadow: none;
+  }
+
+  .btn-play {
+    color: #2b1d12;
+    background: var(--amber);
+    box-shadow: none;
+  }
+
+  .btn:active:not(:disabled),
+  .btn-play:active:not(:disabled) {
+    transform: scale(0.96);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .led {
+    transition: none;
+  }
+}

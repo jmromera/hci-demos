@@ -326,9 +326,7 @@ body {
   padding: 22px 20px;
   border-radius: 6px;
   color: #3a2516;
-  background:
-    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(122, 69, 38, 0.12) 31px 32px),
-    var(--cream);
+  background: var(--cream);
   box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.5);
 }
 

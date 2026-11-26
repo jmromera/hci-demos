@@ -34,17 +34,17 @@ Que el usuario tenga junto a la tele la lista de los canales de YouTube que sigu
 
 ## Criterios de aceptación
 
-- [ ] **CA1**: Dado un navegador sin datos guardados, cuando se abre la página, entonces el panel muestra el texto de lista vacía y la tele tiene el iframe de `nLCablil1Cc`.
-- [ ] **CA2**: Dado un `subscriptions.csv` con 4 filas, una de ellas repetida, cuando se importa, entonces la lista tiene 3 canales y se muestra "3 canales importados. 1 ya estaba."
-- [ ] **CA3**: Dado un `.csv` sin IDs de canal válidos, cuando se importa, entonces se muestra "Este fichero no tiene canales de YouTube" y la lista no cambia.
-- [ ] **CA4**: Dado el formulario, cuando se añade un enlace `youtube.com/channel/UC…` con el nombre "Prueba", entonces "Prueba" aparece en la lista en orden alfabético.
-- [ ] **CA5**: Dado el formulario, cuando se escribe `@midudev`, entonces se explica que hace falta el ID y la lista no cambia.
-- [ ] **CA6**: Dada una lista con canales, cuando se recarga la página, entonces los mismos canales siguen en la lista.
-- [ ] **CA7**: Dado un canal con vídeos públicos, cuando se pulsa, entonces `player.getPlaylist()` no está vacía, `getPlayerState()` llega a 1 y el canal tiene `aria-current="true"`.
-- [ ] **CA8**: Dado un canal sintonizado, cuando se pulsa Pausa, entonces `getPlayerState()` es 2.
-- [ ] **CA9**: Dado un canal, cuando se pulsa "Quitar" y se recarga, entonces el canal ya no está.
-- [ ] **CA10**: Ninguna petición de la página va a `googleapis.com`.
-- [ ] **CA11**: Dado un viewport de 360 px, entonces no hay scroll horizontal y el panel está dentro del móvil, debajo de los botones. A 1000 px está debajo de la tele y a 1280 px, a su lado.
+- [x] **CA1**: Dado un navegador sin datos guardados, cuando se abre la página, entonces el panel muestra el texto de lista vacía y la tele tiene el iframe de `nLCablil1Cc`.
+- [x] **CA2**: Dado un `subscriptions.csv` con 4 filas, una de ellas repetida, cuando se importa, entonces la lista tiene 3 canales y se muestra "3 canales importados. 1 ya estaba."
+- [x] **CA3**: Dado un `.csv` sin IDs de canal válidos, cuando se importa, entonces se muestra "Este fichero no tiene canales de YouTube" y la lista no cambia.
+- [x] **CA4**: Dado el formulario, cuando se añade un enlace `youtube.com/channel/UC…` con el nombre "Prueba", entonces "Prueba" aparece en la lista en orden alfabético.
+- [x] **CA5**: Dado el formulario, cuando se escribe `@midudev`, entonces se explica que hace falta el ID y la lista no cambia.
+- [x] **CA6**: Dada una lista con canales, cuando se recarga la página, entonces los mismos canales siguen en la lista.
+- [x] **CA7**: Dado un canal con vídeos públicos, cuando se pulsa, entonces `player.getPlaylist()` no está vacía, `getPlayerState()` llega a 1 y el canal tiene `aria-current="true"`.
+- [x] **CA8**: Dado un canal sintonizado, cuando se pulsa Pausa, entonces `getPlayerState()` es 2.
+- [x] **CA9**: Dado un canal, cuando se pulsa "Quitar" y se recarga, entonces el canal ya no está.
+- [x] **CA10**: Ninguna petición de la página va a la API de datos (`www.googleapis.com/youtube/`).
+- [x] **CA11**: Dado un viewport de 360 px, entonces no hay scroll horizontal y el panel está dentro del móvil, debajo de los botones. A 1000 px está debajo de la tele y a 1280 px, a su lado.
 
 ## ADRs aplicables
 
@@ -59,3 +59,4 @@ Que el usuario tenga junto a la tele la lista de los canales de YouTube que sigu
 
 - 2026-11-26: versión inicial.
 - 2026-11-26: sin API de datos (D6, ADR 0003). Se quitan lista de vídeos, avatares, búsqueda por `@nombre` y caché; pulsar un canal reproduce su lista de subidas.
+- 2026-11-26: CA10 decía "ninguna petición a `googleapis.com`", pero Google Fonts y el propio reproductor de YouTube usan subdominios de `googleapis.com`. Se precisa: ninguna llamada a la API de datos (`www.googleapis.com/youtube/`).

@@ -83,8 +83,8 @@ Lo que solo puedes hacer tú:
 | P4 | Verificación de CA1–CA8 | Hecho y comprobado | P3 | Ejecución en navegador |
 | P5 | Spec de canales y ADRs 0001–0002 | Hecho y comprobado | D3, D4 | Ficheros creados |
 | P6 | Lógica de canales sin API (`canales.js`): CSV de Takeout, ID a mano, lista y almacenamiento | Hecho y comprobado | P5, D6 | `node --test "tests/*.test.js"`: 14/14 en verde |
-| P7 | Panel "Mis canales" (`canales-ui.js`, estilos) y cambio de canal en la tele | En curso | P6 | Capturas en 360, 1000 y 1280 px |
-| P8 | Verificación de CA1–CA11 de canales | No empezado | P7 | Ejecución en la URL publicada |
+| P7 | Panel "Mis canales" (`canales-ui.js`, estilos) y cambio de canal en la tele | Hecho y comprobado | P6 | Capturas en 360, 1000 y 1280 px revisadas |
+| P8 | Verificación de CA1–CA11 de canales | Hecho y comprobado | P7 | Playwright en la URL publicada, con CSV de prueba |
 
 Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y comprobado`
 
@@ -139,3 +139,10 @@ Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y
 - Comprobado: 20 tests con `node --test "tests/*.test.js"`; vistos en rojo sin el módulo y en verde con él.
 - Decisiones nuevas: –
 - Siguiente: P7 en cuanto se responda D5; P8 cuando esté la clave de API.
+
+### 2026-11-26 (6)
+
+- Hecho: D6 decidida por el usuario (sin clave de API). ADR 0003 sustituye a 0002. `canales.js` simplificado (sin cliente de API ni caché). Panel "Mis canales" con importación de Takeout, alta por ID y cambio de canal con la lista de subidas.
+- Comprobado: 14 tests en verde. CA1–CA11 de canales en https://jmromera.github.io/mitv/ con Playwright (CSV con 4 filas y una repetida, canal real "Google for Developers": lista de 200 vídeos, estado 1, Pausa → 2). Diseño en 360, 1000 y 1280 px.
+- Decisiones nuevas: D6 (decidida: B)
+- Siguiente: – (ideas en "Después")

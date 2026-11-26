@@ -1,6 +1,6 @@
 # 0002. Datos públicos de YouTube con una clave de API restringida por dominio
 
-- **Estado:** Aceptado
+- **Estado:** Sustituido por [0003](0003-canales-sin-api-de-datos.md)
 - **Fecha:** 2026-11-26
 - **Sustituye a:** –
 - **Origen:** D4 del roadmap

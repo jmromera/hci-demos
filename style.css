@@ -305,6 +305,238 @@ body {
   transform-origin: top;
 }
 
+/* --- Panel "Mis canales": guía de programación en papel --- */
+.room {
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.guide {
+  width: 100%;
+  max-width: 860px;
+  padding: 22px 20px;
+  border-radius: 6px;
+  color: #3a2516;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(122, 69, 38, 0.12) 31px 32px),
+    var(--cream);
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+.guide-title {
+  margin: 0 0 14px;
+  font-family: "Righteous", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--wood);
+}
+
+.guide-status {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.guide-status.is-error {
+  color: #a3261a;
+}
+
+.guide-empty {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.guide code {
+  font-size: 0.85em;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(122, 69, 38, 0.12);
+}
+
+.channel-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px dashed rgba(122, 69, 38, 0.3);
+}
+
+.channel-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.channel-open:hover .channel-name {
+  text-decoration: underline;
+}
+
+.channel-letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--cream);
+  background: var(--wood);
+}
+
+.channel-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Canal sintonizado */
+.channel-open[aria-current="true"] .channel-letter {
+  background: var(--led-on);
+}
+
+.channel-open[aria-current="true"] .channel-name {
+  font-weight: 700;
+}
+
+.channel-remove {
+  flex: none;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #7a5a44;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.channel-remove:hover {
+  color: #a3261a;
+}
+
+.guide-add summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.guide-add[open] summary {
+  margin-bottom: 10px;
+}
+
+.guide-btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 9px 14px;
+  color: #2b1d12;
+  background: var(--amber);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.guide-btn-secondary {
+  color: var(--cream);
+  background: var(--wood);
+}
+
+.import-btn {
+  margin-bottom: 14px;
+}
+
+/* El input de fichero real queda oculto; el label hace de botón */
+.import-btn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.import-btn:focus-within {
+  outline: 3px solid var(--wood);
+  outline-offset: 2px;
+}
+
+.add-form {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.add-form label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.add-form input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  color: #2b1d12;
+  background: #fffaf0;
+  border: 1px solid rgba(122, 69, 38, 0.4);
+  border-radius: 6px;
+}
+
+.add-form .guide-btn {
+  margin-top: 6px;
+}
+
+.guide-hint {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #7a5a44;
+}
+
+.guide :focus-visible {
+  outline: 3px solid var(--wood);
+  outline-offset: 2px;
+}
+
+/* Pantalla ancha: la guía va al lado de la tele */
+@media (min-width: 1200px) {
+  .room {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .guide {
+    flex: none;
+    width: 300px;
+  }
+}
+
 /* --- Pantallas estrechas: la tele se convierte en un móvil --- */
 @media (max-width: 640px) {
   .room {
@@ -422,6 +654,65 @@ body {
   .btn-play:active:not(:disabled) {
     transform: scale(0.96);
     box-shadow: none;
+  }
+
+  /* La guía pasa a ser una sección de la app, dentro del móvil */
+  .guide {
+    max-width: none;
+    padding: 4px 0 0;
+    color: var(--cream);
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid #24262b;
+  }
+
+  .guide-title {
+    margin: 12px 0 8px;
+    font-size: 1.1rem;
+    color: var(--cream);
+  }
+
+  .guide-status.is-error {
+    color: #ff9a85;
+  }
+
+  .guide code {
+    background: #24262b;
+  }
+
+  .channel-list {
+    max-height: 240px;
+  }
+
+  .channel {
+    border-bottom: 1px solid #24262b;
+  }
+
+  .channel-letter {
+    background: #34373e;
+  }
+
+  .channel-remove {
+    color: #9a9ca3;
+  }
+
+  .guide-btn-secondary {
+    background: #34373e;
+  }
+
+  .add-form input {
+    color: var(--cream);
+    background: #1d1f24;
+    border-color: #34373e;
+  }
+
+  .guide-hint {
+    color: #9a9ca3;
+  }
+
+  .guide :focus-visible,
+  .import-btn:focus-within {
+    outline-color: var(--amber);
   }
 }
 

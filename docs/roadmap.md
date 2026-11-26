@@ -55,20 +55,23 @@ Página HTML5 que simula una televisión con un vídeo de YouTube (`nLCablil1Cc`
 - B. Cajón desplegable con un botón "Canales" en el panel de la tele: la tele sigue sola en pantalla, pero los canales quedan escondidos.
 
 **Bloquea:** P7 (maquetación del panel).
-**Estado:** Abierta
+**Estado:** Decidida: A
 **ADR:** –
+
+### D6. ¿Creamos la clave de la API de datos de YouTube?
+
+- A. Sí: avatares, lista de vídeos y búsqueda por `@nombre`, a cambio de configurar Google Cloud.
+- **B. No: lo que se pueda sin clave; pulsar un canal reproduce su lista de subidas** (decisión del usuario: es una actividad de clase).
+
+**Bloquea:** P6–P8.
+**Estado:** Decidida: B
+**ADR:** [0003](adr/0003-canales-sin-api-de-datos.md) (sustituye a 0002)
 
 ## Tus manos
 
 Lo que solo puedes hacer tú:
 
-- [ ] Revisar la página en tu navegador y con tu sesión (desbloquea la entrega): abre `index.html` desde un servidor local (`python -m http.server` y entra en `http://localhost:8000`). La API de YouTube puede fallar desde `file://`.
-- [ ] Crear la clave de API de YouTube (desbloquea comprobar CA4, CA5, CA7, CA8 y CA10 de [canales](../specs/canales.md)):
-  1. En <https://console.cloud.google.com> crea un proyecto (por ejemplo, "mitv").
-  2. "APIs y servicios" → "Biblioteca" → habilita **YouTube Data API v3**.
-  3. "Credenciales" → "Crear credenciales" → "Clave de API".
-  4. Edita la clave: en "Restricciones de aplicación" elige "Sitios web" y añade `https://jmromera.github.io/*` y `http://localhost:*`. En "Restricciones de API" elige solo "YouTube Data API v3".
-  5. Pásame la clave. Al estar restringida, puede ir en el código público ([ADR 0002](adr/0002-api-youtube-clave-restringida.md)).
+- [ ] Revisar la página en tu navegador y con tu sesión (desbloquea la entrega): abre <https://jmromera.github.io/mitv/>. Para probar la importación, descarga tu `subscriptions.csv` desde <https://takeout.google.com> (solo "YouTube y YouTube Music" → "suscripciones").
 
 ## Pasos
 
@@ -79,9 +82,9 @@ Lo que solo puedes hacer tú:
 | P3 | JS: API de iframes y controles | Hecho y comprobado | P2 | CA2–CA7 en navegador |
 | P4 | Verificación de CA1–CA8 | Hecho y comprobado | P3 | Ejecución en navegador |
 | P5 | Spec de canales y ADRs 0001–0002 | Hecho y comprobado | D3, D4 | Ficheros creados |
-| P6 | Lógica de canales: importar CSV, añadir a mano, guardar, caché y cliente de la API (`canales.js`) | Hecho y comprobado | P5 | `node --test "tests/*.test.js"`: 20/20 en verde, con `fetch` simulado. La API real se comprueba en P8 |
-| P7 | Maquetación del panel "Mis canales" | Esperando D5 | P6 | Capturas en escritorio y 360 px (CA1, CA12) |
-| P8 | Verificación de CA1–CA13 de canales | Esperando tus manos (clave de API) | P6, P7 | Ejecución en la URL publicada |
+| P6 | Lógica de canales sin API (`canales.js`): CSV de Takeout, ID a mano, lista y almacenamiento | Hecho y comprobado | P5, D6 | `node --test "tests/*.test.js"`: 14/14 en verde |
+| P7 | Panel "Mis canales" (`canales-ui.js`, estilos) y cambio de canal en la tele | En curso | P6 | Capturas en 360, 1000 y 1280 px |
+| P8 | Verificación de CA1–CA11 de canales | No empezado | P7 | Ejecución en la URL publicada |
 
 Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y comprobado`
 

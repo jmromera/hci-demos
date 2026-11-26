@@ -47,8 +47,42 @@
         <span class="leg"></span>
       </div>
     </div>
+
+    <!-- En pantallas estrechas canales-ui.js mueve este panel dentro del móvil (D5) -->
+    <aside id="guide" class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">Mis canales</h2>
+
+      <p id="guide-status" class="guide-status" role="status" hidden></p>
+
+      <p id="guide-empty" class="guide-empty" hidden>
+        Aún no tienes canales. Importa el <code>subscriptions.csv</code> de Google Takeout
+        o añade uno con su ID.
+      </p>
+      <ul id="channel-list" class="channel-list"></ul>
+
+      <details class="guide-add">
+        <summary>Añadir canales</summary>
+        <label class="guide-btn import-btn">
+          Importar desde Google Takeout
+          <input id="import-input" type="file" accept=".csv,text/csv">
+        </label>
+        <form id="add-form" class="add-form">
+          <label for="add-id">ID o enlace del canal</label>
+          <input id="add-id" type="text" placeholder="UC… o youtube.com/channel/UC…" autocomplete="off" spellcheck="false" required>
+          <label for="add-name">Nombre</label>
+          <input id="add-name" type="text" placeholder="Cómo quieres verlo en la lista" autocomplete="off">
+          <button type="submit" class="guide-btn guide-btn-secondary">Añadir canal</button>
+          <p class="guide-hint">
+            El ID está en YouTube: abre el canal, pulsa «más» en su descripción y luego
+            «Compartir canal» → «Copiar ID del canal».
+          </p>
+        </form>
+      </details>
+    </aside>
   </main>
 
   <script src="app.js"></script>
+  <script src="canales.js"></script>
+  <script src="canales-ui.js"></script>
 </body>
 </html>

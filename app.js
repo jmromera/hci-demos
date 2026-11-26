@@ -100,5 +100,13 @@ function loadApi() {
   }, API_TIMEOUT_MS);
 }
 
+// Para el panel de canales: pone en la tele la lista de subidas de un canal,
+// empezando por el vídeo más reciente. Devuelve false si la tele aún no está lista.
+window.mitvPlayPlaylist = function (playlistId) {
+  if (!player || buttons.play.disabled) return false;
+  player.loadPlaylist({ list: playlistId, listType: "playlist", index: 0 });
+  return true;
+};
+
 setButtonsEnabled(false);
 loadApi();

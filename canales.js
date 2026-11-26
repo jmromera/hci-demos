@@ -5,13 +5,7 @@
 
   const CHANNEL_ID = /^UC[\w-]{22}$/;
   const HANDLE = /^@[\w.-]{3,30}$/;
-  const API_BASE = "https://www.googleapis.com/youtube/v3/";
   const CHANNELS_KEY = "mitv.channels";
-  const CACHE_PREFIX = "mitv.cache.";
-  const CHANNEL_TTL = 7 * 24 * 3600 * 1000; // 7 días
-  const VIDEOS_TTL = 30 * 60 * 1000; // 30 minutos
-  const MAX_VIDEOS = 10;
-  const BATCH = 50;
 
   // --- CSV de Google Takeout ---
 
@@ -47,8 +41,10 @@
 
   // --- Campo "Añadir canal" ---
 
+  // Devuelve { id }, { handle } (no resoluble sin la API, ADR 0003) o null.
   function parseChannelInput(input) {
     const text = String(input || "").trim();
+    if (CHANNEL_ID.test(text)) return { id: text };
     if (HANDLE.test(text)) return { handle: text };
     let url;
     try {
@@ -61,6 +57,11 @@
     if (first && HANDLE.test(first)) return { handle: first };
     if (first === "channel" && CHANNEL_ID.test(second || "")) return { id: second };
     return null;
+  }
+
+  // La lista de subidas de un canal es su ID con "UU" en lugar de "UC".
+  function uploadsPlaylistId(channelId) {
+    return "UU" + channelId.slice(2);
   }
 
   // --- Lista de canales ---
@@ -86,155 +87,50 @@
     return channels.filter((c) => c.id !== id);
   }
 
-  // --- Almacenamiento: localStorage si se puede, memoria si no ---
+  // --- Almacenamiento: localStorage si se puede, memoria si no (ADR 0001) ---
 
-  function createStore(storage, now = Date.now) {
-    const memory = new Map();
+  function createStore(storage) {
+    let memory = null;
     let persistent = true;
     try {
-      storage.setItem(CACHE_PREFIX + "probe", "1");
-      storage.removeItem(CACHE_PREFIX + "probe");
+      storage.setItem("mitv.probe", "1");
+      storage.removeItem("mitv.probe");
     } catch {
       persistent = false;
-    }
-
-    function read(key) {
-      if (persistent) {
-        try {
-          const raw = storage.getItem(key);
-          return raw == null ? null : JSON.parse(raw);
-        } catch {
-          return null;
-        }
-      }
-      return memory.has(key) ? memory.get(key) : null;
-    }
-
-    function write(key, value) {
-      if (persistent) {
-        try {
-          storage.setItem(key, JSON.stringify(value));
-          return;
-        } catch {
-          // Cuota llena o bloqueo a mitad de sesión: seguimos en memoria.
-        }
-      }
-      memory.set(key, value);
     }
 
     return {
       get persistent() { return persistent; },
       loadChannels() {
-        const list = read(CHANNELS_KEY);
-        return Array.isArray(list) ? list : [];
-      },
-      saveChannels(list) { write(CHANNELS_KEY, list); },
-      getCached(key, ttl) {
-        const entry = read(CACHE_PREFIX + key);
-        if (!entry || typeof entry.t !== "number" || now() - entry.t > ttl) return null;
-        return entry.v;
-      },
-      setCached(key, value) { write(CACHE_PREFIX + key, { t: now(), v: value }); },
-    };
-  }
-
-  // --- Cliente de la API de datos de YouTube v3 (solo llamadas de 1 unidad, ADR 0002) ---
-
-  function apiError(code, message) {
-    const err = new Error(message);
-    err.code = code;
-    return err;
-  }
-
-  function toChannel(item) {
-    const thumbs = item.snippet.thumbnails || {};
-    return {
-      id: item.id,
-      title: item.snippet.title,
-      avatar: (thumbs.default || thumbs.medium || {}).url || "",
-      uploads: item.contentDetails.relatedPlaylists.uploads,
-    };
-  }
-
-  function createApi({ key, fetch, store }) {
-    async function call(endpoint, params) {
-      if (!key) throw apiError("no-key", "Falta la clave de la API de YouTube");
-      const url = new URL(API_BASE + endpoint);
-      Object.entries({ ...params, key }).forEach(([k, v]) => url.searchParams.set(k, v));
-      let res;
-      try {
-        res = await fetch(url.toString());
-      } catch {
-        throw apiError("api", "Sin conexión con la API de YouTube");
-      }
-      if (!res.ok) throw apiError("api", "La API de YouTube respondió " + res.status);
-      return res.json();
-    }
-
-    async function getChannelByHandle(handle) {
-      const data = await call("channels", { part: "snippet,contentDetails", forHandle: handle });
-      const item = (data.items || [])[0];
-      if (!item) return null;
-      const channel = toChannel(item);
-      store.setCached("ch." + channel.id, channel);
-      return channel;
-    }
-
-    async function getChannelsInfo(ids) {
-      const result = {};
-      const missing = [];
-      for (const id of ids) {
-        const cached = store.getCached("ch." + id, CHANNEL_TTL);
-        if (cached) result[id] = cached;
-        else missing.push(id);
-      }
-      for (let i = 0; i < missing.length; i += BATCH) {
-        const data = await call("channels", {
-          part: "snippet,contentDetails",
-          id: missing.slice(i, i + BATCH).join(","),
-          maxResults: BATCH,
-        });
-        for (const item of data.items || []) {
-          const channel = toChannel(item);
-          store.setCached("ch." + channel.id, channel);
-          result[channel.id] = channel;
+        if (!persistent) return memory || [];
+        try {
+          const list = JSON.parse(storage.getItem(CHANNELS_KEY));
+          return Array.isArray(list) ? list : [];
+        } catch {
+          return [];
         }
-      }
-      return result;
-    }
-
-    async function getLatestVideos(channel) {
-      const cacheKey = "v." + channel.id;
-      const cached = store.getCached(cacheKey, VIDEOS_TTL);
-      if (cached) return cached;
-      const data = await call("playlistItems", {
-        part: "snippet",
-        playlistId: channel.uploads,
-        maxResults: 50,
-      });
-      const videos = (data.items || [])
-        .map(({ snippet }) => ({
-          videoId: snippet.resourceId.videoId,
-          title: snippet.title,
-          publishedAt: snippet.publishedAt,
-          thumb: ((snippet.thumbnails || {}).medium || (snippet.thumbnails || {}).default || {}).url || "",
-        }))
-        .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1))
-        .slice(0, MAX_VIDEOS);
-      store.setCached(cacheKey, videos);
-      return videos;
-    }
-
-    return { getChannelByHandle, getChannelsInfo, getLatestVideos };
+      },
+      saveChannels(list) {
+        if (persistent) {
+          try {
+            storage.setItem(CHANNELS_KEY, JSON.stringify(list));
+            return;
+          } catch {
+            persistent = false; // cuota llena o bloqueo a mitad de sesión
+          }
+        }
+        memory = list;
+      },
+    };
   }
 
   const api = {
     parseTakeoutCsv,
     parseChannelInput,
+    uploadsPlaylistId,
     mergeChannels,
     removeChannel,
     createStore,
-    createApi,
   };
 
   if (typeof module === "object" && module.exports) module.exports = api;

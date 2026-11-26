@@ -31,14 +31,14 @@ El vídeo es <https://www.youtube.com/watch?v=nLCablil1Cc> (ID `nLCablil1Cc`) y 
 
 ## Criterios de aceptación
 
-- [ ] **CA1**: Dado que se abre la página, cuando termina de cargar, entonces existe un único iframe de `youtube.com/embed/nLCablil1Cc` y el televisor muestra marco, pantalla y patas.
-- [ ] **CA2**: Dado el reproductor listo, cuando se pulsa Play, entonces `getPlayerState()` es 1 (reproduciendo) y `getCurrentTime()` avanza desde ≈0.
-- [ ] **CA3**: Dado el vídeo reproduciéndose, cuando se pulsa Pausa, entonces `getPlayerState()` es 2 y el tiempo deja de avanzar.
-- [ ] **CA4**: Dado el vídeo sin silenciar, cuando se pulsa Mute, entonces `isMuted()` es `true` y el botón dice "Unmute"; al pulsarlo de nuevo, `isMuted()` es `false` y dice "Mute".
-- [ ] **CA5**: Dado el vídeo en reproducción pasados unos segundos, cuando se pulsa Stop y luego Play, entonces el vídeo vuelve a empezar en ≈0 s.
-- [ ] **CA6**: Dado el reproductor aún no listo, entonces los botones tienen `disabled`.
-- [ ] **CA7**: Dado que la API de YouTube no carga, entonces la pantalla muestra un mensaje de error y los botones siguen desactivados.
-- [ ] **CA8**: Dado un viewport de 360 px de ancho, entonces no hay scroll horizontal y la pantalla mantiene 16:9.
+- [x] **CA1**: Dado que se abre la página, cuando termina de cargar, entonces existe un único iframe de `youtube.com/embed/nLCablil1Cc` y el televisor muestra marco, pantalla y patas.
+- [x] **CA2**: Dado el reproductor listo, cuando se pulsa Play, entonces `getPlayerState()` es 1 (reproduciendo) y `getCurrentTime()` avanza desde ≈0.
+- [x] **CA3**: Dado el vídeo reproduciéndose, cuando se pulsa Pausa, entonces `getPlayerState()` es 2 y el tiempo deja de avanzar.
+- [x] **CA4**: Dado el vídeo sin silenciar, cuando se pulsa Mute, entonces `isMuted()` es `true` y el botón dice "Unmute"; al pulsarlo de nuevo, `isMuted()` es `false` y dice "Mute".
+- [x] **CA5**: Dado el vídeo en reproducción pasados unos segundos, cuando se pulsa Stop y luego Play, entonces el vídeo vuelve a empezar en ≈0 s.
+- [x] **CA6**: Dado el reproductor aún no listo, entonces los botones tienen `disabled`.
+- [x] **CA7**: Dado que la API de YouTube no carga, entonces la pantalla muestra un mensaje de error y los botones siguen desactivados.
+- [x] **CA8**: Dado un viewport de 360 px de ancho, entonces no hay scroll horizontal y la pantalla mantiene 16:9.
 
 ## ADRs aplicables
 

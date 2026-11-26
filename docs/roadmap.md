@@ -19,7 +19,7 @@ Página HTML5 que simula una televisión con un vídeo de YouTube (`nLCablil1Cc`
 - B. Sí, pero silenciado: se ve movimiento al abrir, pero hay que pulsar Unmute y puede confundir.
 
 **Bloquea:** nada (implementado con A).
-**Estado:** Abierta
+**Estado:** Aceptada (A)
 **ADR:** –
 
 ### D2. ¿Incluir el botón opcional Stop?
@@ -28,7 +28,7 @@ Página HTML5 que simula una televisión con un vídeo de YouTube (`nLCablil1Cc`
 - B. No: interfaz más simple, con solo los tres botones de la maqueta.
 
 **Bloquea:** nada (implementado con A).
-**Estado:** Abierta
+**Estado:** Aceptada (A)
 **ADR:** –
 
 ## Tus manos
@@ -51,7 +51,7 @@ Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y
 ## Definición de terminado
 
 - [x] CA1–CA8 de la spec comprobados uno a uno.
-- [ ] D1 y D2 respondidas o aceptadas.
+- [x] D1 y D2 respondidas o aceptadas.
 
 ## Después
 
@@ -79,4 +79,4 @@ Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y
 - Hecho: rediseño (tele de los 70 con mueble de madera; por debajo de 640 px se muestra como un móvil). Publicado en GitHub Pages: https://jmromera.github.io/mitv/
 - Comprobado: CA1–CA8 en la URL publicada con Playwright (escritorio 1280 px y móvil 360 px; error simulado bloqueando youtube.com).
 - Decisiones nuevas: –
-- Siguiente: responder D1 y D2.
+- Siguiente: – (D1 y D2 aceptadas tal cual)

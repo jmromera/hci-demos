@@ -79,7 +79,7 @@ Lo que solo puedes hacer tú:
 | P3 | JS: API de iframes y controles | Hecho y comprobado | P2 | CA2–CA7 en navegador |
 | P4 | Verificación de CA1–CA8 | Hecho y comprobado | P3 | Ejecución en navegador |
 | P5 | Spec de canales y ADRs 0001–0002 | Hecho y comprobado | D3, D4 | Ficheros creados |
-| P6 | Lógica de canales: importar CSV, añadir a mano, guardar, caché y cliente de la API | No empezado | P5 | CA2, CA3, CA6, CA9, CA13 sin clave; resto con clave |
+| P6 | Lógica de canales: importar CSV, añadir a mano, guardar, caché y cliente de la API (`canales.js`) | Hecho y comprobado | P5 | `node --test "tests/*.test.js"`: 20/20 en verde, con `fetch` simulado. La API real se comprueba en P8 |
 | P7 | Maquetación del panel "Mis canales" | Esperando D5 | P6 | Capturas en escritorio y 360 px (CA1, CA12) |
 | P8 | Verificación de CA1–CA13 de canales | Esperando tus manos (clave de API) | P6, P7 | Ejecución en la URL publicada |
 
@@ -129,3 +129,10 @@ Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y
 - Comprobado: –
 - Decisiones nuevas: D3, D4 (decididas), D5 (abierta)
 - Siguiente: P6 (no depende de D5 ni de la clave para la parte local).
+
+### 2026-11-26 (5)
+
+- Hecho: P6, `canales.js` sin DOM (CSV de Takeout, campo "Añadir canal", lista, almacenamiento con respaldo en memoria, caché y cliente de la API sin `search`). Todavía no está enganchado a la página.
+- Comprobado: 20 tests con `node --test "tests/*.test.js"`; vistos en rojo sin el módulo y en verde con él.
+- Decisiones nuevas: –
+- Siguiente: P7 en cuanto se responda D5; P8 cuando esté la clave de API.

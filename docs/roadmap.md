@@ -31,11 +31,44 @@ Página HTML5 que simula una televisión con un vídeo de YouTube (`nLCablil1Cc`
 **Estado:** Aceptada (A)
 **ADR:** –
 
+### D3. ¿Cómo se obtienen los canales que sigue el usuario?
+
+- **A. Sin login: importar `subscriptions.csv` de Google Takeout o añadir a mano, guardado en el navegador** (mi propuesta): sin servidor ni OAuth.
+- B. Login con Google y `subscriptions.list`: sincroniza solo, pero obliga a iniciar sesión.
+
+**Bloquea:** P5–P8.
+**Estado:** Decidida: A
+**ADR:** [0001](adr/0001-sin-login-datos-en-navegador.md)
+
+### D4. ¿Cómo se leen los datos públicos de YouTube?
+
+- **A. API de datos v3 con clave restringida por dominio, solo llamadas de 1 unidad y caché** (mi propuesta).
+- B. RSS de cada canal: sin clave, pero bloqueado por CORS sin proxy.
+
+**Bloquea:** P6–P8.
+**Estado:** Decidida: A
+**ADR:** [0002](adr/0002-api-youtube-clave-restringida.md)
+
+### D5. ¿Dónde va el panel "Mis canales"?
+
+- **A. Columna junto a la tele en escritorio; dentro de la app del móvil, debajo de los botones, en pantallas estrechas** (mi propuesta): se ve siempre y en móvil encaja con la idea de app.
+- B. Cajón desplegable con un botón "Canales" en el panel de la tele: la tele sigue sola en pantalla, pero los canales quedan escondidos.
+
+**Bloquea:** P7 (maquetación del panel).
+**Estado:** Abierta
+**ADR:** –
+
 ## Tus manos
 
 Lo que solo puedes hacer tú:
 
 - [ ] Revisar la página en tu navegador y con tu sesión (desbloquea la entrega): abre `index.html` desde un servidor local (`python -m http.server` y entra en `http://localhost:8000`). La API de YouTube puede fallar desde `file://`.
+- [ ] Crear la clave de API de YouTube (desbloquea comprobar CA4, CA5, CA7, CA8 y CA10 de [canales](../specs/canales.md)):
+  1. En <https://console.cloud.google.com> crea un proyecto (por ejemplo, "mitv").
+  2. "APIs y servicios" → "Biblioteca" → habilita **YouTube Data API v3**.
+  3. "Credenciales" → "Crear credenciales" → "Clave de API".
+  4. Edita la clave: en "Restricciones de aplicación" elige "Sitios web" y añade `https://jmromera.github.io/*` y `http://localhost:*`. En "Restricciones de API" elige solo "YouTube Data API v3".
+  5. Pásame la clave. Al estar restringida, puede ir en el código público ([ADR 0002](adr/0002-api-youtube-clave-restringida.md)).
 
 ## Pasos
 
@@ -45,6 +78,10 @@ Lo que solo puedes hacer tú:
 | P2 | HTML + CSS de la tele (tele retro; móvil en pantallas estrechas) | Hecho y comprobado | P1 | Captura en escritorio y 360 px |
 | P3 | JS: API de iframes y controles | Hecho y comprobado | P2 | CA2–CA7 en navegador |
 | P4 | Verificación de CA1–CA8 | Hecho y comprobado | P3 | Ejecución en navegador |
+| P5 | Spec de canales y ADRs 0001–0002 | Hecho y comprobado | D3, D4 | Ficheros creados |
+| P6 | Lógica de canales: importar CSV, añadir a mano, guardar, caché y cliente de la API | No empezado | P5 | CA2, CA3, CA6, CA9, CA13 sin clave; resto con clave |
+| P7 | Maquetación del panel "Mis canales" | Esperando D5 | P6 | Capturas en escritorio y 360 px (CA1, CA12) |
+| P8 | Verificación de CA1–CA13 de canales | Esperando tus manos (clave de API) | P6, P7 | Ejecución en la URL publicada |
 
 Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y comprobado`
 
@@ -56,7 +93,12 @@ Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y
 ## Después
 
 - Barra de volumen o de progreso.
-- Selector de varios vídeos como "canales".
+- Encendido y apagado de la tele con efecto de tubo.
+- "Ver más tarde" que recuerda el segundo donde lo dejaste.
+- Notas con marca de tiempo.
+- Canales "en directo" con horario (todos ven lo mismo a la vez).
+- Saltar patrocinios con SponsorBlock.
+- Descartado: descargar vídeos (lo prohíben las condiciones de YouTube).
 
 ## Log
 
@@ -80,3 +122,10 @@ Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y
 - Comprobado: CA1–CA8 en la URL publicada con Playwright (escritorio 1280 px y móvil 360 px; error simulado bloqueando youtube.com).
 - Decisiones nuevas: –
 - Siguiente: – (D1 y D2 aceptadas tal cual)
+
+### 2026-11-26 (4)
+
+- Hecho: D3 y D4 decididas (sin login; API v3 con clave restringida) con ADRs 0001 y 0002. Spec [canales](../specs/canales.md) en borrador. Ideas nuevas en "Después".
+- Comprobado: –
+- Decisiones nuevas: D3, D4 (decididas), D5 (abierta)
+- Siguiente: P6 (no depende de D5 ni de la clave para la parte local).

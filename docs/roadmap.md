@@ -21,6 +21,25 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 **Estado:** Abierta
 **ADR:** –
 
+### D2. ¿Cuándo empieza a contar el temporizador del puzzle?
+
+- **A. Al coger la primera pieza** (mi propuesta): mide lo que se tarda en resolverlo, no en leer la página.
+- B. Al cargar la página.
+- C. Con un botón "Empezar".
+
+**Bloquea:** nada (implementado con A).
+**Estado:** Abierta
+**ADR:** –
+
+### D3. ¿Las piezas del puzzle salen mezcladas?
+
+- **A. Sí** (mi propuesta): si salen en orden no hay nada que resolver.
+- B. No: 1, 2, 3, como en la imagen del enunciado.
+
+**Bloquea:** nada (implementado con A).
+**Estado:** Abierta
+**ADR:** –
+
 ## Tus manos
 
 - [ ] Avisar cuando academia y mitv estén calificadas (desbloquea P3).
@@ -30,7 +49,7 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 | #  | Paso | Estado | Depende de | Comprobación |
 |----|------|--------|------------|--------------|
 | P1 | Importar academia y mitv, portada y publicación | Hecho y comprobado | – | Playwright en local, 14 tests de mitv en verde, URLs publicadas en 200 |
-| P2 | Añadir la siguiente demo | No empezado | P1 | Se abre desde la portada |
+| P2 | Añadir el puzzle ([spec](../puzzle/specs/puzzle.md)) | Hecho y comprobado | P1 | 9 tests; CA1–CA12 con Playwright en Chromium (ratón, teclado y táctil); se abre desde la portada |
 | P3 | Archivar los repos antiguos | Esperando D1 y tus manos | D1 | Repos archivados |
 
 ## Definición de terminado
@@ -56,3 +75,10 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 - Comprobado: Playwright de 320 a 1280 px, modo noche, teclado, táctil y movimiento reducido.
 - Decisiones nuevas: ninguna
 - Siguiente: P2.
+
+### 2026-11-30 (3)
+
+- Hecho: puzzle con temporizador, piezas que encajan (3, 6 y 12) y heurísticas de Nielsen en su README. Contenedor nuevo en la portada.
+- Comprobado: 9 tests; CA1–CA12 con Playwright en Chromium. Sin probar en Firefox, en Safari ni en un móvil real.
+- Decisiones nuevas: D2, D3 (abiertas, implementadas con la propuesta)
+- Siguiente: la próxima demo.

@@ -8,6 +8,7 @@ Portada: https://jmromera.github.io/hci-demos/
 |---|---|---|
 | [academia](academia/) | Reserva accesible de talleres tecnológicos | https://jmromera.github.io/hci-demos/academia/ |
 | [mitv](mitv/) | Televisión con vídeo de YouTube y controles propios | https://jmromera.github.io/hci-demos/mitv/ |
+| [puzzle](puzzle/) | Puzzle de arrastrar y soltar con temporizador | https://jmromera.github.io/hci-demos/puzzle/ |
 
 ## Añadir una demo
 

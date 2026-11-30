@@ -156,17 +156,15 @@ h1 {
 
 /* --- Plaza vacía pintada en el suelo --- */
 .hueco {
-  align-self: start;
-  aspect-ratio: 4 / 3;
-  margin-top: 8.75rem;
+  grid-column: 1 / -1;
+  min-height: 8rem;
   display: grid;
   place-items: center;
   border: 6px dashed var(--linea);
 }
-.hueco p { margin: 1rem; max-width: 12ch; text-align: center; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.hueco p { margin: 1rem; text-align: center; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 
 @media (max-width: 44rem) {
-  .hueco { margin-top: 0; aspect-ratio: 2 / 1; }
   .rotulo { font-size: clamp(2.5rem, 14vw, 4.5rem); }
 }
 

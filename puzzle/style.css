@@ -1,0 +1,212 @@
+/* Puzzle: mesa de noche para que el atardecer sea lo único que brilla. */
+:root {
+  --noche: #171f45;
+  --mesa: #222c5c;
+  --hueco: #10173a;
+  --borde: #7482c4;
+  --texto: #f7f1e6;
+  --suave: #c3c9ea;
+  --sol: #ffcf4a;
+  --error: #ff9d8f;
+  --exito: #8ee6b8;
+  --tablero: min(100vw - 2rem, 42rem);
+  --escala: .5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--texto);
+  font: 1.0625rem/1.5 "Fredoka", system-ui, sans-serif;
+}
+
+.definiciones { position: absolute; }
+
+main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 2rem; }
+h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.75rem); font-weight: 600; line-height: 1.15; }
+header p { margin: .25rem 0 0; color: var(--suave); }
+
+.reloj { line-height: 1.1; }
+.reloj span { display: block; }
+.reloj .tiempo {
+  color: var(--sol);
+  font-size: clamp(2.5rem, 10vw, 3.75rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Tamaño y avance --- */
+.opciones { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; margin-top: 1rem; }
+
+.niveles { display: flex; gap: .5rem; margin: 0; padding: 0; border: 0; }
+.niveles legend { padding: 0; color: var(--suave); }
+.niveles label { position: relative; cursor: pointer; }
+.niveles input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.niveles span {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 2.75rem;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  font-weight: 600;
+}
+.niveles input:checked + span { border-color: var(--sol); background: var(--sol); color: var(--noche); }
+.niveles input:focus-visible + span { outline: 3px solid var(--texto); outline-offset: 3px; }
+
+.avance { flex: 1 1 14rem; display: grid; grid-template-columns: 1fr auto; }
+progress { grid-column: 1 / -1; width: 100%; height: 12px; border: 0; border-radius: 6px; overflow: hidden; background: var(--hueco); accent-color: var(--sol); }
+progress::-webkit-progress-bar { background: var(--hueco); }
+progress::-webkit-progress-value { background: var(--sol); transition: width .3s; }
+progress::-moz-progress-bar { background: var(--sol); }
+
+.mensaje { min-height: 3em; margin: .75rem 0 0; display: flex; align-items: center; }
+.mensaje.es-error { color: var(--error); }
+.mensaje.es-exito { color: var(--exito); }
+.completo .mensaje { font-size: 1.375rem; font-weight: 600; }
+
+/* --- Mesa --- */
+.mesa { display: grid; gap: 1rem; justify-content: center; }
+
+.tablero {
+  position: relative;
+  width: var(--tablero);
+  aspect-ratio: 3 / 2;
+  background: var(--hueco);
+  box-shadow: 0 0 0 4px var(--borde);
+}
+.fondo, .final { position: absolute; inset: 0; width: 100%; height: 100%; }
+.guia { opacity: 0; transition: opacity .3s; }
+.con-imagen .guia { opacity: .3; }
+#contornos path { fill: none; stroke: var(--borde); stroke-width: 3; stroke-dasharray: 10 8; }
+
+.hueco {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--suave);
+  font: inherit;
+  font-size: clamp(1.25rem, 5vw, 2.5rem);
+  font-weight: 600;
+}
+.esperando .hueco:enabled { cursor: pointer; }
+.hueco:disabled .numero { visibility: hidden; }
+.hueco.esta-encima, .esperando .hueco:enabled:hover { background: rgb(255 207 74 / .25); }
+.hueco.rechaza { animation: rechaza .4s; }
+.hueco.pista { background: rgb(255 207 74 / .5); outline: 4px solid var(--sol); outline-offset: -4px; }
+.hueco:focus-visible { outline: 4px solid var(--texto); outline-offset: -4px; }
+
+.bandeja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: .25rem;
+  width: var(--tablero);
+  min-height: 9rem;
+  padding: .75rem;
+  border-radius: 18px;
+  background: var(--mesa);
+}
+
+/* --- Piezas --- */
+.pieza { width: calc(var(--tablero) * var(--w) * var(--escala)); cursor: grab; border-radius: 8px; }
+.pieza svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 4px rgb(0 0 0 / .5)); }
+.pieza:focus-visible { outline: 3px solid var(--texto); }
+.pieza[aria-pressed="true"] { outline: 4px solid var(--sol); }
+.pieza.pista { outline: 4px dashed var(--sol); }
+.junta { fill: none; stroke: #fff; stroke-opacity: .75; stroke-width: 3; }
+.pieza .numero circle { fill: var(--noche); fill-opacity: .85; }
+.pieza .numero text { fill: #fff; font: 600 44px "Fredoka", system-ui, sans-serif; }
+body:not(.con-numeros) .numero { visibility: hidden; }
+
+#encajadas { pointer-events: none; }
+#encajadas .pieza {
+  position: absolute;
+  left: var(--izq);
+  top: var(--arr);
+  width: calc(var(--w) * 100%);
+  animation: encaja .3s ease-out;
+}
+#encajadas .pieza svg { filter: none; }
+#encajadas .numero { visibility: hidden; }
+
+/* --- Final: desaparecen las juntas y la escena cobra vida --- */
+.final { opacity: 0; pointer-events: none; transition: opacity 1s .3s; }
+.completo .final { opacity: 1; }
+.completo .tablero { box-shadow: 0 0 0 4px var(--sol), 0 0 60px rgb(255 154 90 / .6); }
+.completo .bandeja { display: none; }
+.completo .mesa { grid-template-columns: auto; }
+.final .barco { animation: mecer 4s ease-in-out infinite alternate; transform-origin: 450px 480px; }
+.final .olas { animation: oleaje 3s ease-in-out infinite alternate; }
+.final .gaviotas { animation: volar 9s ease-in-out infinite alternate; }
+.final .luz { animation: faro 2.5s ease-in-out infinite alternate; }
+
+/* --- Botones --- */
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; margin-top: 1rem; }
+button:not(.hueco) {
+  min-height: 2.75rem;
+  padding: .5rem 1.125rem;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:not(.hueco):hover:enabled { background: var(--mesa); }
+button:not(.hueco):disabled { opacity: .45; cursor: not-allowed; }
+button[aria-pressed="true"] { border-color: var(--sol); color: var(--sol); }
+button.principal { border-color: var(--sol); background: var(--sol); color: var(--noche); }
+button.principal:hover:enabled { background: #ffe08a; }
+:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+
+details { max-width: 42rem; margin: 1.5rem auto 0; color: var(--suave); }
+summary { font-weight: 600; cursor: pointer; }
+
+dialog { max-width: min(26rem, 100vw - 2rem); border: 2px solid var(--borde); border-radius: 18px; background: var(--mesa); color: var(--texto); }
+dialog::backdrop { background: rgb(8 12 32 / .75); }
+dialog h2 { margin: 0; }
+dialog p { margin: .5rem 0 0; }
+
+/* Piezas pequeñas: casi a tamaño real en la bandeja, para poder tocarlas */
+[data-nivel="6"] { --escala: .55; }
+[data-nivel="12"] { --escala: .62; }
+@media (max-width: 40rem) {
+  [data-nivel="3"] { --escala: .62; }
+  [data-nivel="6"] { --escala: .66; }
+  [data-nivel="12"] { --escala: .78; }
+}
+
+/* Escritorio: la bandeja va al lado y cabe en el alto del tablero */
+@media (min-width: 64rem) {
+  :root { --tablero: min(58vw, 42rem); }
+  .mesa { grid-template-columns: auto 1fr; }
+  .bandeja { width: auto; }
+  [data-nivel="3"], [data-nivel="6"] { --escala: .42; }
+  [data-nivel="12"] { --escala: .44; }
+}
+
+@keyframes rechaza {
+  0%, 100% { transform: none; background: rgb(255 90 70 / .45); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+@keyframes encaja { from { transform: scale(1.12); } }
+@keyframes mecer { from { transform: rotate(-1deg) translateY(2px); } to { transform: rotate(1deg) translateY(-4px); } }
+@keyframes oleaje { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes volar { from { transform: translate(-30px, 8px); } to { transform: translate(50px, -14px); } }
+@keyframes faro { from { opacity: .1; } to { opacity: .55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

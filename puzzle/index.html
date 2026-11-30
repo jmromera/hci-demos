@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzle Drag &amp; Drop</title>
+  <meta name="description" content="Puzzle de arrastrar y soltar con temporizador.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🧩%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="con-numeros">
+  <!-- Ilustración del puzzle: un puerto al atardecer -->
+  <svg class="definiciones" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-cielo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3b2a78"/><stop offset=".45" stop-color="#d2527f"/><stop offset=".8" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd27a"/>
+      </linearGradient>
+      <linearGradient id="g-mar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e8776f"/><stop offset=".3" stop-color="#8a4a8c"/><stop offset="1" stop-color="#1f2a63"/>
+      </linearGradient>
+      <linearGradient id="g-luz"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
+      <g id="escena">
+        <rect width="900" height="600" fill="url(#g-cielo)"/>
+        <g fill="#fff"><circle cx="70" cy="60" r="3"/><circle cx="180" cy="110" r="2"/><circle cx="290" cy="45" r="3"/><circle cx="420" cy="90" r="2"/><circle cx="560" cy="40" r="3"/><circle cx="640" cy="120" r="2"/><circle cx="840" cy="50" r="2"/></g>
+        <circle cx="470" cy="330" r="130" fill="#ffe08a" opacity=".35"/>
+        <circle cx="470" cy="330" r="88" fill="#fff0b3"/>
+        <g fill="#fff" opacity=".55"><path d="M90 190q20-34 60-22 24-30 60-4 40-4 44 26z"/><path d="M640 220q16-28 48-18 22-24 52-2 32-2 36 20z"/></g>
+        <path d="M0 400 90 300l70 60 110-120 120 160z" fill="#7a3b7d"/>
+        <path d="M560 400 680 290l60 55 70-80 90 95v40z" fill="#8d4580"/>
+        <rect y="395" width="900" height="205" fill="url(#g-mar)"/>
+        <g class="reflejo" fill="#fff0b3"><rect x="395" y="408" width="150" height="7" rx="3.5"/><rect x="415" y="430" width="110" height="7" rx="3.5"/><rect x="385" y="455" width="90" height="7" rx="3.5"/><rect x="440" y="535" width="80" height="7" rx="3.5"/></g>
+        <!-- Faro -->
+        <path d="M0 470q60-70 170-62 60 8 70 62z" fill="#3a2355"/>
+        <path d="M82 412 96 210h48l14 202z" fill="#fdf3e3"/>
+        <path d="M91 280h58l4 46H88zM85 368h71l2 44H82z" fill="#d8433b"/>
+        <rect x="90" y="176" width="60" height="36" fill="#ffe27a"/><path d="M84 178 120 140l36 38z" fill="#d8433b"/><rect x="82" y="208" width="76" height="9" fill="#3a2355"/>
+        <path class="luz" d="M150 180 430 120v110L150 208z" fill="url(#g-luz)" opacity=".5"/>
+        <!-- Barco -->
+        <g class="barco">
+          <rect x="292" y="412" width="62" height="36" fill="#2bb3a3"/><rect x="356" y="412" width="62" height="36" fill="#f2b134"/><rect x="420" y="412" width="62" height="36" fill="#5b3fd6"/><rect x="484" y="412" width="62" height="36" fill="#d8433b"/>
+          <rect x="324" y="374" width="62" height="36" fill="#e8664a"/><rect x="388" y="374" width="62" height="36" fill="#2f88d0"/><rect x="452" y="374" width="62" height="36" fill="#2bb3a3"/>
+          <rect x="388" y="336" width="62" height="36" fill="#f2b134"/>
+          <path d="M556 448V340h66v108z" fill="#fdf3e3"/><g fill="#2f4a8a"><rect x="566" y="352" width="18" height="14"/><rect x="592" y="352" width="18" height="14"/><rect x="566" y="378" width="18" height="14"/><rect x="592" y="378" width="18" height="14"/></g>
+          <rect x="576" y="306" width="26" height="36" fill="#d8433b"/><rect x="576" y="314" width="26" height="8" fill="#fdf3e3"/>
+          <path d="M258 448h390l-34 70H306q-34-22-48-70z" fill="#22305f"/><path d="M290 496h334l-10 22H306q-9-8-16-22z" fill="#d8433b"/>
+        </g>
+        <!-- Grúa -->
+        <g fill="#f2b134"><rect x="738" y="190" width="16" height="290"/><rect x="828" y="190" width="16" height="290"/><rect x="640" y="176" width="260" height="18"/><path d="M738 190 784 110h14l46 80h-14l-39-66-39 66z"/><path d="M748 300 838 240l6 10-90 60zM748 400l90-60 6 10-90 60z"/></g>
+        <g stroke="#2a1d45" stroke-width="3"><path d="M680 194v62M716 194v62"/></g><rect x="664" y="256" width="68" height="40" fill="#2bb3a3"/>
+        <path d="M690 478h210v122H660z" fill="#2a1d45"/><path d="M690 478h210v12H688z" fill="#f2b134"/>
+        <!-- Olas y gaviotas -->
+        <g class="olas" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"><path d="M30 520q20-14 40 0t40 0M180 560q20-14 40 0t40 0M400 570q20-14 40 0t40 0M570 552q20-14 40 0t40 0M60 580q20-14 40 0t40 0"/></g>
+        <g class="gaviotas" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M330 190q16-18 30 0 14-18 30 0M560 250q12-14 24 0 12-14 24 0M250 130q10-12 20 0 10-12 20 0"/></g>
+      </g>
+    </defs>
+  </svg>
+
+  <main>
+    <header>
+      <div>
+        <h1>Puzzle Drag &amp; Drop <span aria-hidden="true">🧩</span></h1>
+        <p>Arrastra cada pieza a su posición correcta.</p>
+      </div>
+      <p class="reloj">
+        <span>Tiempo</span>
+        <span id="tiempo" class="tiempo" role="timer">00:00,0</span>
+      </p>
+    </header>
+
+    <div class="opciones">
+      <fieldset class="niveles">
+        <legend>Piezas</legend>
+        <label><input type="radio" name="nivel" value="3" checked><span>3</span></label>
+        <label><input type="radio" name="nivel" value="6"><span>6</span></label>
+        <label><input type="radio" name="nivel" value="12"><span>12</span></label>
+      </fieldset>
+      <div class="avance">
+        <label for="progreso"><span id="progreso-texto">0 de 3 piezas</span></label>
+        <span id="fallos">0 fallos</span>
+        <progress id="progreso" value="0" max="3"></progress>
+      </div>
+    </div>
+
+    <p id="mensaje" class="mensaje" role="status"></p>
+
+    <div class="mesa">
+      <div id="tablero" class="tablero" role="group" aria-label="Tablero">
+        <svg class="fondo" viewBox="0 0 900 600" aria-hidden="true">
+          <use class="guia" href="#escena"/>
+          <g id="contornos"></g>
+        </svg>
+        <div id="huecos"></div>
+        <div id="encajadas"></div>
+        <svg id="final" class="final" viewBox="0 0 900 600" aria-hidden="true"></svg>
+      </div>
+      <div id="bandeja" class="bandeja" role="group" aria-label="Bandeja de piezas"></div>
+    </div>
+
+    <div class="botones">
+      <button type="button" id="deshacer">Deshacer</button>
+      <button type="button" id="pista">Pista</button>
+      <button type="button" id="ver-imagen" aria-pressed="false">Ver imagen</button>
+      <button type="button" id="ver-numeros" aria-pressed="true">Números</button>
+      <button type="button" id="reiniciar" class="principal">Empezar de nuevo</button>
+    </div>
+
+    <details>
+      <summary>Cómo se juega</summary>
+      <ul>
+        <li>Arrastra una pieza hasta su hueco. También puedes pulsarla y después pulsar el hueco, con ratón, dedo o teclado.</li>
+        <li>El tiempo empieza al coger la primera pieza y se para al encajar la última.</li>
+        <li>Con el teclado: Tab para moverte, Intro para coger la pieza (pasas al primer hueco libre) y para soltarla, Escape para dejarla y Ctrl+Z para deshacer.</li>
+      </ul>
+    </details>
+  </main>
+
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog">
+      <h2 id="confirmar-titulo">¿Empezar de nuevo?</h2>
+      <p>Perderás las piezas encajadas y el tiempo volverá a cero.</p>
+      <div class="botones">
+        <button value="no" autofocus>Seguir jugando</button>
+        <button value="si" class="principal">Empezar de nuevo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="puzzle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

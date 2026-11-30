@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCI demos</title>
+  <meta name="description" content="Demos web de la asignatura de HCI.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <style>
+    :root { --fondo: #fbfaf7; --texto: #1c1b19; --suave: #5c5952; --linea: #d8d4ca; --acento: #0b5c55; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fondo: #171715; --texto: #f1efe9; --suave: #b3afa5; --linea: #3a3833; --acento: #7fd1c6; }
+    }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.0625rem/1.5 system-ui, sans-serif; }
+    main { max-width: 42rem; margin: 0 auto; padding: 3rem 1rem; }
+    h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+    p { margin: .25rem 0 0; color: var(--suave); }
+    ul { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--linea); }
+    li { border-bottom: 1px solid var(--linea); padding: 1.25rem 0; }
+    h2 { margin: 0; font-size: 1.25rem; }
+    a { color: var(--acento); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>HCI demos</h1>
+    <p>Prácticas web de la asignatura de HCI.</p>
+    <ul>
+      <li>
+        <h2><a href="academia/">Academia TechLab</a></h2>
+        <p>Reserva accesible de talleres tecnológicos, con modo noche y minijuego de HTML.</p>
+      </li>
+      <li>
+        <h2><a href="mitv/">Mi TV</a></h2>
+        <p>Una televisión que reproduce YouTube, con controles propios y lista de canales.</p>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

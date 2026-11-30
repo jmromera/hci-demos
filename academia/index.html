@@ -12,7 +12,7 @@
   <script>
     (function () {
       var t;
-      try { t = localStorage.getItem('tema'); } catch (e) {}
+      try { t = localStorage.getItem('academia.tema'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();

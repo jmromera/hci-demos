@@ -15,7 +15,7 @@
   btn.addEventListener('click', () => {
     const nuevo = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', nuevo);
-    try { localStorage.setItem('tema', nuevo); } catch (e) {}
+    try { localStorage.setItem('academia.tema', nuevo); } catch (e) {}
     pintar();
   });
 

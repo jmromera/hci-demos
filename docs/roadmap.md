@@ -40,18 +40,8 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 **Estado:** Abierta
 **ADR:** –
 
-### D4. ¿La práctica de CSS es en parejas?
-
-- **A. Esperar al enunciado** (mi propuesta): el README del laboratorio habla de parejas, pero no está confirmado.
-- B. Añadir ya los nombres a la demo.
-
-**Bloquea:** la entrega de P4.
-**Estado:** Abierta
-**ADR:** –
-
 ## Tus manos
 
-- [ ] Pasar el enunciado de la práctica de CSS (confirma P4).
 - [ ] Avisar cuando academia y mitv estén calificadas (desbloquea P3).
 
 ## Pasos
@@ -60,7 +50,6 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 |----|------|--------|------------|--------------|
 | P1 | Importar academia y mitv, portada y publicación | Hecho y comprobado | – | Playwright en local, 14 tests de mitv en verde, URLs publicadas en 200 |
 | P2 | Añadir el puzzle ([spec](../puzzle/specs/puzzle.md)) | Hecho y comprobado | P1 | 9 tests; CA1–CA12 con Playwright en Chromium (ratón, teclado y táctil); se abre desde la portada |
-| P4 | La postal ([spec](../css/specs/postal.md)) | Hecho y comprobado | – | 9 tests; CA1–CA9 con Playwright en Chromium. Falta confirmar el enunciado |
 | P3 | Archivar los repos antiguos | Esperando D1 y tus manos | D1 | Repos archivados |
 
 ## Definición de terminado
@@ -93,10 +82,3 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 - Comprobado: 9 tests; CA1–CA12 con Playwright en Chromium. Sin probar en Firefox, en Safari ni en un móvil real.
 - Decisiones nuevas: D2, D3 (abiertas, implementadas con la propuesta)
 - Siguiente: la próxima demo.
-
-### 2026-11-30 (4)
-
-- Hecho: "La postal" con los experimentos 2, 9 y 16 elegidos por el usuario. Contenedor en la portada.
-- Comprobado: 9 tests; CA1–CA9 en Chromium; medidor contrastado con píxeles reales (desvío máximo 9,7 %). Sin probar en Firefox, en Safari ni en un móvil real.
-- Decisiones nuevas: D4 (abierta)
-- Siguiente: confirmar el enunciado.

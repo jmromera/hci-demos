@@ -6,10 +6,10 @@
   <title>CSS3 en seis ejemplos</title>
   <meta name="description" content="Seis ejemplos visuales de CSS3, cada uno con su efecto y el código que lo produce.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b6bff'/%3E%3Cstop offset='1' stop-color='%23ff6b8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 11h12M10 16h8M10 21h12' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f9b98a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fddd9b' d='M4 4h24v24H4z'/%3E%3Cpath fill='%23c3d08b' d='M8 8h16v16H8z'/%3E%3Cpath fill='%23a0c5e8' d='M12 12h8v8h-8z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script>
     // Se ejecuta antes de pintar, para que no haya parpadeo: marca que hay JavaScript, elige el tema
@@ -26,14 +26,20 @@
   <a class="saltar" href="#e1">Saltar a los ejemplos</a>
 
   <header class="portada">
-    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="portada-texto">
-      <p class="etiqueta">HCI · HTML5 y CSS3</p>
-      <h1>CSS3 en seis ejemplos</h1>
-      <p class="intro">Cada ejemplo muestra un efecto y, justo al lado, el código CSS que lo produce. Pasa el ratón, usa el teclado o toca con el dedo: casi todo responde.</p>
-      <p class="nota">Los efectos son solo CSS. El JavaScript se limita al índice, al modo noche y a los mandos, que cambian variables CSS.</p>
+    <div class="modelo">
+      <div class="margen"><i aria-hidden="true">margin</i>
+        <div class="borde"><i aria-hidden="true">border</i>
+          <div class="relleno"><i aria-hidden="true">padding</i>
+            <h1>CSS3 en seis ejemplos</h1>
+          </div>
+        </div>
+      </div>
+      <span class="medida" aria-hidden="true" hidden><b>h1</b> <span id="medida"></span></span>
     </div>
-    <div class="formas" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <p class="intro">Seis efectos, con el código que los produce y barras para cambiarlos. Pasa el ratón por cada pieza y el inspector te dice qué está calculando el navegador.</p>
+      <p class="nota">Los efectos son solo CSS. El JavaScript se limita al índice, al modo noche, al inspector y a los mandos, que cambian variables CSS.</p>
+    </div>
   </header>
 
   <div class="barra">
@@ -62,9 +68,8 @@
 
   <main>
     <!-- 1 -->
-    <section class="ejemplo" id="e1" aria-labelledby="t1" style="--acento: #ff8fb8; --acento-oscuro: #b0185b">
+    <section class="ejemplo" id="e1" aria-labelledby="t1">
       <header>
-        <p class="numero" aria-hidden="true">01</p>
         <h2 id="t1">Colores, degradados y sombras</h2>
         <p class="ensena">Un degradado de tres colores escrito en <code>hsl()</code>, una sombra en tres capas que da profundidad y una sombra en el texto para que se lea sobre el fondo.</p>
       </header>
@@ -72,13 +77,14 @@
       <div class="escenario" aria-hidden="true">
         <div class="tarjeta-color"><strong>Degradado</strong><span>con sombras en capas</span></div>
         <div class="muestras">
-          <span class="muestra" style="--h: 262"></span>
-          <span class="muestra" style="--h: 300"></span>
-          <span class="muestra" style="--h: 340"></span>
-          <span class="muestra" style="--h: 20"></span>
-          <span class="muestra" style="--h: 48"></span>
+          <span class="muestra" style="--h: 0"></span>
+          <span class="muestra" style="--h: 45"></span>
+          <span class="muestra" style="--h: 130"></span>
+          <span class="muestra" style="--h: 200"></span>
+          <span class="muestra" style="--h: 285"></span>
         </div>
       </div>
+      <p class="inspeccion" aria-hidden="true" hidden></p>
       <div class="mandos" hidden>
         <label for="m-angulo">Ángulo del degradado <code>--angulo</code></label>
         <input type="range" id="m-angulo" data-var="--angulo" data-unidad="deg" min="0" max="360" step="5" value="135">
@@ -91,24 +97,26 @@
         </div>
       </div>
       </div>
+      <div class="codigo">
+      <p class="origen"><span>Estilos</span><a href="style.css">style.css:235</a></p>
       <pre tabindex="0" role="region" aria-label="Código CSS del ejemplo 1"><code>.tarjeta-color {
-  background: linear-gradient(var(--angulo, 135deg), hsl(262 90% 62%), hsl(340 90% 62%) 55%, hsl(28 100% 60%));
+  background: linear-gradient(var(--angulo, 135deg), hsl(215 85% 32%), hsl(188 80% 30%) 55%, hsl(140 65% 34%));
   box-shadow:
     0 2px 4px rgb(0 0 0 / .25),
     0 12px 24px rgb(0 0 0 / .3),
-    0 0 var(--brillo, 48px) hsl(340 90% 62% / .45);
+    0 0 var(--brillo, 48px) hsl(188 80% 40% / .6);
   color: #fff;
   text-shadow: 0 2px 8px rgb(0 0 0 / .45);
 }
 .muestra {
-  background: hsl(var(--h) 90% 60%);
+  background: hsl(var(--h) 75% 50%);
 }</code></pre>
+      </div>
     </section>
 
     <!-- 2 -->
-    <section class="ejemplo" id="e2" aria-labelledby="t2" style="--acento: #6ff0c2; --acento-oscuro: #0a7a5a">
+    <section class="ejemplo" id="e2" aria-labelledby="t2">
       <header>
-        <p class="numero" aria-hidden="true">02</p>
         <h2 id="t2">Bordes redondeados</h2>
         <p class="ensena">Con <code>border-radius</code> se pasa de un rectángulo a una píldora, un círculo, una hoja o una forma orgánica. Dos series de radios separadas por una barra hacen las curvas elípticas.</p>
       </header>
@@ -117,18 +125,21 @@
         <figure><span class="forma pildora"></span><figcaption>999px</figcaption></figure>
         <figure><span class="forma circulo"></span><figcaption>50%</figcaption></figure>
         <figure><span class="forma hoja"></span><figcaption>0 100%</figcaption></figure>
-        <figure><span class="forma organica"></span><figcaption>60% 40% / 60% 30%</figcaption></figure>
+        <figure><span class="forma organica"></span><figcaption>orgánica</figcaption></figure>
         <figure><span class="forma libre"></span><figcaption>con la barra</figcaption></figure>
       </div>
+      <p class="inspeccion" aria-hidden="true" hidden></p>
       <div class="mandos" hidden>
         <label for="m-radio">Radio de la última forma <code>--radio</code></label>
-        <input type="range" id="m-radio" data-var="--radio" data-unidad="px" min="0" max="48" step="1" value="24">
+        <input type="range" id="m-radio" data-var="--radio" data-unidad="px" min="0" max="40" step="1" value="24">
         <output for="m-radio"></output>
         <div class="botones">
           <button type="button" class="restablecer" disabled>Restablecer</button>
         </div>
       </div>
       </div>
+      <div class="codigo">
+      <p class="origen"><span>Estilos</span><a href="style.css">style.css:267</a></p>
       <pre tabindex="0" role="region" aria-label="Código CSS del ejemplo 2"><code>.pildora {
   border-radius: 999px;
 }
@@ -144,22 +155,23 @@
 .libre {
   border-radius: var(--radio, 24px);
 }</code></pre>
+      </div>
     </section>
 
     <!-- 3 -->
-    <section class="ejemplo" id="e3" aria-labelledby="t3" style="--acento: #ffc94a; --acento-oscuro: #8a5a00">
+    <section class="ejemplo" id="e3" aria-labelledby="t3">
       <header>
-        <p class="numero" aria-hidden="true">03</p>
         <h2 id="t3">Transformaciones</h2>
         <p class="ensena">Con <code>transform</code> se gira, se agranda, se inclina o se desplaza un elemento sin mover a sus vecinos. El recuadro de trazos marca dónde estaba la ficha antes de transformarla.</p>
       </header>
       <div class="demo">
       <div class="escenario" aria-hidden="true">
-        <figure><span class="celda"><span class="ficha rotar">A</span></span><figcaption>rotate</figcaption></figure>
-        <figure><span class="celda"><span class="ficha escalar">A</span></span><figcaption>scale</figcaption></figure>
-        <figure><span class="celda"><span class="ficha inclinar">A</span></span><figcaption>skew</figcaption></figure>
-        <figure><span class="celda"><span class="ficha mover">A</span></span><figcaption>translate</figcaption></figure>
+        <figure><span class="celda"><span class="ficha rotar">{}</span></span><figcaption>rotate</figcaption></figure>
+        <figure><span class="celda"><span class="ficha escalar">{}</span></span><figcaption>scale</figcaption></figure>
+        <figure><span class="celda"><span class="ficha inclinar">{}</span></span><figcaption>skew</figcaption></figure>
+        <figure><span class="celda"><span class="ficha mover">{}</span></span><figcaption>translate</figcaption></figure>
       </div>
+      <p class="inspeccion" aria-hidden="true" hidden></p>
       <div class="mandos" hidden>
         <label for="m-giro">rotate <code>--giro</code></label>
         <input type="range" id="m-giro" data-var="--giro" data-unidad="deg" min="-180" max="180" step="1" value="-12">
@@ -178,6 +190,8 @@
         </div>
       </div>
       </div>
+      <div class="codigo">
+      <p class="origen"><span>Estilos</span><a href="style.css">style.css:304</a></p>
       <pre tabindex="0" role="region" aria-label="Código CSS del ejemplo 3"><code>.rotar {
   transform: rotate(var(--giro, -12deg));
 }
@@ -190,12 +204,12 @@
 .mover {
   transform: translate(var(--desplazamiento, 12px), -10px);
 }</code></pre>
+      </div>
     </section>
 
     <!-- 4 -->
-    <section class="ejemplo" id="e4" aria-labelledby="t4" style="--acento: #7fd8ff; --acento-oscuro: #0a6a96">
+    <section class="ejemplo" id="e4" aria-labelledby="t4">
       <header>
-        <p class="numero" aria-hidden="true">04</p>
         <h2 id="t4">Transiciones y efectos hover</h2>
         <p class="ensena">Con <code>transition</code> el cambio no es brusco: se reparte en el tiempo. Pasa el ratón por encima, llega con Tab o toca con el dedo: el efecto es el mismo en los tres casos.</p>
       </header>
@@ -204,6 +218,7 @@
         <button type="button" class="tarjeta-hover"><strong>Tarjeta</strong><span>Se levanta y cambia de color</span></button>
         <button type="button" class="boton-brillo">Botón con brillo</button>
       </div>
+      <p class="inspeccion" aria-hidden="true" hidden></p>
       <div class="mandos" hidden>
         <label for="m-duracion">Duración <code>--duracion</code></label>
         <input type="range" id="m-duracion" data-var="--duracion" data-unidad="s" min="0.1" max="2" step="0.05" value="0.25">
@@ -217,6 +232,8 @@
         </div>
       </div>
       </div>
+      <div class="codigo">
+      <p class="origen"><span>Estilos</span><a href="style.css">style.css:319</a></p>
       <pre tabindex="0" role="region" aria-label="Código CSS del ejemplo 4"><code>.tarjeta-hover {
   transition: all var(--duracion, .25s) ease;
 }
@@ -225,8 +242,8 @@
 .tarjeta-hover:focus-visible {
   transform: translateY(calc(-1 * var(--subida, 8px))) rotate(-2deg);
   box-shadow: 0 20px 32px rgb(0 0 0 / .45);
-  background-color: hsl(172 70% 45%);
-  color: #0e0c24;
+  background-color: hsl(48 95% 60%);
+  color: #202124;
 }
 .tarjeta-hover:active {
   transform: translateY(-2px) scale(.98);
@@ -241,12 +258,12 @@
   background-position: 100% 0;
   letter-spacing: .06em;
 }</code></pre>
+      </div>
     </section>
 
     <!-- 5 -->
-    <section class="ejemplo" id="e5" aria-labelledby="t5" style="--acento: #ff9a7a; --acento-oscuro: #b23a14">
+    <section class="ejemplo" id="e5" aria-labelledby="t5">
       <header>
-        <p class="numero" aria-hidden="true">05</p>
         <h2 id="t5">Animaciones con @keyframes</h2>
         <p class="ensena">Con <code>@keyframes</code> se describen los pasos de una animación y con <code>animation</code> se aplica: una pelota que bota y se aplasta, un anillo que late y un cargador que gira. El botón de la barra superior las pausa todas.</p>
       </header>
@@ -256,6 +273,7 @@
         <figure><span class="pista"><span class="anillo"></span></span><figcaption>latido</figcaption></figure>
         <figure><span class="pista"><span class="cargador"></span></span><figcaption>giro</figcaption></figure>
       </div>
+      <p class="inspeccion" aria-hidden="true" hidden></p>
       <div class="mandos" hidden>
         <label for="m-velocidad">Velocidad <code>--velocidad</code></label>
         <input type="range" id="m-velocidad" data-var="--velocidad" data-unidad="" min="0.25" max="3" step="0.25" value="1">
@@ -271,6 +289,8 @@
         <p class="lectura" id="nota-movimiento" hidden>Tu sistema pide menos movimiento: las animaciones arrancan en pausa.</p>
       </div>
       </div>
+      <div class="codigo">
+      <p class="origen"><span>Estilos</span><a href="style.css">style.css:366</a></p>
       <pre tabindex="0" role="region" aria-label="Código CSS del ejemplo 5"><code>@keyframes bote {
   0%, 100% {
     transform: translateY(0) scale(1.15, .85);
@@ -308,15 +328,16 @@
 .en-pausa * {
   animation-play-state: paused;
 }</code></pre>
+      </div>
     </section>
 
     <!-- 6 -->
-    <section class="ejemplo" id="e6" aria-labelledby="t6" style="--acento: #b9a4ff; --acento-oscuro: #5a37d6">
+    <section class="ejemplo" id="e6" aria-labelledby="t6">
       <header>
-        <p class="numero" aria-hidden="true">06</p>
         <h2 id="t6">Diseño responsive con Grid, Flexbox y media queries</h2>
         <p class="ensena">La rejilla reparte sus celdas según el ancho que tenga: arrastra el deslizador y mira cómo cambian las columnas. La fila con Flexbox salta de línea cuando no cabe. Y la propia página usa una <em>media query</em>: con la ventana ancha, este ejemplo y su código se ponen en dos columnas.</p>
       </header>
+      <div class="demo">
       <div class="escenario">
         <div class="controles" hidden>
           <label for="ancho">Ancho de la caja</label>
@@ -334,6 +355,10 @@
         </div>
         <p id="columnas" class="lectura" role="status"></p>
       </div>
+      <p class="inspeccion" aria-hidden="true" hidden></p>
+      </div>
+      <div class="codigo">
+      <p class="origen"><span>Estilos</span><a href="style.css">style.css:450</a></p>
       <pre tabindex="0" role="region" aria-label="Código CSS del ejemplo 6"><code>.rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
@@ -349,6 +374,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }</code></pre>
+      </div>
     </section>
 
     <details class="ayuda">
@@ -357,6 +383,7 @@
         <li><strong>Índice</strong>: la barra de arriba salta a cada ejemplo y marca el que estás viendo.</li>
         <li><strong>Código</strong>: cada bloque se puede recorrer con Tab y con las flechas si es más ancho que la pantalla.</li>
         <li><strong>Hover</strong>: en el ejemplo 4 prueba con el ratón, con Tab o con el dedo.</li>
+        <li><strong>Inspector</strong>: la línea bajo cada efecto da el tamaño y el valor calculado de la pieza que señalas con el ratón.</li>
         <li><strong>Modo noche</strong>: el botón de la barra cambia entre claro y oscuro. La página parte del tema de tu sistema y recuerda lo que elijas.</li>
         <li><strong>Animaciones</strong>: "Pausar animaciones" las detiene todas. Si tu sistema pide menos movimiento, la página arranca ya pausada.</li>
         <li><strong>Barras y botones</strong>: cada barra cambia la variable CSS que lleva al lado, la misma que ves en el código. "Restablecer" devuelve los valores iniciales.</li>
@@ -366,7 +393,7 @@
   </main>
 
   <footer>
-    <p>Ejercicio de HCI · <a href="../">Volver a las demos</a></p>
+    <p>Ejercicio de HCI con HTML5 y CSS3 · <a href="../">Volver a las demos</a></p>
   </footer>
 
   <script src="app.js"></script>

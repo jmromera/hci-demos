@@ -109,3 +109,10 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 - Comprobado: 13 tests; CA1–CA15 con tests y Playwright en Chromium, en local y en la URL publicada. Sin probar en Firefox, en Safari ni en un móvil real.
 - Decisiones nuevas: D4, D5 (abiertas, implementadas con la propuesta)
 - Siguiente: la próxima demo.
+
+### 2026-11-30 (5)
+
+- Hecho: CSS3 rediseñado con aspecto de DevTools (modelo de caja en el título, inspector en vivo, origen del código con número de línea). Publicado.
+- Comprobado: 14 tests; Playwright en Chromium en local (320/768/1280 px, dos temas, teclado, movimiento reducido y sin JavaScript).
+- Decisiones nuevas: ninguna
+- Siguiente: la próxima demo.

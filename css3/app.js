@@ -11,6 +11,19 @@
       s.textContent = texto;
       return s;
     };
+    // Cada color lleva delante su muestra, como en las DevTools.
+    const valor = (texto) => {
+      const v = span("c-valor", "");
+      texto.split(/(#[0-9a-f]{3,6}\b|(?:hsl|rgb)\([^()]*\))/).forEach((parte, i) => {
+        if (i % 2) {
+          const muestra = span("c-color", "");
+          muestra.style.background = parte;
+          v.append(muestra);
+        }
+        v.append(parte);
+      });
+      return v;
+    };
     const sangria = linea.match(/^\s*/)[0];
     const texto = linea.slice(sangria.length);
     fragmento.append(sangria);
@@ -18,12 +31,14 @@
     if (texto.startsWith("@")) {
       const [, arroba, resto] = texto.match(/^(@[\w-]+)(.*)$/);
       fragmento.append(span("c-arroba", arroba), resto);
-    } else if (/^[.#*\d]|^(from|to)\b/.test(texto) && /[{,]$/.test(texto)) {
+    } else if (/^[.#*]|\{$/.test(texto)) {
       fragmento.append(span("c-selector", texto));
     } else if (declaracion) {
-      fragmento.append(span("c-propiedad", declaracion[1]), declaracion[2], span("c-valor", declaracion[3]));
+      fragmento.append(span("c-propiedad", declaracion[1]), declaracion[2], valor(declaracion[3]));
+    } else if (texto === "}") {
+      fragmento.append(texto);
     } else {
-      fragmento.append(span("c-valor", texto));
+      fragmento.append(valor(texto));
     }
     return fragmento;
   }
@@ -171,4 +186,59 @@
   });
   new ResizeObserver(actualizar).observe(document.querySelector("#e6 .escenario"));
   actualizar();
+
+  // --- Inspector: tamaño y valor calculado de la pieza señalada; solo trabaja con el ejemplo a la vista ---
+  const PROPIEDADES = { e1: "background-color", e2: "border-radius", e3: "transform", e4: "transform", e5: "transform", e6: "grid-template-columns" };
+  const PRIMERAS = { e1: ".muestra", e2: ".pildora", e3: ".rotar", e4: ".tarjeta-hover", e5: ".pelota", e6: ".rejilla" };
+  const visibles = new Set();
+
+  const lectores = secciones.map((seccion) => {
+    const salida = seccion.querySelector(".inspeccion");
+    const escenario = seccion.querySelector(".escenario");
+    const propiedad = PROPIEDADES[seccion.id];
+    const partes = ["span", "b", "i"].map((e) => document.createElement(e));
+    partes[2].style.fontStyle = "normal";
+    salida.append(partes[0], " ", partes[2], " ", partes[1]);
+    salida.hidden = false;
+    const lector = { seccion, pieza: seccion.querySelector(PRIMERAS[seccion.id]), ultimo: "" };
+    escenario.addEventListener("pointerover", (e) => {
+      const pieza = e.target.closest("[class]");
+      if (!pieza || !escenario.contains(pieza) || pieza.matches(".escenario, .celda, .pista, .controles, .controles *, .lectura")) return;
+      lector.pieza.classList.remove("inspeccionado");
+      lector.pieza = pieza;
+      pieza.classList.add("inspeccionado");
+    });
+    escenario.addEventListener("pointerleave", () => lector.pieza.classList.remove("inspeccionado"));
+    lector.leer = () => {
+      const p = lector.pieza;
+      const cual = p.matches(".tarjeta-color") ? "background-image" : propiedad;
+      const calculado = getComputedStyle(p)[cual];
+      const nombre = `${p.localName}.${[...p.classList].filter((c) => !["forma", "ficha", "inspeccionado", "activa"].includes(c))[0]}`;
+      const texto = [nombre, `${cual}: ${calculado.replace(/-?\d+\.\d+/g, (n) => String(+Number(n).toFixed(2)))}`, `${p.offsetWidth} × ${p.offsetHeight}`];
+      if (texto.join() === lector.ultimo) return;
+      lector.ultimo = texto.join();
+      partes.forEach((e, i) => { e.textContent = texto[i]; });
+    };
+    lector.leer();
+    return lector;
+  });
+
+  let bucle = 0;
+  function leerVisibles() {
+    lectores.forEach((l) => { if (visibles.has(l.seccion)) l.leer(); });
+    bucle = visibles.size ? requestAnimationFrame(leerVisibles) : 0;
+  }
+  if ("IntersectionObserver" in window) {
+    const aLaVista = new IntersectionObserver((entradas) => {
+      for (const e of entradas) visibles[e.isIntersecting ? "add" : "delete"](e.target);
+      if (visibles.size && !bucle) bucle = requestAnimationFrame(leerVisibles);
+    });
+    secciones.forEach((s) => aLaVista.observe(s));
+  }
+
+  const titulo = document.querySelector("h1");
+  document.querySelector(".medida").hidden = false;
+  new ResizeObserver(() => {
+    document.getElementById("medida").textContent = `${titulo.offsetWidth} × ${titulo.offsetHeight}`;
+  }).observe(titulo);
 })();

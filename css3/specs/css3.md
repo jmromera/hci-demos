@@ -26,6 +26,8 @@ Ejercicio de HCI: una página web interactiva que enseña, con ejemplos visuales
 - **Cada ejemplo** tiene un título, una línea que dice qué enseña, el efecto en un escenario y el código CSS en un bloque. En pantallas anchas van uno al lado del otro y en estrechas, uno encima del otro.
 - **El código mostrado es el que se usa** (D4): cada línea del bloque está literalmente en `style.css`.
 - **Mandos**: los ejemplos 1 a 5 tienen barras que cambian una variable CSS del código mostrado, con su valor a la vista, y un botón "Restablecer" que se desactiva cuando no hay cambios. El 4 tiene además "Probar el efecto", que lo enseña sin pasar el ratón.
+- **Inspector** (estilo DevTools): bajo cada efecto, una línea dice la pieza, su tamaño y un valor calculado. Cambia al señalar otra pieza con el ratón y sigue a las barras y a las animaciones. Sin JavaScript no sale.
+- **Origen**: cada bloque de código enlaza a `style.css` con el número de línea.
 - **Modo noche**: un botón cambia entre claro y oscuro. Parte del tema del sistema y recuerda la elección (`css3.tema`).
 - **Índice**: enlaces a cada ejemplo. Marca el ejemplo que se está viendo.
 - **Pausar animaciones**: el botón alterna "Pausar animaciones" y "Reanudar animaciones" y anuncia el cambio. Con `prefers-reduced-motion: reduce` la página arranca con las animaciones pausadas y el botón lo explica.
@@ -50,6 +52,8 @@ Ejercicio de HCI: una página web interactiva que enseña, con ejemplos visuales
 - [x] **CA13**: Se abre desde la portada de hci-demos.
 - [x] **CA14**: Cuando se pulsa "Modo noche" y se recarga, entonces la página sigue en oscuro. La clave guardada es `css3.tema`.
 - [x] **CA15**: Cuando se mueve una barra, entonces cambia el efecto y su valor; "Restablecer" lo devuelve al inicial. Cada variable sale en el código mostrado con el mismo valor inicial (test automático).
+- [x] **CA16**: El número de línea de cada bloque es el de su primera línea en `style.css` (test automático).
+- [x] **CA17**: Cuando se señala una pieza del ejemplo 2 o se mueve una barra del 3, entonces la línea del inspector muestra su valor calculado.
 
 ## ADRs aplicables
 
@@ -64,3 +68,4 @@ Ejercicio de HCI: una página web interactiva que enseña, con ejemplos visuales
 
 - 2026-11-30: versión inicial.
 - 2026-11-30: a petición del usuario, modo noche (CA14) y mandos para cambiar los efectos sin tocar el código (CA15).
+- 2026-11-30: a petición del usuario, rediseño con aspecto de DevTools: inspector (CA17) y origen del código (CA16).

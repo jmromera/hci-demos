@@ -93,26 +93,29 @@ for (const [nombre, tema] of [["claro", claro], ["oscuro", oscuro]]) {
   test(`CA11: el texto y el código superan 4,5:1 en el tema ${nombre}`, () => {
     const pares = [
       ["texto", "fondo"], ["texto", "panel"], ["texto", "escenario"], ["suave", "fondo"], ["suave", "panel"], ["suave", "escenario"],
-      ["enlace", "fondo"], ["etiqueta", "fondo"], ["codigo-inline", "fondo"], ["codigo-inline", "panel"], ["foco-texto", "foco"],
+      ["enlace", "fondo"], ["enlace", "panel"], ["codigo-inline", "fondo"], ["codigo-inline", "panel"], ["foco-texto", "foco"],
       ["c-texto", "codigo"], ["c-selector", "codigo"], ["c-propiedad", "codigo"], ["c-valor", "codigo"], ["c-arroba", "codigo"],
     ];
     for (const [t, f] of pares) assert.ok(contraste(tema[t], tema[f]) >= 4.5, `${t} sobre ${f}: ${contraste(tema[t], tema[f]).toFixed(2)}`);
   });
 }
 
-test("CA11: los acentos se leen en su tema y llevan texto oscuro encima", () => {
-  const acentos = [...html.matchAll(/--acento: (#[0-9a-f]{6}); --acento-oscuro: (#[0-9a-f]{6})/g)];
-  assert.equal(acentos.length, 6);
-  for (const [, a, o] of acentos) {
-    assert.ok(contraste(a, oscuro.fondo) >= 4.5, `${a} sobre el fondo oscuro`);
-    assert.ok(contraste(o, claro.fondo) >= 4.5, `${o} sobre el fondo claro`);
-    assert.ok(contraste("#1b1038", a) >= 4.5, `texto oscuro sobre ${a}`);
+test("CA11: el texto oscuro se lee sobre los cuatro colores del modelo de caja", () => {
+  for (const c of ["caja-margen", "caja-borde", "caja-relleno", "caja-contenido"]) {
+    assert.ok(contraste("#202124", claro[c]) >= 4.5, c);
   }
 });
 
+test("CA16: cada style.css:línea lleva a la primera línea del código mostrado", () => {
+  const lineas = css.split(/\r?\n/);
+  const origenes = [...html.matchAll(/style\.css:(\d+)</g)].map((m) => Number(m[1]));
+  assert.equal(origenes.length, 6);
+  origenes.forEach((n, i) => assert.equal(lineas[n - 1], bloques[i].split(/\r?\n/)[0]));
+});
+
 test("CA11: la tarjeta del ejemplo 4 se lee antes y después del hover", () => {
-  assert.ok(contraste("#ffffff", "hsl(262 65% 52%)") >= 4.5);
-  assert.ok(contraste("#0e0c24", "hsl(172 70% 45%)") >= 4.5);
+  assert.ok(contraste("#ffffff", "hsl(215 70% 38%)") >= 4.5);
+  assert.ok(contraste("#202124", "hsl(48 95% 60%)") >= 4.5);
 });
 
 test("CA15: cada barra cambia una variable que usa el código mostrado, con el mismo valor inicial", () => {

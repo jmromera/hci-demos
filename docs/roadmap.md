@@ -29,13 +29,13 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 
 | #  | Paso | Estado | Depende de | Comprobación |
 |----|------|--------|------------|--------------|
-| P1 | Importar academia y mitv, portada y publicación | En curso | – | Navegador en local, tests de mitv y URLs publicadas |
+| P1 | Importar academia y mitv, portada y publicación | Hecho y comprobado | – | Playwright en local, 14 tests de mitv en verde, URLs publicadas en 200 |
 | P2 | Añadir la siguiente demo | No empezado | P1 | Se abre desde la portada |
 | P3 | Archivar los repos antiguos | Esperando D1 y tus manos | D1 | Repos archivados |
 
 ## Definición de terminado
 
-- [ ] Todas las demos se abren desde la portada publicada.
+- [x] Todas las demos se abren desde la portada publicada.
 
 ## Después
 
@@ -46,5 +46,6 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 ### 2026-11-30
 
 - Hecho: repo creado, academia y mitv importadas con historial, portada, clave `tema` renombrada a `academia.tema`. [ADR 0001](adr/0001-un-repo-para-las-demos.md).
+- Comprobado: portada, tema de academia tras recargar y reproductor de mitv en local con Playwright; 14 tests de mitv; URLs publicadas en 200.
 - Decisiones nuevas: D1.
 - Siguiente: P2.

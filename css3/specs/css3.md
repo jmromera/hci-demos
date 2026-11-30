@@ -1,6 +1,6 @@
 # Spec: css3
 
-- **Estado:** Borrador
+- **Estado:** Implementada
 - **Fecha:** 2026-11-30
 
 ## Objetivo
@@ -35,21 +35,21 @@ Ejercicio de HCI: una página web interactiva que enseña, con ejemplos visuales
 
 ## Criterios de aceptación
 
-- [ ] **CA1**: Dada la página recién cargada, entonces hay exactamente 6 ejemplos, cada uno con un escenario y un bloque de código no vacío.
-- [ ] **CA2**: Entre los seis hay al menos una declaración de cada tipo: `linear-gradient`, `box-shadow`, `border-radius`, `transform`, `transition`, `:hover`, `@keyframes` y `grid` o `flex`, y una `@media`.
-- [ ] **CA3**: Cada línea de cada bloque de código aparece, sin espacios sobrantes, en `style.css` (test automático).
-- [ ] **CA4**: A 320 px, 768 px y 1280 px no hay scroll horizontal en la página (solo dentro de los bloques de código).
-- [ ] **CA5**: A 1280 px el efecto y su código están en columnas; a 320 px, en una sola.
-- [ ] **CA6**: Cuando se pasa el ratón o se enfoca con el teclado la tarjeta del ejemplo 4, entonces cambia su `transform` y su `box-shadow`.
-- [ ] **CA7**: Cuando se pulsa "Pausar animaciones", entonces las animaciones del ejemplo 5 tienen `animation-play-state: paused` y el botón pasa a "Reanudar animaciones".
-- [ ] **CA8**: Con `prefers-reduced-motion: reduce`, entonces ninguna animación corre al cargar.
-- [ ] **CA9**: Cuando se mueve el control deslizante del ejemplo 6, entonces cambia el número de columnas de la rejilla.
-- [ ] **CA10**: Todo se maneja con el teclado, con el foco siempre visible, y los bloques de código son alcanzables con Tab.
-- [ ] **CA11**: Texto y código con contraste de al menos 4,5:1 sobre su fondo (comprobado con un cálculo en el test).
-- [ ] **CA12**: Los ejemplos decorativos están ocultos a los lectores de pantalla y cada uno tiene una descripción en texto; la página tiene un único `h1` y los ejemplos son `h2`.
-- [ ] **CA13**: Se abre desde la portada de hci-demos.
-- [ ] **CA14**: Cuando se pulsa "Modo noche" y se recarga, entonces la página sigue en oscuro. La clave guardada es `css3.tema`.
-- [ ] **CA15**: Cuando se mueve una barra, entonces cambia el efecto y su valor; "Restablecer" lo devuelve al inicial. Cada variable sale en el código mostrado con el mismo valor inicial (test automático).
+- [x] **CA1**: Dada la página recién cargada, entonces hay exactamente 6 ejemplos, cada uno con un escenario y un bloque de código no vacío.
+- [x] **CA2**: Entre los seis hay al menos una declaración de cada tipo: `linear-gradient`, `box-shadow`, `border-radius`, `transform`, `transition`, `:hover`, `@keyframes` y `grid` o `flex`, y una `@media`.
+- [x] **CA3**: Cada línea de cada bloque de código aparece, sin espacios sobrantes, en `style.css` (test automático).
+- [x] **CA4**: A 320 px, 768 px y 1280 px no hay scroll horizontal en la página (solo dentro de los bloques de código).
+- [x] **CA5**: A 1280 px el efecto y su código están en columnas; a 320 px, en una sola.
+- [x] **CA6**: Cuando se pasa el ratón o se enfoca con el teclado la tarjeta del ejemplo 4, entonces cambia su `transform` y su `box-shadow`.
+- [x] **CA7**: Cuando se pulsa "Pausar animaciones", entonces las animaciones del ejemplo 5 tienen `animation-play-state: paused` y el botón pasa a "Reanudar animaciones".
+- [x] **CA8**: Con `prefers-reduced-motion: reduce`, entonces ninguna animación corre al cargar.
+- [x] **CA9**: Cuando se mueve el control deslizante del ejemplo 6, entonces cambia el número de columnas de la rejilla.
+- [x] **CA10**: Todo se maneja con el teclado, con el foco siempre visible, y los bloques de código son alcanzables con Tab.
+- [x] **CA11**: Texto y código con contraste de al menos 4,5:1 sobre su fondo (comprobado con un cálculo en el test).
+- [x] **CA12**: Los ejemplos decorativos están ocultos a los lectores de pantalla y cada uno tiene una descripción en texto; la página tiene un único `h1` y los ejemplos son `h2`.
+- [x] **CA13**: Se abre desde la portada de hci-demos.
+- [x] **CA14**: Cuando se pulsa "Modo noche" y se recarga, entonces la página sigue en oscuro. La clave guardada es `css3.tema`.
+- [x] **CA15**: Cuando se mueve una barra, entonces cambia el efecto y su valor; "Restablecer" lo devuelve al inicial. Cada variable sale en el código mostrado con el mismo valor inicial (test automático).
 
 ## ADRs aplicables
 

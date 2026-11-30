@@ -70,7 +70,7 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 | P1 | Importar academia y mitv, portada y publicación | Hecho y comprobado | – | Playwright en local, 14 tests de mitv en verde, URLs publicadas en 200 |
 | P2 | Añadir el puzzle ([spec](../puzzle/specs/puzzle.md)) | Hecho y comprobado | P1 | 9 tests; CA1–CA12 con Playwright en Chromium (ratón, teclado y táctil); se abre desde la portada |
 | P3 | Archivar los repos antiguos | Esperando D1 y tus manos | D1 | Repos archivados |
-| P4 | Añadir CSS3 en seis ejemplos ([spec](../css3/specs/css3.md)) | En curso | P1 | Tests, CA1–CA13 con Playwright (ratón, teclado, 320/768/1280 px) y se abre desde la portada publicada |
+| P4 | Añadir CSS3 en seis ejemplos ([spec](../css3/specs/css3.md)) | Hecho y comprobado | P1 | 13 tests; CA1–CA15 con tests y Playwright en Chromium (ratón, teclado, táctil emulado, 320/768/1280 px); se abre desde la portada publicada |
 
 ## Definición de terminado
 
@@ -101,4 +101,11 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 - Hecho: puzzle con temporizador, piezas que encajan (3, 6 y 12) y heurísticas de Nielsen en su README. Contenedor nuevo en la portada.
 - Comprobado: 9 tests; CA1–CA12 con Playwright en Chromium. Sin probar en Firefox, en Safari ni en un móvil real.
 - Decisiones nuevas: D2, D3 (abiertas, implementadas con la propuesta)
+- Siguiente: la próxima demo.
+
+### 2026-11-30 (4)
+
+- Hecho: CSS3 en seis ejemplos, con modo noche, barras y botones para cambiar los efectos, y heurísticas de Nielsen en su README. Contenedor nuevo en la portada. Publicado.
+- Comprobado: 13 tests; CA1–CA15 con tests y Playwright en Chromium, en local y en la URL publicada. Sin probar en Firefox, en Safari ni en un móvil real.
+- Decisiones nuevas: D4, D5 (abiertas, implementadas con la propuesta)
 - Siguiente: la próxima demo.

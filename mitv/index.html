@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi TV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="room">
+    <div class="tv">
+      <div class="antenna" aria-hidden="true">
+        <span class="rod rod-left"></span>
+        <span class="rod rod-right"></span>
+        <span class="antenna-base"></span>
+      </div>
+
+      <div class="cabinet">
+        <div class="screen-area">
+          <div class="bezel">
+            <div class="tv-screen">
+              <div id="player"></div>
+              <div class="glass" aria-hidden="true"></div>
+              <p id="screen-msg" class="screen-msg" role="status" hidden></p>
+            </div>
+          </div>
+          <h1 class="nameplate">Mi TV</h1>
+        </div>
+
+        <div class="panel">
+          <div class="grille" aria-hidden="true"></div>
+          <div class="controls" role="group" aria-label="Controles de la tele">
+            <button id="btn-play" type="button" class="btn btn-play" disabled>▶ Play</button>
+            <button id="btn-pause" type="button" class="btn" disabled>⏸ Pausa</button>
+            <button id="btn-mute" type="button" class="btn" disabled>🔇 Mute</button>
+            <button id="btn-stop" type="button" class="btn" disabled>⏹ Stop</button>
+          </div>
+          <span class="led" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="tv-legs" aria-hidden="true">
+        <span class="leg"></span>
+        <span class="leg"></span>
+      </div>
+    </div>
+
+    <!-- En pantallas estrechas canales-ui.js mueve este panel dentro del móvil (D5) -->
+    <aside id="guide" class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">Mis canales</h2>
+
+      <p id="guide-status" class="guide-status" role="status" hidden></p>
+
+      <p id="guide-empty" class="guide-empty" hidden>
+        Aún no tienes canales. Importa el <code>subscriptions.csv</code> de Google Takeout
+        o añade uno con su ID.
+      </p>
+      <ul id="channel-list" class="channel-list"></ul>
+
+      <details class="guide-add">
+        <summary>Añadir canales</summary>
+        <label class="guide-btn import-btn">
+          Importar desde Google Takeout
+          <input id="import-input" type="file" accept=".csv,text/csv">
+        </label>
+        <form id="add-form" class="add-form">
+          <label for="add-id">ID o enlace del canal</label>
+          <input id="add-id" type="text" placeholder="UC… o youtube.com/channel/UC…" autocomplete="off" spellcheck="false" required>
+          <label for="add-name">Nombre</label>
+          <input id="add-name" type="text" placeholder="Cómo quieres verlo en la lista" autocomplete="off">
+          <button type="submit" class="guide-btn guide-btn-secondary">Añadir canal</button>
+          <p class="guide-hint">
+            El ID está en YouTube: abre el canal, pulsa «más» en su descripción y luego
+            «Compartir canal» → «Copiar ID del canal».
+          </p>
+        </form>
+      </details>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="canales.js"></script>
+  <script src="canales-ui.js"></script>
+</body>
+</html>

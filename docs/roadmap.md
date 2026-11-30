@@ -49,3 +49,10 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 - Comprobado: portada, tema de academia tras recargar y reproductor de mitv en local con Playwright; 14 tests de mitv; URLs publicadas en 200.
 - Decisiones nuevas: D1.
 - Siguiente: P2.
+
+### 2026-11-30 (2)
+
+- Hecho: portada rediseñada como un muelle con un contenedor por demo. Canales por defecto y carta de ajuste en mitv.
+- Comprobado: Playwright de 320 a 1280 px, modo noche, teclado, táctil y movimiento reducido.
+- Decisiones nuevas: ninguna
+- Siguiente: P2.

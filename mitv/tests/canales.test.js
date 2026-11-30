@@ -119,3 +119,28 @@ test("createStore tolera datos corruptos", () => {
   storage.setItem("mitv.channels", "{no es json");
   assert.deepEqual(C.createStore(storage).loadChannels(), []);
 });
+
+// --- Canales por defecto (ADR 0004) ---
+
+test("hay 3 canales por defecto, con ID válido, nombre y en orden alfabético", () => {
+  assert.equal(C.DEFAULT_CHANNELS.length, 3);
+  for (const c of C.DEFAULT_CHANNELS) {
+    assert.deepEqual(C.parseChannelInput(c.id), { id: c.id });
+    assert.ok(c.title);
+  }
+  assert.deepEqual(C.mergeChannels([], C.DEFAULT_CHANNELS).channels, C.DEFAULT_CHANNELS);
+});
+
+test("sin nada guardado se cargan los canales por defecto", () => {
+  assert.deepEqual(C.createStore(memoryStorage()).loadChannels(C.DEFAULT_CHANNELS), C.DEFAULT_CHANNELS);
+});
+
+test("si el usuario vacía la lista, los canales por defecto no vuelven", () => {
+  const storage = memoryStorage();
+  C.createStore(storage).saveChannels([]);
+  assert.deepEqual(C.createStore(storage).loadChannels(C.DEFAULT_CHANNELS), []);
+});
+
+test("con el almacenamiento bloqueado también se cargan los canales por defecto", () => {
+  assert.deepEqual(C.createStore(brokenStorage()).loadChannels(C.DEFAULT_CHANNELS), C.DEFAULT_CHANNELS);
+});

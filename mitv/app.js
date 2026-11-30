@@ -10,6 +10,7 @@ const buttons = {
   stop: document.getElementById("btn-stop"),
 };
 const screenMsg = document.getElementById("screen-msg");
+const testCard = document.getElementById("test-card");
 const tv = document.querySelector(".tv");
 
 let player = null;
@@ -25,6 +26,11 @@ function showError(text) {
   setButtonsEnabled(false);
   screenMsg.textContent = text;
   screenMsg.hidden = false;
+}
+
+// Carta de ajuste: se ve al encender y se quita cuando hay algo que ver.
+function hideTestCard() {
+  testCard.hidden = true;
 }
 
 function updateMuteLabel() {
@@ -50,6 +56,7 @@ window.onYouTubeIframeAPIReady = function () {
       },
       // El piloto de la tele se enciende mientras el vídeo se reproduce.
       onStateChange: (event) => {
+        if (event.data === YT.PlayerState.PLAYING) hideTestCard();
         tv.classList.toggle("is-playing", event.data === YT.PlayerState.PLAYING);
       },
       onError: () => {
@@ -105,6 +112,7 @@ function loadApi() {
 window.mitvPlayPlaylist = function (playlistId) {
   if (!player || buttons.play.disabled) return false;
   player.loadPlaylist({ list: playlistId, listType: "playlist", index: 0 });
+  hideTestCard();
   return true;
 };
 

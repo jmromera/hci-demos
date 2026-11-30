@@ -153,6 +153,35 @@ body {
   border: 0;
 }
 
+/* Carta de ajuste: barras de color de los 80 mientras no hay canal elegido.
+   No captura clics: si el navegador pide pulsar el vídeo, se puede. */
+.test-card {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  align-items: end;
+  background:
+    linear-gradient(90deg, #2323b8 0 14.28%, #131313 0 28.57%, #b823b8 0 42.85%, #131313 0 57.14%, #23b8b8 0 71.42%, #131313 0 85.71%, #c0c0c0 0)
+      0 72.8% / 100% 8% no-repeat,
+    linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.57%, #00c0c0 0 42.85%, #00c000 0 57.14%, #c000c0 0 71.42%, #c00000 0 85.71%, #0000c0 0)
+      0 0 / 100% 67% no-repeat,
+    #131313;
+}
+
+.test-card[hidden] {
+  display: none;
+}
+
+.test-card p {
+  height: 25%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Righteous", "Rubik", sans-serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+}
+
 /* Cristal: reflejo, viñeta y líneas de barrido. No captura clics. */
 .glass {
   position: absolute;

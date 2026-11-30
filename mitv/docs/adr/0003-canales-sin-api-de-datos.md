@@ -1,6 +1,6 @@
 # 0003. Canales sin la API de datos: se reproducen como lista de subidas
 
-- **Estado:** Aceptado
+- **Estado:** Sustituido por [0004](0004-canales-por-defecto.md)
 - **Fecha:** 2026-11-26
 - **Sustituye a:** [0002](0002-api-youtube-clave-restringida.md)
 - **Origen:** D6 del roadmap

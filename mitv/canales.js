@@ -7,6 +7,13 @@
   const HANDLE = /^@[\w.-]{3,30}$/;
   const CHANNELS_KEY = "mitv.channels";
 
+  // Canales de la primera visita (ADR 0004). IDs comprobados en YouTube el 2026-11-30.
+  const DEFAULT_CHANNELS = [
+    { id: "UCsBjURrPoezykLs9EqgamOA", title: "Fireship" },
+    { id: "UC8LeXCWOalN8SxlrPcG-PaQ", title: "midudev" },
+    { id: "UC36xmz34q02JYaZYKrMwXng", title: "Nate Gentile" },
+  ];
+
   // --- CSV de Google Takeout ---
 
   // Parser CSV mínimo (RFC 4180): comillas, comas y saltos de línea dentro de comillas.
@@ -101,10 +108,13 @@
 
     return {
       get persistent() { return persistent; },
-      loadChannels() {
-        if (!persistent) return memory || [];
+      // `defaults` solo se usa si nunca se ha guardado una lista: una lista vaciada sigue vacía.
+      loadChannels(defaults = []) {
+        if (!persistent) return memory || defaults;
         try {
-          const list = JSON.parse(storage.getItem(CHANNELS_KEY));
+          const saved = storage.getItem(CHANNELS_KEY);
+          if (saved === null) return defaults;
+          const list = JSON.parse(saved);
           return Array.isArray(list) ? list : [];
         } catch {
           return [];
@@ -125,6 +135,7 @@
   }
 
   const api = {
+    DEFAULT_CHANNELS,
     parseTakeoutCsv,
     parseChannelInput,
     uploadsPlaylistId,

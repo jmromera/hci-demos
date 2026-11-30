@@ -26,7 +26,7 @@
     channelList: $("channel-list"),
   };
 
-  let channels = store.loadChannels();
+  let channels = store.loadChannels(C.DEFAULT_CHANNELS);
   let currentId = null;
 
   function setStatus(text, isError) {

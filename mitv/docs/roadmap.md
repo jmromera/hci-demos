@@ -67,6 +67,15 @@ Página HTML5 que simula una televisión con un vídeo de YouTube (`nLCablil1Cc`
 **Estado:** Decidida: B
 **ADR:** [0003](adr/0003-canales-sin-api-de-datos.md) (sustituye a 0002)
 
+### D7. ¿Qué se ve al abrir la tele por primera vez?
+
+- **A. Tres canales de tecnología en la lista, ninguno sintonizado, y la carta de ajuste en pantalla** (decisión del usuario).
+- B. Lista vacía y el primer fotograma del vídeo, como hasta ahora.
+
+**Bloquea:** P9.
+**Estado:** Decidida: A (2026-11-30)
+**ADR:** [0004](adr/0004-canales-por-defecto.md) (sustituye a 0003)
+
 ## Tus manos
 
 Lo que solo puedes hacer tú:
@@ -85,6 +94,7 @@ Lo que solo puedes hacer tú:
 | P6 | Lógica de canales sin API (`canales.js`): CSV de Takeout, ID a mano, lista y almacenamiento | Hecho y comprobado | P5, D6 | `node --test "tests/*.test.js"`: 14/14 en verde |
 | P7 | Panel "Mis canales" (`canales-ui.js`, estilos) y cambio de canal en la tele | Hecho y comprobado | P6 | Capturas en 360, 1000 y 1280 px revisadas |
 | P8 | Verificación de CA1–CA11 de canales | Hecho y comprobado | P7 | Playwright en la URL publicada, con CSV de prueba |
+| P9 | Canales por defecto y carta de ajuste | Hecho y comprobado | D7 | 18 tests en verde; Playwright en local: CA1, CA7, CA8, CA10, CA12 y CA13 de canales, CA7 y CA9 de mi-tv |
 
 Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y comprobado`
 
@@ -146,3 +156,10 @@ Estados: `No empezado` · `Esperando <Dn / tus manos>` · `En curso` · `Hecho y
 - Comprobado: 14 tests en verde. CA1–CA11 de canales en https://jmromera.github.io/mitv/ con Playwright (CSV con 4 filas y una repetida, canal real "Google for Developers": lista de 200 vídeos, estado 1, Pausa → 2). Diseño en 360, 1000 y 1280 px.
 - Decisiones nuevas: D6 (decidida: B)
 - Siguiente: – (ideas en "Después")
+
+### 2026-11-30
+
+- Hecho: la demo vive ahora en el repo `hci-demos`. Tres canales por defecto y carta de ajuste al abrir (D7, ADR 0004).
+- Comprobado: 18 tests; los tres canales cargan su lista y se reproducen; Play arranca `nLCablil1Cc`; 360 y 1280 px.
+- Decisiones nuevas: D7 (decidida: A)
+- Siguiente: revisar si la entrega usa la URL antigua, que no tiene estos cambios.

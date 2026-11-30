@@ -24,6 +24,7 @@ El vídeo es <https://www.youtube.com/watch?v=nLCablil1Cc> (ID `nLCablil1Cc`) y 
 - **Pausa**: pausa el vídeo.
 - **Mute / Unmute**: silencia el vídeo; el mismo botón alterna y su texto cambia entre "Mute" y "Unmute".
 - **Stop**: detiene el vídeo y lo deja en el principio; el siguiente Play empieza desde el segundo 0.
+- **Carta de ajuste**: hasta que se reproduce algo, la pantalla muestra barras de color de los 80 y "Elige un canal o pulsa Play" por encima del reproductor. Play arranca `nLCablil1Cc` y la quita. No vuelve a salir hasta recargar.
 - Los botones están desactivados hasta que el reproductor está listo.
 - Error: si la API de YouTube no carga (sin red) o el vídeo no se puede reproducir, la pantalla muestra un mensaje legible y los botones siguen desactivados.
 - Caso límite: pulsar Play varias veces seguidas no reinicia el vídeo.
@@ -39,6 +40,7 @@ El vídeo es <https://www.youtube.com/watch?v=nLCablil1Cc> (ID `nLCablil1Cc`) y 
 - [x] **CA6**: Dado el reproductor aún no listo, entonces los botones tienen `disabled`.
 - [x] **CA7**: Dado que la API de YouTube no carga, entonces la pantalla muestra un mensaje de error y los botones siguen desactivados.
 - [x] **CA8**: Dado un viewport de 360 px de ancho, entonces no hay scroll horizontal y la pantalla mantiene 16:9.
+- [x] **CA9**: Dada la página recién cargada, entonces se ve la carta de ajuste; cuando se pulsa Play y el estado es 1, entonces deja de verse.
 
 ## ADRs aplicables
 
@@ -52,3 +54,4 @@ Ninguno (no existe `docs/adr/`). El stack (HTML + CSS + JS, API de iframes) lo f
 ## Cambios
 
 - 2026-11-26: versión inicial.
+- 2026-11-30: carta de ajuste (CA9).

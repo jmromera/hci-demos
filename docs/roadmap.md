@@ -40,6 +40,25 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 **Estado:** Abierta
 **ADR:** –
 
+### D4. ¿Cómo garantizamos que el código CSS que se muestra es el que se usa?
+
+- **A. Escrito en el HTML y comprobado por un test** (mi propuesta): cada línea del bloque debe estar en `style.css`. Funciona sin JavaScript y sin build.
+- B. Generado en la página leyendo la hoja de estilos con JavaScript: nunca difiere, pero pierde el formato y no se ve sin JS.
+- C. Copiado a mano sin comprobar: se desincroniza al tocar el CSS.
+
+**Bloquea:** nada (implementado con A).
+**Estado:** Abierta
+**ADR:** –
+
+### D5. ¿Los seis ejemplos son exactamente los seis tipos del enunciado?
+
+- **A. Sí, uno por tipo** (mi propuesta): colores/degradados/sombras, bordes, transformaciones, transiciones y hover, `@keyframes` y responsive. Cumple el mínimo y cada uno se ve bien.
+- B. Añadir más (filtros, `clip-path`, variables CSS…): más completo, pero más largo de leer y de presentar.
+
+**Bloquea:** nada (implementado con A).
+**Estado:** Abierta
+**ADR:** –
+
 ## Tus manos
 
 - [ ] Avisar cuando academia y mitv estén calificadas (desbloquea P3).
@@ -51,6 +70,7 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 | P1 | Importar academia y mitv, portada y publicación | Hecho y comprobado | – | Playwright en local, 14 tests de mitv en verde, URLs publicadas en 200 |
 | P2 | Añadir el puzzle ([spec](../puzzle/specs/puzzle.md)) | Hecho y comprobado | P1 | 9 tests; CA1–CA12 con Playwright en Chromium (ratón, teclado y táctil); se abre desde la portada |
 | P3 | Archivar los repos antiguos | Esperando D1 y tus manos | D1 | Repos archivados |
+| P4 | Añadir CSS3 en seis ejemplos ([spec](../css3/specs/css3.md)) | En curso | P1 | Tests, CA1–CA13 con Playwright (ratón, teclado, 320/768/1280 px) y se abre desde la portada publicada |
 
 ## Definición de terminado
 

@@ -71,7 +71,7 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 | P2 | Añadir el puzzle ([spec](../puzzle/specs/puzzle.md)) | Hecho y comprobado | P1 | 9 tests; CA1–CA12 con Playwright en Chromium (ratón, teclado y táctil); se abre desde la portada |
 | P3 | Archivar los repos antiguos | Esperando D1 y tus manos | D1 | Repos archivados |
 | P4 | Añadir CSS3 en seis ejemplos ([spec](../css3/specs/css3.md)) | Hecho y comprobado | P1 | 13 tests; CA1–CA15 con tests y Playwright en Chromium (ratón, teclado, táctil emulado, 320/768/1280 px); se abre desde la portada publicada |
-| P5 | Importar web-responsiva con su historial y enlazarla desde la portada | Hecho y comprobado en local | P1 | Playwright en Chromium a 1200 px: carga sin errores (salvo el favicon) y se abre desde la portada |
+| P5 | Importar web-responsiva con su historial y enlazarla desde la portada | Hecho y comprobado | P1 | Playwright en Chromium: carga sin errores (salvo el favicon) y se abre desde la portada; publicada en 200 con etiquetas en vivo |
 
 ## Definición de terminado
 
@@ -121,6 +121,6 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 ### 2026-12-03
 
 - Hecho: web-responsiva importada con `git subtree` (conserva su historial), contenedor nuevo en la portada y fila en el README. El enlace de su README apunta ya a `hci-demos`.
-- Comprobado: Playwright en Chromium en local. Sin publicar todavía. El enlace antiguo (`jmromera.github.io/web-responsiva/`) sigue en 200.
+- Comprobado: Playwright en Chromium en local y en la URL publicada. El enlace antiguo (`jmromera.github.io/web-responsiva/`) sigue en 200. Sin probar en Firefox, en Safari ni en un móvil real.
 - Decisiones nuevas: ninguna
-- Siguiente: publicar (push a `main`) y comprobar la URL.
+- Siguiente: la próxima demo.

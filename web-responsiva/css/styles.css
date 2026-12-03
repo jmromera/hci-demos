@@ -397,3 +397,12 @@ body { padding-bottom: 9rem; }
   .txt-cabecera::after { content: "≥ 64rem → igual que tablet; aumenta el padding de las secciones"; }
   .panel__bp::after    { content: "Escritorio · @media (min-width: 64rem)"; }
 }
+
+/* Enlace a la versión 2 (práctica de mejora del diseño) */
+.menu a.ver-v2 {
+  background: var(--color-oscuro);
+  color: #fff;
+  padding: 0.2em 0.9em;
+  border-radius: 999px;
+}
+.menu a.ver-v2:hover { color: #fff; background: var(--color-primario); }

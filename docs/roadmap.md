@@ -59,6 +59,25 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 **Estado:** Abierta
 **ADR:** –
 
+### D6. ¿De dónde salen las imágenes responsivas de la v2?
+
+- **A. Ilustraciones propias** (mi propuesta): las dibujo en SVG y las exporto a JPG/WebP en tres anchos. No hay licencias que revisar y combinan entre sí.
+- B. Fotos generadas con IA: más realistas, pero gastan créditos y hay que revisar cada una.
+- C. Fotos de bancos libres (Unsplash, Pexels): reales, pero hay que citar la fuente y el estilo no combina.
+
+**Bloquea:** CA9 y CA10 de la [spec de la v2](../web-responsiva/specs/v2.md).
+**Estado:** Abierta
+**ADR:** –
+
+### D7. ¿Las etiquetas de colores de la v2 explican las heurísticas?
+
+- **A. Sí** (mi propuesta): cada etiqueta dice qué heurística se aplica en ese sitio, con el mismo botón para ocultarlas que en la v1.
+- B. No: la v2 se ve limpia y las heurísticas solo se explican en la sección final y en el README.
+
+**Bloquea:** CA11 de la spec de la v2.
+**Estado:** Abierta
+**ADR:** –
+
 ## Tus manos
 
 - [ ] Avisar cuando academia, mitv y web-responsiva estén calificadas (desbloquea P3).
@@ -72,6 +91,7 @@ Reunir en un solo sitio las demos web de la asignatura de HCI para presentarlas 
 | P3 | Archivar los repos antiguos | Esperando D1 y tus manos | D1 | Repos archivados |
 | P4 | Añadir CSS3 en seis ejemplos ([spec](../css3/specs/css3.md)) | Hecho y comprobado | P1 | 13 tests; CA1–CA15 con tests y Playwright en Chromium (ratón, teclado, táctil emulado, 320/768/1280 px); se abre desde la portada publicada |
 | P5 | Importar web-responsiva con su historial y enlazarla desde la portada | Hecho y comprobado | P1 | Playwright en Chromium: carga sin errores (salvo el favicon) y se abre desde la portada; publicada en 200 con etiquetas en vivo |
+| P6 | Web responsiva v2 con heurísticas de Nielsen, modo noche e imágenes responsivas ([spec](../web-responsiva/specs/v2.md)) | Spec en borrador | P5, D6, D7 | CA1–CA15 |
 
 ## Definición de terminado
 

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan Cerca · Versión 2</title>
+  <meta name="description" content="Plan Cerca rediseñado con las 10 heurísticas de Nielsen, modo noche e imágenes responsivas.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b0412a'/%3E%3Cpath d='M16 7a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    // Tema antes de pintar, para no ver un destello del tema equivocado.
+    try { const t = localStorage.getItem('web-responsiva.tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="con-etiquetas">
+  <a class="saltar" href="#eventos">Saltar a los eventos</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="#inicio" class="logo">Plan<span>Cerca</span> <small>v2</small></a>
+
+      <div class="acciones">
+        <button type="button" class="accion solo-js" id="ver-guardados" aria-describedby="ayuda-guardados">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icono"><path d="M12 21s-7.5-4.6-9.3-9.1C1.4 8.6 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.6 4.3 6.9C19.5 16.4 12 21 12 21z"/></svg>
+          <span>Guardados (<span id="n-guardados">0</span>)</span>
+        </button>
+        <span id="ayuda-guardados" hidden>Muestra solo los eventos que has guardado</span>
+
+        <button type="button" class="accion solo-js" id="tema" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icono icono--luna"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icono icono--sol"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="tema__texto">Modo noche</span>
+        </button>
+
+        <a class="accion accion--version" href="../">← Ver versión 1</a>
+      </div>
+
+      <span class="etq" data-h="1">H1 · El menú marca la sección en la que estás</span>
+      <nav class="menu" aria-label="Principal">
+        <a href="#eventos">Eventos</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#cambios">Qué ha cambiado</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada" id="inicio">
+      <div class="contenedor portada__rejilla">
+        <div class="portada__texto">
+          <p class="antetitulo">Agenda cultural de tu zona</p>
+          <h1>Descubre planes culturales cerca de ti</h1>
+          <p>Conciertos, exposiciones y teatro esta semana. Filtra por lo que te gusta y guarda lo que no te quieres perder.</p>
+          <a href="#eventos" class="boton">Ver los 3 eventos</a>
+        </div>
+        <figure class="portada__imagen demo">
+          <span class="etq" data-h="8">Imagen responsiva · <code>&lt;picture&gt;</code> con un recorte para móvil y otro para escritorio → <b data-imagen></b></span>
+          <picture>
+            <source media="(min-width: 40rem)" srcset="img/portada-ancha-1000.jpg 1000w, img/portada-ancha-1600.jpg 1600w" sizes="(min-width: 64rem) 36rem, 90vw" width="1600" height="700">
+            <img src="img/portada-alta-480.jpg" srcset="img/portada-alta-480.jpg 480w, img/portada-alta-800.jpg 800w" sizes="90vw" width="480" height="600" alt="Plaza de un pueblo al atardecer, con guirnaldas de luces, molinos al fondo y gente esperando un concierto." fetchpriority="high">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section id="eventos" class="contenedor seccion">
+      <h2>Próximos eventos</h2>
+
+      <div class="filtros solo-js" id="filtros" role="group" aria-label="Filtrar eventos">
+        <span class="etq" data-h="7">H7 · Atajos: filtra por tipo o ve solo tus guardados</span>
+        <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-filtro="musica" aria-pressed="false">Música</button>
+        <button type="button" class="filtro" data-filtro="arte" aria-pressed="false">Arte</button>
+        <button type="button" class="filtro" data-filtro="teatro" aria-pressed="false">Teatro</button>
+        <button type="button" class="filtro" data-filtro="guardados" aria-pressed="false">Guardados</button>
+      </div>
+      <p class="contador" id="contador" aria-live="polite">3 eventos</p>
+
+      <div class="rejilla" id="rejilla">
+        <article class="tarjeta" data-id="concierto" data-tipo="musica">
+          <div class="tarjeta__imagen demo">
+            <span class="etq" data-h="8">Imagen responsiva · <code>srcset</code> + <code>sizes</code> → <b data-imagen></b></span>
+            <img src="img/concierto-960.jpg" srcset="img/concierto-480.jpg 480w, img/concierto-960.jpg 960w, img/concierto-1440.jpg 1440w" sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 90vw" width="1440" height="810" loading="lazy" alt="Grupo tocando en un escenario iluminado, con el público delante.">
+          </div>
+          <div class="tarjeta__cuerpo">
+            <time class="fecha" datetime="2026-12-12T21:00"><span class="fecha__dia">12</span><span class="fecha__mes">dic</span></time>
+            <div>
+              <p class="tipo">Música</p>
+              <h3>Concierto en la plaza</h3>
+              <p class="detalle">Sábado · 21:00 · Plaza Mayor</p>
+              <p class="extra">Banda local de pop-rock. Entrada libre hasta completar aforo.</p>
+            </div>
+            <button type="button" class="guardar solo-js" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icono"><path d="M12 21s-7.5-4.6-9.3-9.1C1.4 8.6 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.6 4.3 6.9C19.5 16.4 12 21 12 21z"/></svg>
+              <span class="guardar__texto">Guardar</span><span class="visualmente-oculto"> Concierto en la plaza</span>
+            </button>
+          </div>
+          <span class="etq" data-h="4">H4 · Todas las tarjetas igual: fecha, tipo, lugar y un botón</span>
+        </article>
+
+        <article class="tarjeta" data-id="exposicion" data-tipo="arte">
+          <div class="tarjeta__imagen demo">
+            <span class="etq" data-h="8">Imagen responsiva · <code>srcset</code> + <code>sizes</code> → <b data-imagen></b></span>
+            <img src="img/exposicion-960.jpg" srcset="img/exposicion-480.jpg 480w, img/exposicion-960.jpg 960w, img/exposicion-1440.jpg 1440w" sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 90vw" width="1440" height="810" loading="lazy" alt="Sala de exposiciones con tres cuadros de paisajes manchegos y dos visitantes.">
+          </div>
+          <div class="tarjeta__cuerpo">
+            <time class="fecha" datetime="2026-12-30"><span class="fecha__dia">30</span><span class="fecha__mes">dic</span></time>
+            <div>
+              <p class="tipo">Arte</p>
+              <h3>Exposición de fotografía</h3>
+              <p class="detalle">Hasta el 30 · Casa de Cultura</p>
+              <p class="extra">Muestra colectiva sobre paisajes de La Mancha.</p>
+            </div>
+            <button type="button" class="guardar solo-js" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icono"><path d="M12 21s-7.5-4.6-9.3-9.1C1.4 8.6 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.6 4.3 6.9C19.5 16.4 12 21 12 21z"/></svg>
+              <span class="guardar__texto">Guardar</span><span class="visualmente-oculto"> Exposición de fotografía</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="tarjeta" data-id="teatro" data-tipo="teatro">
+          <div class="tarjeta__imagen demo">
+            <span class="etq" data-h="8">Imagen responsiva · <code>srcset</code> + <code>sizes</code> → <b data-imagen></b></span>
+            <img src="img/teatro-960.jpg" srcset="img/teatro-480.jpg 480w, img/teatro-960.jpg 960w, img/teatro-1440.jpg 1440w" sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 90vw" width="1440" height="810" loading="lazy" alt="Escenario de teatro con el telón rojo abierto y dos actores bajo un foco.">
+          </div>
+          <div class="tarjeta__cuerpo">
+            <time class="fecha" datetime="2026-12-11T20:30"><span class="fecha__dia">11</span><span class="fecha__mes">dic</span></time>
+            <div>
+              <p class="tipo">Teatro</p>
+              <h3>Clásicos en escena</h3>
+              <p class="detalle">Viernes · 20:30 · Teatro Circo</p>
+              <p class="extra">Adaptación contemporánea de una comedia del Siglo de Oro.</p>
+            </div>
+            <button type="button" class="guardar solo-js" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icono"><path d="M12 21s-7.5-4.6-9.3-9.1C1.4 8.6 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.6 4.3 6.9C19.5 16.4 12 21 12 21z"/></svg>
+              <span class="guardar__texto">Guardar</span><span class="visualmente-oculto"> Clásicos en escena</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="vacio demo" id="vacio" hidden>
+        <span class="etq" data-h="9">H9 · Dice por qué no hay nada y cómo salir</span>
+        <p id="vacio-texto">No hay eventos de este tipo.</p>
+        <button type="button" class="boton boton--secundario" id="quitar-filtros">Quitar filtros</button>
+      </div>
+      <p class="etq-suelta"><span class="etq" data-h="3">H3 · "Guardar" se deshace pulsando otra vez; los filtros se quitan con "Todos"</span></p>
+      <p class="aviso-guardado visualmente-oculto" id="anuncio" aria-live="polite"></p>
+    </section>
+
+    <section class="avisame" id="avisame">
+      <div class="contenedor seccion seccion--estrecha">
+        <h2>Avísame de nuevos planes</h2>
+        <p>Te escribimos solo cuando haya eventos nuevos en tu zona.</p>
+        <form id="form-avisame" class="form demo" novalidate>
+          <span class="etq" data-h="5">H5 · Comprueba el correo antes de enviarlo</span>
+          <label for="correo">Tu correo</label>
+          <div class="form__fila">
+            <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.com" aria-describedby="correo-ayuda">
+            <button type="submit" class="boton">Avísame</button>
+          </div>
+          <p class="form__ayuda" id="correo-ayuda">Por ejemplo: nombre@ejemplo.com</p>
+          <p class="form__mensaje" id="correo-mensaje" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="como" class="contenedor seccion">
+      <h2>Cómo funciona</h2>
+      <div class="demo">
+        <span class="etq" data-h="10">H10 · Ayuda que lleva a cada control</span>
+        <ol class="pasos">
+          <li><strong>Filtra</strong> por tipo de evento con los botones de <a href="#filtros">encima de los eventos</a>.</li>
+          <li><strong>Guarda</strong> lo que te interese con el corazón de cada tarjeta. Lo verás en <a href="#ver-guardados">Guardados</a>, arriba.</li>
+          <li><strong>Apúntate</strong> en <a href="#avisame">Avísame</a> para enterarte de los nuevos planes.</li>
+        </ol>
+      </div>
+      <p class="etq-suelta"><span class="etq" data-h="2">H2 · Fechas como en un calendario y palabras de todos los días: "Guardar", "Avísame"</span></p>
+      <p class="etq-suelta"><span class="etq" data-h="6">H6 · Tus guardados se ven siempre en la cabecera</span></p>
+    </section>
+
+    <section id="cambios" class="cambios">
+      <div class="contenedor seccion">
+        <h2>Qué ha cambiado respecto a la versión 1</h2>
+        <p>Las 10 heurísticas de Nielsen, con lo que fallaba antes y cómo está ahora. <a href="../">Compara con la versión 1</a>.</p>
+        <ol class="heuristicas">
+          <li><strong>Visibilidad del estado del sistema</strong><p><span class="antes">Antes:</span> el menú no decía dónde estabas. <span class="ahora">Ahora:</span> marca la sección actual, cuenta los eventos visibles y los guardados.</p></li>
+          <li><strong>Relación con el mundo real</strong><p><span class="antes">Antes:</span> "Cómo funciona" prometía filtrar y guardar, pero no se podía. <span class="ahora">Ahora:</span> se puede, y las fechas parecen una hoja de calendario.</p></li>
+          <li><strong>Control y libertad</strong><p><span class="antes">Antes:</span> nada que deshacer porque no había nada que hacer. <span class="ahora">Ahora:</span> "Guardar" se deshace con otro clic y los filtros con "Todos" o "Quitar filtros".</p></li>
+          <li><strong>Consistencia y estándares</strong><p><span class="antes">Antes:</span> botones y enlaces con estilos distintos. <span class="ahora">Ahora:</span> un único estilo de botón y todas las tarjetas con la misma estructura.</p></li>
+          <li><strong>Prevención de errores</strong><p><span class="antes">Antes:</span> no había formulario. <span class="ahora">Ahora:</span> "Avísame" muestra un ejemplo y comprueba el correo antes de aceptarlo.</p></li>
+          <li><strong>Reconocer antes que recordar</strong><p><span class="antes">Antes:</span> tenías que acordarte de qué te interesaba. <span class="ahora">Ahora:</span> "Guardados (n)" está siempre a la vista y se recuerda al volver.</p></li>
+          <li><strong>Flexibilidad y eficiencia</strong><p><span class="antes">Antes:</span> solo había menú. <span class="ahora">Ahora:</span> filtros, guardados, enlace para saltar a los eventos y teclado completo.</p></li>
+          <li><strong>Diseño estético y minimalista</strong><p><span class="antes">Antes:</span> degradado fuerte y texto gris con transparencia. <span class="ahora">Ahora:</span> un solo color de acento, imágenes que acompañan y contraste de al menos 4,5:1, también en modo noche.</p></li>
+          <li><strong>Reconocer y recuperarse de errores</strong><p><span class="antes">Antes:</span> sin mensajes. <span class="ahora">Ahora:</span> si un filtro no deja nada se dice por qué, y el correo mal escrito explica qué falta.</p></li>
+          <li><strong>Ayuda y documentación</strong><p><span class="antes">Antes:</span> "Cómo funciona" era texto suelto. <span class="ahora">Ahora:</span> cada paso enlaza al control que explica.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p>Actividad práctica · HCI: Desarrollo web y móvil · Universidad Europea</p>
+      <button type="button" class="accion solo-js" id="etiquetas" aria-pressed="true">Ocultar etiquetas</button>
+    </div>
+  </footer>
+
+  <script src="plan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+/* =========================================================
+   Web responsiva · Enfoque "mobile first"
+   Conceptos aplicados:
+   1. Diseño responsivo     -> meta viewport + mobile first
+   2. Rejillas fluidas      -> CSS Grid (auto-fit, minmax, fr)
+   3. Unidades relativas    -> rem, %, fr, clamp()
+   4. Media queries         -> 40rem (tablet) y 64rem (escritorio)
+   5. Contenido adaptable   -> elementos que se muestran/ocultan
+   6. Imágenes flexibles    -> max-width: 100%; height: auto
+   ========================================================= */
+
+:root {
+  --color-primario: #e76f51;
+  --color-oscuro: #264653;
+  --color-claro: #f8f5f0;
+  --radio: 0.75rem;          /* rem: relativo al tamaño de letra raíz */
+  --espacio: 1rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { font-size: 100%; }   /* 1rem = 16px por defecto, respeta la config. del usuario */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--color-oscuro);
+  background: var(--color-claro);
+}
+
+/* (6) Imágenes flexibles: nunca más anchas que su contenedor */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* (3) Contenedor fluido: ancho en %, con tope en rem */
+.contenedor {
+  width: 90%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.seccion { padding-block: 3rem; }
+
+h1, h2, h3 { line-height: 1.2; margin-top: 0; }
+/* (3) Tipografía fluida con clamp(): mínimo, preferido (vw), máximo */
+h1 { font-size: clamp(1.75rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cabecera__inner {
+  display: flex;
+  flex-direction: column;     /* móvil: logo y menú apilados */
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--color-oscuro);
+}
+.logo span { color: var(--color-primario); }
+
+.menu {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.menu a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+.menu a:hover { color: var(--color-primario); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--color-oscuro), #2a9d8f);
+  color: #fff;
+  text-align: center;
+  padding-block: 4rem;
+}
+.hero p {
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+  font-size: 1.1rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.75em 1.5em;      /* em: escala con el tamaño de letra del botón */
+  background: var(--color-primario);
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.boton:hover { filter: brightness(1.1); }
+
+/* ---------- (2) Rejilla fluida ---------- */
+.rejilla {
+  display: grid;
+  /* Tantas columnas como quepan, cada una de al menos 16rem y repartiendo el resto (1fr) */
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.07);
+  display: flex;
+  flex-direction: column;
+}
+.tarjeta img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.tarjeta__cuerpo { padding: 1.25rem; }
+.tarjeta h3 { margin-bottom: 0.25rem; }
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+.detalle { margin: 0; opacity: 0.8; }
+
+/* (5) Contenido adaptable: en móvil se oculta la descripción larga */
+.extra { display: none; }
+
+/* ---------- Cómo funciona ---------- */
+.como { background: #fff; }
+
+.pasos {
+  display: grid;
+  grid-template-columns: 1fr;   /* móvil: una columna */
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+.pasos li {
+  counter-increment: paso;
+  background: var(--color-claro);
+  border-radius: var(--radio);
+  padding: 1.25rem 1.25rem 1.25rem 3.5rem;
+  position: relative;
+}
+.pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 1rem;
+  top: 1.1rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  background: var(--color-oscuro);
+  color: #fff;
+  text-align: center;
+  padding-block: 2rem;
+  font-size: 0.9rem;
+}
+.solo-escritorio { display: none; }
+
+/* =========================================================
+   (4) MEDIA QUERIES (mobile first: min-width)
+   ========================================================= */
+
+/* Tablet: >= 40rem (640px) */
+@media (min-width: 40rem) {
+  .cabecera__inner {
+    flex-direction: row;          /* logo a la izquierda, menú a la derecha */
+    justify-content: space-between;
+  }
+  .extra { display: block; }      /* ya hay sitio: mostramos la descripción */
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Escritorio: >= 64rem (1024px) */
+@media (min-width: 64rem) {
+  .hero { padding-block: 7rem; }
+  .seccion { padding-block: 5rem; }
+  .solo-escritorio { display: block; opacity: 0.7; }
+}
+
+/* Accesibilidad: respetar a quien prefiere menos animación */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* =========================================================
+   CAPA DIDÁCTICA · Etiquetas que muestran cada concepto
+   Los textos que dependen del ancho se cambian con las
+   MISMAS media queries (pseudo-elemento ::after + content),
+   así se ve que el cambio lo hace el CSS, no JavaScript.
+   ========================================================= */
+
+:root {
+  --c1: #6d28d9;   /* 1 Diseño responsivo */
+  --c2: #0e7490;   /* 2 Rejilla fluida */
+  --c3: #b45309;   /* 3 Unidades relativas */
+  --c4: #be123c;   /* 4 Media queries */
+  --c5: #15803d;   /* 5 Contenido adaptable */
+  --c6: #1d4ed8;   /* 6 Imágenes flexibles */
+}
+
+body { padding-bottom: 9rem; }
+
+.demo { position: relative; }
+
+/* Etiqueta base */
+.etq {
+  display: none;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.4rem;
+  font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #fff;
+  background: var(--c, #333);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+}
+.etq code { font: inherit; opacity: 0.85; font-weight: 400; }
+.etq b { background: rgb(255 255 255 / 0.22); padding: 0 0.3rem; border-radius: 0.25rem; }
+.con-etiquetas .etq { display: block; }
+
+/* Contorno punteado en lo que se está explicando */
+.con-etiquetas .demo { outline: 2px dashed var(--borde, transparent); outline-offset: 0.35rem; border-radius: 0.3rem; }
+
+[data-concepto="1"] { --c: var(--c1); }
+[data-concepto="2"] { --c: var(--c2); }
+[data-concepto="3"] { --c: var(--c3); }
+[data-concepto="4"] { --c: var(--c4); }
+[data-concepto="5"] { --c: var(--c5); }
+[data-concepto="6"] { --c: var(--c6); }
+
+.con-etiquetas .demo:has(> .etq--rejilla) { --borde: var(--c2); }
+.con-etiquetas .demo:has(> .etq--mq)      { --borde: var(--c4); }
+.con-etiquetas .demo:has(> .etq--img)     { --borde: var(--c6); }
+
+.cabecera__inner .etq { position: absolute; top: -0.2rem; left: 0; transform: translateY(-100%); }
+.con-etiquetas .cabecera__inner { margin-top: 1.6rem; }
+.hero .etq { margin-inline: auto; }
+
+/* Etiqueta sobre la imagen */
+.demo--img .etq { position: absolute; top: 0.5rem; left: 0.5rem; margin: 0; z-index: 1; }
+
+/* Textos que cambian con media query (mobile first) */
+.txt-cabecera::after   { content: "< 40rem → logo y menú apilados (flex-direction: column)"; }
+.txt-pasos::after      { content: "< 40rem → 1 columna (grid-template-columns: 1fr)"; }
+.etq--contenido::after { content: "Contenido adaptable · < 40rem → descripción oculta (display: none)"; }
+.panel__bp::after      { content: "Móvil · base, sin media query"; color: var(--c4); }
+
+/* ---------- Panel fijo ---------- */
+.panel {
+  position: fixed;
+  inset: auto 0.5rem 0.5rem 0.5rem;
+  z-index: 20;
+  background: #111827;
+  color: #f9fafb;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+  display: grid;
+  gap: 0.35rem;
+}
+.panel__fila { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.panel__titulo { opacity: 0.7; }
+.panel__bp::after { color: #fda4af; }
+.panel__boton {
+  justify-self: start;
+  font: inherit;
+  font-weight: 600;
+  background: #374151;
+  color: inherit;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+/* Regla con los puntos de corte (0 a 80rem) */
+.regla {
+  position: relative;
+  height: 1.4rem;
+  margin-top: 0.2rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(to right,
+    #4c1d95 0 50%,          /* móvil  0–40rem  */
+    #9f1239 50% 80%,        /* tablet 40–64rem */
+    #065f46 80% 100%);      /* escritorio 64rem+ */
+}
+.regla__marca {
+  position: absolute;
+  left: calc(var(--pos) / 80 * 100%);
+  top: 100%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  opacity: 0.75;
+}
+.regla__marca::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 1.4rem;
+  border-left: 2px solid #fff;
+}
+.regla { margin-bottom: 0.9rem; }
+.regla__cursor {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  width: 0.3rem;
+  background: #facc15;
+  border-radius: 0.2rem;
+  transform: translateX(-50%);
+  transition: left 0.15s;
+}
+
+/* ---------- Leyenda ---------- */
+.leyenda {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+.leyenda li {
+  display: flex;
+  gap: 0.75rem;
+  background: #fff;
+  border-radius: var(--radio);
+  padding: 1rem;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
+}
+.leyenda p { margin: 0.25rem 0 0; font-size: 0.9rem; }
+.punto {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* ---------- Mismas media queries que el diseño ---------- */
+@media (min-width: 40rem) {
+  .txt-cabecera::after   { content: "≥ 40rem → logo izquierda, menú derecha (flex-direction: row)"; }
+  .txt-pasos::after      { content: "≥ 40rem → 3 columnas (repeat(3, 1fr))"; }
+  .etq--contenido::after { content: "Contenido adaptable · ≥ 40rem → descripción visible (display: block)"; }
+  .panel__bp::after      { content: "Tablet · @media (min-width: 40rem)"; }
+  .panel { inset: auto 1rem 1rem auto; width: 22rem; }
+  body { padding-bottom: 2rem; }
+}
+
+@media (min-width: 64rem) {
+  .txt-cabecera::after { content: "≥ 64rem → igual que tablet; aumenta el padding de las secciones"; }
+  .panel__bp::after    { content: "Escritorio · @media (min-width: 64rem)"; }
+}

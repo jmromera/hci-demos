@@ -2,7 +2,7 @@
 
 Actividad práctica de **HCI: Desarrollo web y móvil**: una pequeña página responsiva publicada con GitHub Pages.
 
-🔗 **Demo:** https://jmromera.github.io/web-responsiva/
+🔗 **Demo:** https://jmromera.github.io/hci-demos/web-responsiva/
 
 **Cambia el tamaño de la ventana** (o abre las herramientas de desarrollo en modo dispositivo): las etiquetas de colores muestran en directo qué concepto se aplica y su valor actual. El panel inferior indica qué media query está activa y dónde estás respecto a los puntos de corte. El botón *Ocultar etiquetas* muestra la página limpia.
 

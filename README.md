@@ -10,6 +10,7 @@ Portada: https://jmromera.github.io/hci-demos/
 | [mitv](mitv/) | Televisión con vídeo de YouTube y controles propios | https://jmromera.github.io/hci-demos/mitv/ |
 | [puzzle](puzzle/) | Puzzle de arrastrar y soltar con temporizador | https://jmromera.github.io/hci-demos/puzzle/ |
 | [css3](css3/) | Seis ejemplos de CSS3 con su código y mandos para cambiarlos | https://jmromera.github.io/hci-demos/css3/ |
+| [web-responsiva](web-responsiva/) | Página responsiva con etiquetas que explican cada concepto en directo | https://jmromera.github.io/hci-demos/web-responsiva/ |
 
 ## Añadir una demo
 

@@ -8,19 +8,20 @@
 :root{--bg:#f6f1e4;--card:#fffdf8;--ink:#1a1408;--muted:#5a4f3a;--accent:#8a6400;--gold:#d4a017;--line:#e8dfc8}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:16px 20px}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:6px 20px}
 header h1{font-size:1.3rem;margin:0;display:flex;gap:10px;align-items:center}
 .logo{background:linear-gradient(135deg,#1a1408,#5a4210);color:var(--gold);border-radius:8px;padding:4px 8px;font-size:.8rem}
 .tag{font-size:.8rem;color:var(--muted)}
-main{max-width:1100px;margin:0 auto;padding:0 20px 20px;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:start}
-.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 2px 10px #0001}
+main{max-width:1100px;margin:0 auto;padding:0 20px 6px;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:start}
+.card{background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:0 2px 10px #0001}
 .eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:var(--muted);text-transform:uppercase}
-h2{margin:.4em 0}
+h2{margin:.3em 0;font-size:1.3rem}
+.content::-webkit-scrollbar{display:none}
 .plat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .plat button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;cursor:pointer;font:inherit}
 .plat button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .plat small{display:block;font-size:.72rem;opacity:.85}
-.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .sw{width:40px;height:22px;border-radius:11px;border:1px solid #9aa3b5;background:#e5e8ef;position:relative;cursor:pointer;padding:0}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:left .2s}
 .sw[aria-checked=true]{background:var(--accent);border-color:var(--accent)}
@@ -30,13 +31,13 @@ select{font:inherit;padding:2px 4px}
 .note b{color:var(--ink)}
 details{margin-top:14px;font-size:.9rem}summary{font-weight:700;cursor:pointer}
 ol.learn{list-style:none;padding:0;margin:0}
-ol.learn li{margin:12px 0}ol.learn b{display:block}ol.learn span{font-size:.87rem;color:var(--muted)}
+ol.learn li{margin:6px 0}ol.learn b{display:block}ol.learn span{font-size:.87rem;color:var(--muted)}
 :focus-visible{outline:3px solid #f5a524;outline-offset:2px}
 
 /* ---- Phone ---- */
 .stage{text-align:center}
-.badge{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--muted)}
-.phone{--r:38px;width:320px;height:660px;border:10px solid #1c2233;border-radius:var(--r);margin:8px auto;position:relative;overflow:hidden;
+.badge{margin-top:-6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.phone{--r:38px;height:min(660px,calc(100vh - 90px));aspect-ratio:320/660;width:auto;border:10px solid #1c2233;border-radius:var(--r);margin:8px auto;position:relative;overflow:hidden;
   --surf:#f2f7ef;--on:#1b2a1e;--sub:#4b5b4e;--pri:#386a45;--tonal:#cfe6d2;--card2:#e1eedf;font-size:var(--fs,15px);text-align:left;
   background:var(--surf);color:var(--on);display:flex;flex-direction:column}
 .phone.dark{--surf:#121812;--on:#e1ebe0;--sub:#a9b8aa;--pri:#9fd3a9;--tonal:#2b4a33;--card2:#1f2a20}
@@ -46,16 +47,16 @@ ol.learn li{margin:12px 0}ol.learn b{display:block}ol.learn span{font-size:.87re
 .cam{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#000}
 .ios .cam{width:100px;height:28px;border-radius:16px;top:8px}
 .ios .status{height:44px;padding-top:14px}
-.content{flex:1;overflow:auto;padding:8px 18px;display:flex;flex-direction:column;gap:12px}
+.content{flex:1;overflow:auto;scrollbar-width:none;padding:8px 18px;display:flex;flex-direction:column;gap:10px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .top small{font-size:.65em;letter-spacing:.1em;font-weight:700;color:var(--sub)}
 .top h3{margin:0;font-size:1.25em}
 .ios .top h3{font-size:1.7em;font-weight:800}
 .iconbtn{width:40px;height:40px;border-radius:12px;background:var(--tonal);border:0;color:var(--on);font-size:1.1em;cursor:pointer}
 .ios .iconbtn{border-radius:50%;background:transparent;color:var(--pri)}
-.art{aspect-ratio:1;border-radius:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2a08,#0d0a04 70%);flex:none}
+.art{flex:1 1 auto;min-height:110px;border-radius:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2a08,#0d0a04 70%)}
 .ios .art{border-radius:10px;box-shadow:0 10px 25px #0004}
-.sun{position:absolute;left:50%;top:18%;width:52%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:conic-gradient(from 30deg,#fff4c2,#d4a017,#7a5600,#f5d76e,#fff4c2);box-shadow:0 0 40px #d4a01788}
+.sun{position:absolute;left:50%;top:12%;height:58%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:conic-gradient(from 30deg,#fff4c2,#d4a017,#7a5600,#f5d76e,#fff4c2);box-shadow:0 0 40px #d4a01788}
 .art.spin .sun{animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
 .grid{position:absolute;inset:70% 0 0;background:repeating-linear-gradient(90deg,#d4a01766 0 1px,transparent 1px 28px),repeating-linear-gradient(#d4a01766 0 1px,transparent 1px 12px)}
@@ -87,9 +88,9 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
 .lib li{border-bottom:1px solid #8883}.lib button{all:unset;display:block;width:100%;padding:12px 0;cursor:pointer}.lib button[aria-current]{color:var(--pri);font-weight:700}
 #yt{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;background:#000}.art.video #yt{opacity:1;pointer-events:auto}
 .new{font-size:.62rem;font-weight:800;letter-spacing:.08em;background:var(--gold);color:#1a1408;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
-.diff li{margin:10px 0;font-size:.88rem;color:var(--muted)}.diff b{color:var(--ink)}
-.side{display:flex;flex-direction:column;gap:20px}
-.foot{text-align:center;font-size:.75rem;color:var(--muted);padding:10px}
+.diff{margin:0;padding-left:18px}.diff li{margin:5px 0;font-size:.82rem;color:var(--muted)}.diff b{color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:12px}
+.foot{text-align:center;font-size:.72rem;color:var(--muted);padding:2px}
 @media (max-width:900px){main{grid-template-columns:1fr}.stage{order:-1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -132,7 +133,7 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
       <div class="status"><span id="clock">9:41</span><span>▴ ◔ ▮</span></div>
       <div class="content">
         <div class="top"><div><small>24K / AUDIO LAB</small><h3 id="ttl">Reproduciendo</h3></div><button class="iconbtn" aria-label="Biblioteca" id="libBtn">♫</button></div>
-        <div class="player" style="display:flex;flex-direction:column;gap:12px">
+        <div class="player" style="display:flex;flex-direction:column;gap:10px;flex:1;min-height:0">
           <div class="art" id="art" aria-label="Portada y vídeo"><div class="sun"></div><div class="grid"></div><div id="yt"></div></div>
           <div class="meta"><div><b id="song">24K Magic</b><span id="artist">Bruno Mars</span></div><span>YouTube</span></div>
           <div><input type="range" id="pos" min="0" max="100" value="0" aria-label="Posición"><div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div></div>
@@ -150,7 +151,7 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
       <div class="homebar"></div>
       <div class="thumb" aria-hidden="true"></div>
     </div>
-    <div class="foot">Simulación web de patrones móviles · No es un emulador nativo</div>
+    <div class="foot">Simulación web · Música: vídeos oficiales de YouTube</div>
   </section>
 
   <div class="side"><section class="card" aria-labelledby="t2">
@@ -177,7 +178,6 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
     </ul>
   </section></div>
 </main>
-<div class="foot">Mobile UX Lab · HCI · HTML5 / CSS3 / JavaScript · Música: vídeos oficiales de YouTube</div>
 
 <script>
 const $=s=>document.querySelector(s), phone=$('#phone');

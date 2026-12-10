@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile UX Lab · HCI</title>
 <style>
-:root{--bg:#eef1fa;--card:#fff;--ink:#14213d;--muted:#4a5568;--accent:#2f55c9;--line:#e2e6f0}
+:root{--bg:#f6f1e4;--card:#fffdf8;--ink:#1a1408;--muted:#5a4f3a;--accent:#8a6400;--gold:#d4a017;--line:#e8dfc8}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:16px 20px}
 header h1{font-size:1.3rem;margin:0;display:flex;gap:10px;align-items:center}
-.logo{background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px;font-size:.8rem}
+.logo{background:linear-gradient(135deg,#1a1408,#5a4210);color:var(--gold);border-radius:8px;padding:4px 8px;font-size:.8rem}
 .tag{font-size:.8rem;color:var(--muted)}
 main{max-width:1100px;margin:0 auto;padding:0 20px 20px;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:start}
 .card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 2px 10px #0001}
@@ -26,7 +26,7 @@ h2{margin:.4em 0}
 .sw[aria-checked=true]{background:var(--accent);border-color:var(--accent)}
 .sw[aria-checked=true]::after{left:20px}
 select{font:inherit;padding:2px 4px}
-.note{background:#eef1f8;border-radius:12px;padding:12px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.note{background:#f3ead2;border-radius:12px;padding:12px;margin-top:14px;font-size:.88rem;color:var(--muted)}
 .note b{color:var(--ink)}
 details{margin-top:14px;font-size:.9rem}summary{font-weight:700;cursor:pointer}
 ol.learn{list-style:none;padding:0;margin:0}
@@ -53,12 +53,12 @@ ol.learn li{margin:12px 0}ol.learn b{display:block}ol.learn span{font-size:.87re
 .ios .top h3{font-size:1.7em;font-weight:800}
 .iconbtn{width:40px;height:40px;border-radius:12px;background:var(--tonal);border:0;color:var(--on);font-size:1.1em;cursor:pointer}
 .ios .iconbtn{border-radius:50%;background:transparent;color:var(--pri)}
-.art{aspect-ratio:1;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(#3b1a6b,#d45d8a 70%,#1a0f2e 70%);flex:none}
+.art{aspect-ratio:1;border-radius:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2a08,#0d0a04 70%);flex:none}
 .ios .art{border-radius:10px;box-shadow:0 10px 25px #0004}
-.sun{position:absolute;left:50%;top:18%;width:52%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#ffe08a,#ff7a59)}
+.sun{position:absolute;left:50%;top:18%;width:52%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:conic-gradient(from 30deg,#fff4c2,#d4a017,#7a5600,#f5d76e,#fff4c2);box-shadow:0 0 40px #d4a01788}
 .art.spin .sun{animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
-.grid{position:absolute;inset:70% 0 0;background:repeating-linear-gradient(90deg,#ff6ec7aa 0 1px,transparent 1px 28px),repeating-linear-gradient(#ff6ec7aa 0 1px,transparent 1px 12px)}
+.grid{position:absolute;inset:70% 0 0;background:repeating-linear-gradient(90deg,#d4a01766 0 1px,transparent 1px 28px),repeating-linear-gradient(#d4a01766 0 1px,transparent 1px 12px)}
 .meta{background:var(--card2);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
 .ios .meta{background:transparent;padding:0}
 .meta b{font-size:1.15em;display:block}.meta span{color:var(--sub);font-size:.85em}
@@ -84,7 +84,11 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
 .thumbon .thumb{display:block}
 .calm *{animation:none!important;transition:none!important}
 .lib{display:none}.showlib .lib{display:block}.showlib .player{display:none}
-.lib li{padding:10px 0;border-bottom:1px solid #8883}
+.lib li{border-bottom:1px solid #8883}.lib button{all:unset;display:block;width:100%;padding:12px 0;cursor:pointer}.lib button[aria-current]{color:var(--pri);font-weight:700}
+#yt{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;background:#000}.art.video #yt{opacity:1;pointer-events:auto}
+.new{font-size:.62rem;font-weight:800;letter-spacing:.08em;background:var(--gold);color:#1a1408;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.diff li{margin:10px 0;font-size:.88rem;color:var(--muted)}.diff b{color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:20px}
 .foot{text-align:center;font-size:.75rem;color:var(--muted);padding:10px}
 @media (max-width:900px){main{grid-template-columns:1fr}.stage{order:-1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -92,7 +96,7 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
 </head>
 <body>
 <header>
-  <h1><span class="logo">UX</span> Mobile UX Lab</h1></header>
+  <h1><span class="logo">24K</span> Mobile UX Lab <span class="tag" style="font-weight:600">· nuestra versión</span></h1></header>
 <main>
   <section class="card" aria-labelledby="t1">
     <div class="eyebrow">Laboratorio interactivo</div>
@@ -105,10 +109,10 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
     </div>
     <h3 style="font-size:.95rem;margin-top:18px">02 · Condiciones de uso</h3>
     <div class="row"><span id="l1">Modo oscuro</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l1" data-c="dark"></button></div>
-    <div class="row"><label for="fs">Tamaño de texto</label>
+    <div class="row"><label for="fs">Tamaño de texto <span class="new">NUEVO</span></label>
       <select id="fs"><option value="15">100 %</option><option value="19.5">130 %</option><option value="30">200 %</option></select></div>
     <div class="row"><span id="l3">Mostrar Safe Areas</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l3" data-c="safe"></button></div>
-    <div class="row"><span id="l4">Zona del pulgar (una mano)</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l4" data-c="thumbon"></button></div>
+    <div class="row"><span id="l4">Zona del pulgar <span class="new">NUEVO</span></span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l4" data-c="thumbon"></button></div>
     <div class="row"><span id="l5">Reducir movimiento</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l5" data-c="calm"></button></div>
     <div class="note" aria-live="polite"><div class="eyebrow">Observa</div><span id="obs"></span></div>
     <details><summary>03 · Tu reto</summary>
@@ -127,16 +131,16 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
       <div class="cam"></div>
       <div class="status"><span id="clock">9:41</span><span>▴ ◔ ▮</span></div>
       <div class="content">
-        <div class="top"><div><small>PULSE / AUDIO LAB</small><h3 id="ttl">Reproduciendo</h3></div><button class="iconbtn" aria-label="Biblioteca" id="libBtn">♫</button></div>
+        <div class="top"><div><small>24K / AUDIO LAB</small><h3 id="ttl">Reproduciendo</h3></div><button class="iconbtn" aria-label="Biblioteca" id="libBtn">♫</button></div>
         <div class="player" style="display:flex;flex-direction:column;gap:12px">
-          <div class="art" id="art" role="img" aria-label="Portada: sol sintético sobre una rejilla"><div class="sun"></div><div class="grid"></div></div>
-          <div class="meta"><div><b>24K Magic</b><span>Bruno Mars · Funk / Pop</span></div><span>DEMO</span></div>
-          <div><input type="range" id="pos" min="0" max="34" value="0" aria-label="Posición"><div class="times"><span id="cur">0:00</span><span>0:34</span></div></div>
+          <div class="art" id="art" aria-label="Portada y vídeo"><div class="sun"></div><div class="grid"></div><div id="yt"></div></div>
+          <div class="meta"><div><b id="song">24K Magic</b><span id="artist">Bruno Mars</span></div><span>YouTube</span></div>
+          <div><input type="range" id="pos" min="0" max="100" value="0" aria-label="Posición"><div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div></div>
           <div class="ctrls"><button aria-label="Anterior" id="prev">⏮</button><button class="play" id="play" aria-label="Reproducir">▶</button><button aria-label="Siguiente" id="next">⏭</button></div>
           <div class="vol">🔈<input type="range" id="vol" min="0" max="100" value="43" aria-label="Volumen"><span id="vv">43%</span></div>
         </div>
         <ul class="lib" style="list-style:none;padding:0;margin:0">
-          <li>24K Magic — Bruno Mars</li><li>Uptown Funk — Mark Ronson ft. Bruno Mars</li><li>Treasure — Bruno Mars</li>
+          
         </ul>
       </div>
       <nav class="bar" aria-label="Navegación">
@@ -149,7 +153,7 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
     <div class="foot">Simulación web de patrones móviles · No es un emulador nativo</div>
   </section>
 
-  <section class="card" aria-labelledby="t2">
+  <div class="side"><section class="card" aria-labelledby="t2">
     <div class="eyebrow">Qué estás aprendiendo</div>
     <h2 id="t2">Diseña para el contexto.</h2>
     <ol class="learn">
@@ -159,8 +163,21 @@ nav.bar [aria-current=page] i{background:var(--tonal)}
       <li><b>04 Safe Areas</b><span>Los controles respetan el espacio del sistema. Activa las guías.</span></li>
     </ol>
   </section>
+  <section class="card" aria-labelledby="t3">
+    <div class="eyebrow">Qué cambia respecto al original</div>
+    <h2 id="t3" style="font-size:1.2rem">Lo que hemos añadido</h2>
+    <ul class="diff">
+      <li><b>Música real.</b> Vídeos oficiales de YouTube, con lista en Biblioteca y paso automático a la siguiente canción.</li>
+      <li><b>Zona del pulgar.</b> Mapa de alcance con una mano encima del móvil.</li>
+      <li><b>Texto a 3 niveles</b> (100/130/200 %) en lugar de un interruptor.</li>
+      <li><b>"Observa" reacciona</b> a cada condición activada, no solo a la plataforma.</li>
+      <li><b>Reto con tareas concretas</b> y comprobables.</li>
+      <li><b>Respeta la preferencia del sistema</b> de reducir movimiento.</li>
+      <li><b>Identidad propia:</b> tema negro y dorado.</li>
+    </ul>
+  </section></div>
 </main>
-<div class="foot">Mobile UX Lab · HCI · HTML5 / CSS3 / JavaScript · Audio generado con Web Audio API</div>
+<div class="foot">Mobile UX Lab · HCI · HTML5 / CSS3 / JavaScript · Música: vídeos oficiales de YouTube</div>
 
 <script>
 const $=s=>document.querySelector(s), phone=$('#phone');
@@ -182,23 +199,36 @@ function tab(lib){phone.classList.toggle('showlib',lib);$('#nP').toggleAttribute
   if(lib)$('#nL').setAttribute('aria-current','page');else $('#nP').setAttribute('aria-current','page');$('#ttl').textContent=lib?'Biblioteca':'Reproduciendo';}
 $('#nP').onclick=()=>tab(false);$('#nL').onclick=()=>tab(true);$('#libBtn').onclick=()=>tab(!phone.classList.contains('showlib'));
 
-// Audio sintetizado (original, sin archivos)
-let ctx,gain,timer,t=0,playing=false;
-const notes=[220,261.6,329.6,392,329.6,261.6,246.9,293.7];
-function beep(f){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=f;
-  g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.3,ctx.currentTime+.02);
-  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.45);o.connect(g).connect(gain);o.start();o.stop(ctx.currentTime+.5);}
-const fmt=s=>'0:'+String(s|0).padStart(2,'0');
-function toggle(){if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.gain.value=$('#vol').value/400;gain.connect(ctx.destination);}
-  playing=!playing;$('#play').textContent=playing?'❚❚':'▶';$('#play').setAttribute('aria-label',playing?'Pausar':'Reproducir');
-  $('#art').classList.toggle('spin',playing);
-  if(playing){let i=0;timer=setInterval(()=>{beep(notes[i++%8]);t+=.5;if(t>34)t=0;$('#pos').value=t;$('#cur').textContent=fmt(t);},500);}
-  else clearInterval(timer);}
-$('#play').onclick=toggle;
-$('#prev').onclick=()=>{t=0;$('#pos').value=0;$('#cur').textContent='0:00';};
-$('#next').onclick=$('#prev').onclick;
-$('#pos').oninput=e=>{t=+e.target.value;$('#cur').textContent=fmt(t);};
-$('#vol').oninput=e=>{$('#vv').textContent=e.target.value+'%';if(gain)gain.gain.value=e.target.value/400;};
+// Reproductor: vídeos oficiales de YouTube (IFrame API)
+const TRACKS=[
+  {id:'UqyT8IEBkvY',t:'24K Magic',a:'Bruno Mars'},
+  {id:'OPf0YbXqDm0',t:'Uptown Funk',a:'Mark Ronson ft. Bruno Mars'},
+  {id:'nPvuNsRccVw',t:'Treasure',a:'Bruno Mars'}];
+let yt,ready=false,cur=0,playing=false,drag=false;
+const fmt=x=>(x/60|0)+':'+String(x%60|0).padStart(2,'0');
+const lib=document.querySelector('.lib');
+TRACKS.forEach((k,i)=>{const li=document.createElement('li'),bt=document.createElement('button');
+  bt.textContent=k.t+' — '+k.a;bt.onclick=()=>{load(i,true);tab(false);};li.append(bt);lib.append(li);});
+function meta(){const k=TRACKS[cur];$('#song').textContent=k.t;$('#artist').textContent=k.a;
+  lib.querySelectorAll('button').forEach((bt,i)=>bt.toggleAttribute('aria-current',i===cur));}
+function load(i,play){cur=(i+TRACKS.length)%TRACKS.length;meta();if(!ready)return;
+  if(play)yt.loadVideoById(TRACKS[cur].id);else yt.cueVideoById(TRACKS[cur].id);}
+function ui(p){playing=p;$('#play').textContent=p?'❚❚':'▶';$('#play').setAttribute('aria-label',p?'Pausar':'Reproducir');
+  $('#art').classList.toggle('spin',p);if(p)$('#art').classList.add('video');}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:TRACKS[0].id,
+  playerVars:{playsinline:1,rel:0,controls:0},
+  events:{onReady:()=>{ready=true;yt.setVolume(+$('#vol').value);},
+    onStateChange:e=>{if(e.data===1)ui(true);else if(e.data===2)ui(false);else if(e.data===0)load(cur+1,true);}}});};
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.append(tag);
+$('#play').onclick=()=>{if(!ready)return;if(playing)yt.pauseVideo();else yt.playVideo();};
+$('#prev').onclick=()=>{if(ready&&yt.getCurrentTime()>3)yt.seekTo(0,true);else load(cur-1,playing);};
+$('#next').onclick=()=>load(cur+1,playing);
+$('#pos').onpointerdown=()=>drag=true;$('#pos').onpointerup=()=>drag=false;
+$('#pos').oninput=e=>{if(!ready)return;const d=yt.getDuration()||0,v=d*e.target.value/100;yt.seekTo(v,true);$('#cur').textContent=fmt(v);};
+setInterval(()=>{if(!ready||drag)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;
+  $('#dur').textContent=fmt(d);$('#cur').textContent=fmt(c);$('#pos').value=d?c/d*100:0;},500);
+$('#vol').oninput=e=>{$('#vv').textContent=e.target.value+'%';if(ready)yt.setVolume(+e.target.value);};
+meta();
 obs();
 </script>
 </body>

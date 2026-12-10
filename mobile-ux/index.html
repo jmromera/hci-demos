@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile UX Lab · HCI</title>
+<style>
+:root{--bg:#eef1fa;--card:#fff;--ink:#14213d;--muted:#4a5568;--accent:#2f55c9;--line:#e2e6f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:16px 20px}
+header h1{font-size:1.3rem;margin:0;display:flex;gap:10px;align-items:center}
+.logo{background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px;font-size:.8rem}
+.tag{font-size:.8rem;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:0 20px 20px;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:start}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 2px 10px #0001}
+.eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:var(--muted);text-transform:uppercase}
+h2{margin:.4em 0}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plat button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;cursor:pointer;font:inherit}
+.plat button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.plat small{display:block;font-size:.72rem;opacity:.85}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.sw{width:40px;height:22px;border-radius:11px;border:1px solid #9aa3b5;background:#e5e8ef;position:relative;cursor:pointer;padding:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:left .2s}
+.sw[aria-checked=true]{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked=true]::after{left:20px}
+select{font:inherit;padding:2px 4px}
+.note{background:#eef1f8;border-radius:12px;padding:12px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.note b{color:var(--ink)}
+details{margin-top:14px;font-size:.9rem}summary{font-weight:700;cursor:pointer}
+ol.learn{list-style:none;padding:0;margin:0}
+ol.learn li{margin:12px 0}ol.learn b{display:block}ol.learn span{font-size:.87rem;color:var(--muted)}
+:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+
+/* ---- Phone ---- */
+.stage{text-align:center}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.phone{--r:38px;width:320px;height:660px;border:10px solid #1c2233;border-radius:var(--r);margin:8px auto;position:relative;overflow:hidden;
+  --surf:#f2f7ef;--on:#1b2a1e;--sub:#4b5b4e;--pri:#386a45;--tonal:#cfe6d2;--card2:#e1eedf;font-size:var(--fs,15px);text-align:left;
+  background:var(--surf);color:var(--on);display:flex;flex-direction:column}
+.phone.dark{--surf:#121812;--on:#e1ebe0;--sub:#a9b8aa;--pri:#9fd3a9;--tonal:#2b4a33;--card2:#1f2a20}
+.phone.ios{--surf:#f6f6f8;--on:#111;--sub:#6b6b70;--pri:#fa2d48;--tonal:#ffe1e5;--card2:#fff;font-family:-apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
+.phone.ios.dark{--surf:#000;--on:#f2f2f2;--sub:#98989f;--pri:#ff375f;--tonal:#3a1a20;--card2:#1c1c1e}
+.status{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 0;font-size:.8em;font-weight:600;height:34px;flex:none}
+.cam{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#000}
+.ios .cam{width:100px;height:28px;border-radius:16px;top:8px}
+.ios .status{height:44px;padding-top:14px}
+.content{flex:1;overflow:auto;padding:8px 18px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top small{font-size:.65em;letter-spacing:.1em;font-weight:700;color:var(--sub)}
+.top h3{margin:0;font-size:1.25em}
+.ios .top h3{font-size:1.7em;font-weight:800}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--tonal);border:0;color:var(--on);font-size:1.1em;cursor:pointer}
+.ios .iconbtn{border-radius:50%;background:transparent;color:var(--pri)}
+.art{aspect-ratio:1;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(#3b1a6b,#d45d8a 70%,#1a0f2e 70%);flex:none}
+.ios .art{border-radius:10px;box-shadow:0 10px 25px #0004}
+.sun{position:absolute;left:50%;top:18%;width:52%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#ffe08a,#ff7a59)}
+.art.spin .sun{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+.grid{position:absolute;inset:70% 0 0;background:repeating-linear-gradient(90deg,#ff6ec7aa 0 1px,transparent 1px 28px),repeating-linear-gradient(#ff6ec7aa 0 1px,transparent 1px 12px)}
+.meta{background:var(--card2);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.ios .meta{background:transparent;padding:0}
+.meta b{font-size:1.15em;display:block}.meta span{color:var(--sub);font-size:.85em}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.times{display:flex;justify-content:space-between;font-size:.72em;color:var(--sub)}
+.ctrls{display:flex;justify-content:center;align-items:center;gap:28px}
+.ctrls button{border:0;background:none;color:var(--on);font-size:1.3em;cursor:pointer;min-width:44px;min-height:44px}
+.ctrls .play{width:64px;height:52px;border-radius:18px;background:var(--pri);color:var(--surf);font-size:1.4em}
+.ios .ctrls .play{background:none;color:var(--on);font-size:2.2em;width:64px;height:64px}
+.vol{display:flex;gap:8px;align-items:center;font-size:.8em;color:var(--sub)}
+nav.bar{display:flex;justify-content:space-around;padding:8px 0 22px;background:var(--card2);flex:none;position:relative}
+nav.bar button{border:0;background:none;color:var(--sub);font:inherit;font-size:.75em;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:64px}
+nav.bar i{font-style:normal;font-size:1.3em;padding:2px 18px;border-radius:16px}
+nav.bar [aria-current=page]{color:var(--on);font-weight:700}
+nav.bar [aria-current=page] i{background:var(--tonal)}
+.ios nav.bar{background:color-mix(in srgb,var(--surf) 85%,transparent);border-top:1px solid #8883;backdrop-filter:blur(10px)}
+.ios nav.bar [aria-current=page]{color:var(--pri)}.ios nav.bar [aria-current=page] i{background:none}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:2px;background:var(--on);opacity:.7}
+.safe .status{outline:2px dashed #e53e3e;outline-offset:-2px;background:#e53e3e22}
+.safe nav.bar{box-shadow:inset 0 -22px 0 #e53e3e33}
+.thumb{position:absolute;inset:0;pointer-events:none;display:none;
+  background:radial-gradient(circle at 85% 100%,#38a16999 0 38%,#ecc94b88 38% 58%,#e53e3e66 58%)}
+.thumbon .thumb{display:block}
+.calm *{animation:none!important;transition:none!important}
+.lib{display:none}.showlib .lib{display:block}.showlib .player{display:none}
+.lib li{padding:10px 0;border-bottom:1px solid #8883}
+.foot{text-align:center;font-size:.75rem;color:var(--muted);padding:10px}
+@media (max-width:900px){main{grid-template-columns:1fr}.stage{order:-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="logo">UX</span> Mobile UX Lab</h1>
+  <span class="tag">Práctica · 15 min</span>
+</header>
+<main>
+  <section class="card" aria-labelledby="t1">
+    <div class="eyebrow">Laboratorio interactivo</div>
+    <h2 id="t1">Una app, dos experiencias.</h2>
+    <p class="tag">Explora cómo cambia la interfaz sin cambiar la tarea: escuchar música.</p>
+    <h3 style="font-size:.95rem">01 · Plataforma</h3>
+    <div class="plat" role="group" aria-label="Plataforma">
+      <button id="pA" aria-pressed="true">Android<small>Material Design 3</small></button>
+      <button id="pI" aria-pressed="false">iOS<small>Apple HIG</small></button>
+    </div>
+    <h3 style="font-size:.95rem;margin-top:18px">02 · Condiciones de uso</h3>
+    <div class="row"><span id="l1">Modo oscuro</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l1" data-c="dark"></button></div>
+    <div class="row"><label for="fs">Tamaño de texto</label>
+      <select id="fs"><option value="15">100 %</option><option value="19.5">130 %</option><option value="30">200 %</option></select></div>
+    <div class="row"><span id="l3">Mostrar Safe Areas</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l3" data-c="safe"></button></div>
+    <div class="row"><span id="l4">Zona del pulgar (una mano)</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l4" data-c="thumbon"></button></div>
+    <div class="row"><span id="l5">Reducir movimiento</span><button class="sw" role="switch" aria-checked="false" aria-labelledby="l5" data-c="calm"></button></div>
+    <div class="note" aria-live="polite"><div class="eyebrow">Observa</div><span id="obs"></span></div>
+    <details><summary>03 · Tu reto (10–15 min)</summary>
+      <ol>
+        <li>Anota 3 diferencias visuales entre Android e iOS (navegación, botón principal, cabecera).</li>
+        <li>Pon el texto al 200 %: ¿qué se mantiene usable y qué no?</li>
+        <li>Activa la zona del pulgar: ¿qué controles quedan lejos? Propón un cambio.</li>
+        <li>Usa solo el teclado (Tab, Espacio) para reproducir y cambiar de pestaña.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="stage" aria-label="Simulación del móvil">
+    <div class="badge" id="badge">● ANDROID · MATERIAL 3</div>
+    <div class="phone" id="phone">
+      <div class="cam"></div>
+      <div class="status"><span id="clock">9:41</span><span>▴ ◔ ▮</span></div>
+      <div class="content">
+        <div class="top"><div><small>PULSE / AUDIO LAB</small><h3 id="ttl">Reproduciendo</h3></div><button class="iconbtn" aria-label="Biblioteca" id="libBtn">♫</button></div>
+        <div class="player" style="display:flex;flex-direction:column;gap:12px">
+          <div class="art" id="art" role="img" aria-label="Portada: sol sintético sobre una rejilla"><div class="sun"></div><div class="grid"></div></div>
+          <div class="meta"><div><b>Electric Sunset</b><span>Pulse Lab · Synthwave</span></div><span>DEMO</span></div>
+          <div><input type="range" id="pos" min="0" max="34" value="0" aria-label="Posición"><div class="times"><span id="cur">0:00</span><span>0:34</span></div></div>
+          <div class="ctrls"><button aria-label="Anterior" id="prev">⏮</button><button class="play" id="play" aria-label="Reproducir">▶</button><button aria-label="Siguiente" id="next">⏭</button></div>
+          <div class="vol">🔈<input type="range" id="vol" min="0" max="100" value="43" aria-label="Volumen"><span id="vv">43%</span></div>
+        </div>
+        <ul class="lib" style="list-style:none;padding:0;margin:0">
+          <li>Electric Sunset — Synthwave</li><li>Neon Rain — Lo-fi</li><li>Night Drive — Retro</li>
+        </ul>
+      </div>
+      <nav class="bar" aria-label="Navegación">
+        <button aria-current="page" id="nP"><i>♫</i>Reproductor</button>
+        <button id="nL"><i>☰</i>Biblioteca</button>
+      </nav>
+      <div class="homebar"></div>
+      <div class="thumb" aria-hidden="true"></div>
+    </div>
+    <div class="foot">Simulación web de patrones móviles · No es un emulador nativo</div>
+  </section>
+
+  <section class="card" aria-labelledby="t2">
+    <div class="eyebrow">Qué estás aprendiendo</div>
+    <h2 id="t2">Diseña para el contexto.</h2>
+    <ol class="learn">
+      <li><b>01 Consistencia</b><span>Misma música, controles y estado. Cambia el lenguaje visual.</span></li>
+      <li><b>02 Ergonomía</b><span>Acciones principales visibles y superficies táctiles amplias (≥ 44–48 px).</span></li>
+      <li><b>03 Accesibilidad</b><span>El texto crece sin perder contenido. Prueba también el teclado.</span></li>
+      <li><b>04 Safe Areas</b><span>Los controles respetan el espacio del sistema. Activa las guías.</span></li>
+    </ol>
+  </section>
+</main>
+<div class="foot">Mobile UX Lab · HCI · HTML5 / CSS3 / JavaScript · Audio generado con Web Audio API</div>
+
+<script>
+const $=s=>document.querySelector(s), phone=$('#phone');
+const OBS={
+  android:'Android: superficies tonales, botón principal destacado y navegación inferior con indicador de selección.',
+  ios:'iOS: título grande, controles sin contenedor, tab bar translúcida con color de acento y Dynamic Island.'};
+const EXTRA={dark:' Modo oscuro: comprueba que el contraste se mantiene.',safe:' En rojo: zonas reservadas por el sistema.',
+  thumbon:' Verde = fácil con el pulgar, rojo = difícil. ¿Dónde está la biblioteca?',calm:' Animaciones desactivadas.'};
+function obs(){let t=OBS[phone.classList.contains('ios')?'ios':'android'];
+  for(const k in EXTRA) if(phone.classList.contains(k)) t+=EXTRA[k];
+  if(+$('#fs').value>20) t+=' Texto grande: revisa recortes y desbordes.'; $('#obs').textContent=t;}
+function plat(ios){phone.classList.toggle('ios',ios);$('#pA').setAttribute('aria-pressed',!ios);$('#pI').setAttribute('aria-pressed',ios);
+  $('#badge').textContent=ios?'● iOS · HUMAN INTERFACE GUIDELINES':'● ANDROID · MATERIAL 3';obs();}
+$('#pA').onclick=()=>plat(false);$('#pI').onclick=()=>plat(true);
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-checked')!=='true';
+  b.setAttribute('aria-checked',on);phone.classList.toggle(b.dataset.c,on);obs();});
+$('#fs').onchange=e=>{phone.style.setProperty('--fs',e.target.value+'px');obs();};
+function tab(lib){phone.classList.toggle('showlib',lib);$('#nP').toggleAttribute('aria-current',!lib);$('#nL').toggleAttribute('aria-current',lib);
+  if(lib)$('#nL').setAttribute('aria-current','page');else $('#nP').setAttribute('aria-current','page');$('#ttl').textContent=lib?'Biblioteca':'Reproduciendo';}
+$('#nP').onclick=()=>tab(false);$('#nL').onclick=()=>tab(true);$('#libBtn').onclick=()=>tab(!phone.classList.contains('showlib'));
+
+// Audio sintetizado (original, sin archivos)
+let ctx,gain,timer,t=0,playing=false;
+const notes=[220,261.6,329.6,392,329.6,261.6,246.9,293.7];
+function beep(f){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.3,ctx.currentTime+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.45);o.connect(g).connect(gain);o.start();o.stop(ctx.currentTime+.5);}
+const fmt=s=>'0:'+String(s|0).padStart(2,'0');
+function toggle(){if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.gain.value=$('#vol').value/400;gain.connect(ctx.destination);}
+  playing=!playing;$('#play').textContent=playing?'❚❚':'▶';$('#play').setAttribute('aria-label',playing?'Pausar':'Reproducir');
+  $('#art').classList.toggle('spin',playing);
+  if(playing){let i=0;timer=setInterval(()=>{beep(notes[i++%8]);t+=.5;if(t>34)t=0;$('#pos').value=t;$('#cur').textContent=fmt(t);},500);}
+  else clearInterval(timer);}
+$('#play').onclick=toggle;
+$('#prev').onclick=()=>{t=0;$('#pos').value=0;$('#cur').textContent='0:00';};
+$('#next').onclick=$('#prev').onclick;
+$('#pos').oninput=e=>{t=+e.target.value;$('#cur').textContent=fmt(t);};
+$('#vol').oninput=e=>{$('#vv').textContent=e.target.value+'%';if(gain)gain.gain.value=e.target.value/400;};
+obs();
+</script>
+</body>
+</html>
